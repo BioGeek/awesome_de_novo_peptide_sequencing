@@ -1689,6 +1689,16 @@ body.nav-fixed { padding-top: 62px; }
 <section id="performance-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="performance-over-time">Performance in release order</h2>
 <p>What the papers report, one column per method, the methods in the order they were released (the date of the first paper describing each), with the two independent benchmarks laid over it. Every point from a paper is a number some paper printed in its comparison table; a number several papers printed (usually NovoBench’s, quoted again) is one point, and its tooltip lists every paper it was seen in. The benchmark points are larger and outlined: <strong>denovo_benchmarks</strong>, the living proteomics benchmark, per species and as the mean of the nine, and <strong>ProteoBench</strong>, on the pooled nine-species selection and so only under <em>Average</em>.</p>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong><a href="pages/analyses/reported-results.html">What the comparison tables measure</a></strong> reads these tables across papers: how many baseline numbers repeat an earlier paper’s, how many independent measurements stand behind a ranking, and why ProteoBench orders the same models differently.</p>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-warning">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2889,7 +2899,7 @@ window._ojs.paths.runtimeToDoc = "../..";
 window._ojs.paths.runtimeToRoot = "../..";
 window._ojs.paths.docToRoot = "";
 window._ojs.selfContained = false;
-await Promise.all([["ojs-module-contents", "ojs-module-contents.d10557ceaf58.json"], ["ojs-define", "ojs-define.5cf7f6ae64d8.json"]].map(async ([type, file]) => {
+await Promise.all([["ojs-module-contents", "ojs-module-contents.d10557ceaf58.json"], ["ojs-define", "ojs-define.65f942ee2c19.json"]].map(async ([type, file]) => {
   for (const text of await (await fetch("ojs/" + file)).json()) {
     const el = document.createElement("script"); el.type = type; el.text = text;
     document.body.append(el);

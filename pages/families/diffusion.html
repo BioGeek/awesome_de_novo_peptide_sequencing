@@ -157,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Diffusion</h1>
-<p class="subtitle lead">6 methods · 2023–2026</p>
+<p class="subtitle lead">7 methods · 2023–2026</p>
 </div>
 
 <div>
@@ -180,20 +180,20 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Iterative denoising: start from noise over the residue positions and refine repeatedly, so the precursor-mass constraint and the consistency of the whole sequence can be enforced at every step rather than only at the end.</p>
-<p>The earliest of its 6 methods is <a href="../algorithms/instanovo-plus.html">InstaNovo+</a> (2023); 5 more have followed.</p>
+<p>The earliest of its 7 methods is <a href="../algorithms/instanovo-plus.html">InstaNovo+</a> (2023); 6 more have followed.</p>
 <table class="caption-top table">
 <tbody>
 <tr class="odd">
 <td>Methods</td>
-<td>6</td>
+<td>7</td>
 </tr>
 <tr class="even">
 <td>Papers describing them</td>
-<td>8</td>
+<td>9</td>
 </tr>
 <tr class="odd">
 <td>Authors</td>
-<td>28</td>
+<td>30</td>
 </tr>
 <tr class="even">
 <td>Active</td>
@@ -201,46 +201,48 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Deep learning</td>
-<td>6 of 6</td>
+<td>7 of 7</td>
 </tr>
 <tr class="even">
 <td>Kinds</td>
-<td>algorithm (5), adjacent</td>
+<td>algorithm (6), adjacent</td>
 </tr>
 <tr class="odd">
 <td>Acquisition</td>
-<td>DDA (4), DIA</td>
+<td>DDA (4), DIA (2)</td>
 </tr>
 </tbody>
 </table>
-<section id="methods-6" class="level2">
-<h2 class="anchored" data-anchor-id="methods-6">Methods (6)</h2>
+<section id="methods-7" class="level2">
+<h2 class="anchored" data-anchor-id="methods-7">Methods (7)</h2>
 <p>Oldest first, by the paper that describes each one.</p>
 <ul>
 <li><a href="../algorithms/instanovo-plus.html">InstaNovo+</a> (2023): Multinomial diffusion</li>
-<li><a href="../algorithms/diffnovo-dia.html">DiffNovo-DIA</a> (2025): Transformer-diffusion model for DIA de novo peptide sequencing: DIA-side companion to DiffNovo, extending Transformer-DIA (DiaTrans) with a diffusion model. From Shiva Ebrahimi’s PhD thesis (UNT, 2025). The code is in her own GitHub repository (Apache-2.0) and on PyPI (diffnovo-dia v0.1.2); the lab repository the package points to is still empty, and no standalone paper has been published.</li>
+<li><a href="../algorithms/diffnovo-dia.html">DiffNovo-DIA</a> (2025): Transformer-diffusion model for DIA de novo peptide sequencing: a second transformer-diffusion model for DIA beside DiffNovo, by the same first author, built on Transformer-DIA’s (DiaTrans) code where DiffNovo is built on Casanovo’s. From Shiva Ebrahimi’s PhD thesis (UNT, 2025). The code is in her own GitHub repository (Apache-2.0) and on PyPI (diffnovo-dia v0.1.2); the lab repository the package points to is still empty, and no standalone paper has been published.</li>
 <li><a href="../algorithms/casanovo-dm2.html">Casanovo-DM2</a> (2025): Diffusion decoder variants (Casanovo-DS / DM1 / DM2) plugged into Casanovo’s spectrum encoder; DM2 + DINOISER loss reported the best amino-acid recall.</li>
+<li><a href="../algorithms/diffnovo.html">DiffNovo</a> (2025): Transformer-diffusion model for de novo sequencing of DIA data</li>
 <li><a href="../algorithms/diffunovo.html">DiffuNovo</a> (2026): Regressor-guided diffusion</li>
 <li><a href="../algorithms/diffusion-spectrum-foundation-model.html">Diffusion spectrum foundation model</a> (2026): Self-supervised diffusion encoder for tandem mass spectra, trained by masked spectrum prediction on unlabelled data to give general-purpose spectrum embeddings transferable to downstream proteomics tasks instead of representations inherited from a model optimised only for de novo sequencing. Reaches an R² of 0.784 for precursor m/z at scale against a 0.923 baseline while learning compact, organised latent representations, a trade-off between compactness and predictive accuracy; precursor-charge and fragmentation-type classification stay near the majority-class baselines. Ablations indicate the masking and multi-loss objective drive the latent structure, and that the centroid loss needs modulation such as AdaLN to avoid penalising the learned embeddings.</li>
 <li><a href="../algorithms/physnovo.html">PhysNovo</a> (2026): Discrete-diffusion de novo peptide sequencer that folds in physical mass-constraint terms at inference time, so generated sequences respect the observed precursor mass rather than relying purely on the learned amino-acid prior.</li>
 </ul>
 </section>
-<section id="papers-describing-them-8" class="level2">
-<h2 class="anchored" data-anchor-id="papers-describing-them-8">Papers describing them (8)</h2>
+<section id="papers-describing-them-9" class="level2">
+<h2 class="anchored" data-anchor-id="papers-describing-them-9">Papers describing them (9)</h2>
 <ul>
 <li><a href="../publications/de-novo-peptide-sequencing-with-instanovo-accurate-database-free-peptide.html">De novo peptide sequencing with InstaNovo: Accurate, database-free peptide identification for large scale proteomics experiments</a> (2023, bioRxiv, preprint)</li>
 <li><a href="../publications/instanovo-enables-diffusion-powered-de-novo-peptide-sequencing-in-large-scale.html">InstaNovo enables diffusion-powered de novo peptide sequencing in large-scale proteomics experiments</a> (2025, Nature Machine Intelligence, peer-reviewed)</li>
 <li><a href="../publications/de-novo-peptide-sequencing-for-data-independent-acquisition-dia-using-deep.html">De Novo Peptide Sequencing for Data-independent Acquisition (DIA) Using Deep Learning</a> (2025, thesis)</li>
 <li><a href="../publications/diffusion-decoding-for-peptide-de-novo-sequencing.html">Diffusion Decoding for Peptide De Novo Sequencing</a> (2025, arXiv, preprint)</li>
+<li><a href="../publications/diffnovo-a-transformer-diffusion-model-for-de-novo-peptide-sequencing.html">DiffNovo: A Transformer-Diffusion Model for De Novo Peptide Sequencing</a> (2025, Bioinformatics and Computational Biology (BICOB 2025), peer-reviewed)</li>
 <li><a href="../publications/regressor-guided-diffusion-model-for-de-novo-peptide-sequencing-with-preprint.html">Regressor-guided Diffusion Model for De Novo Peptide Sequencing with Explicit Mass Control</a> (2026, arXiv, preprint)</li>
 <li><a href="../publications/regressor-guided-diffusion-model-for-de-novo-peptide-sequencing-with-explicit.html">Regressor-guided Diffusion Model for De Novo Peptide Sequencing with Explicit Mass Control</a> (2026, AAAI 2026, peer-reviewed)</li>
 <li><a href="../publications/diffusion-based-foundation-model-for-mass-spectrometry-via-self-supervised.html">Diffusion-based Foundation Model For Mass Spectrometry Via Self-Supervised Learning on Unlabelled Data</a> (2026, thesis)</li>
 <li><a href="../publications/discrete-diffusion-with-physical-mass-constraints-for-de-novo-peptide-sequencing.html">Discrete Diffusion with Physical Mass Constraints for De Novo Peptide Sequencing</a> (2026, ICML 2026, ML conference)</li>
 </ul>
 </section>
-<section id="authors-28" class="level2">
-<h2 class="anchored" data-anchor-id="authors-28">Authors (28)</h2>
-<p><a href="../authors/alexander-wong.html">Alexander Wong</a>, <a href="../authors/amandla-mabona.html">Amandla Mabona</a>, <a href="../authors/andreas-hougaard-laustsen.html">Andreas Hougaard Laustsen</a>, <a href="../authors/anne-ljungars.html">Anne Ljungars</a>, <a href="../authors/chi-en-amy-tai.html">Chi-en Amy Tai</a>, <a href="../authors/erwin-m-schoof.html">Erwin M. Schoof</a>, <a href="../authors/esperanza-rivera-de-torre.html">Esperanza Rivera-de-Torre</a>, <a href="../authors/jakob-berg-jespersen.html">Jakob Berg Jespersen</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/jingbo-zhou.html">Jingbo Zhou</a>, <a href="../authors/jun-xia.html">Jun Xia</a>, <a href="../authors/karim-beguir.html">Karim Beguir</a>, <a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a>, <a href="../authors/marcin-j-skwark.html">Marcin J. Skwark</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/oliver-morell.html">Oliver Morell</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/sam-p-b-van-beljouw.html">Sam P. B. van Beljouw</a>, <a href="../authors/shaorong-chen.html">Shaorong Chen</a>, <a href="../authors/shiva-ebrahimi.html">Shiva Ebrahimi</a>, <a href="../authors/stan-j-j-brouns.html">Stan J. J. Brouns</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/ulrich-auf-dem-keller.html">Ulrich auf dem Keller</a>, <a href="../authors/vicent-mwanda.html">Vicent Mwanda</a>, <a href="../authors/wanyu-lin.html">Wanyu Lin</a>, <a href="../authors/wesley-williams.html">Wesley Williams</a>, <a href="../authors/zeyu-an.html">Zeyu An</a></p>
+<section id="authors-30" class="level2">
+<h2 class="anchored" data-anchor-id="authors-30">Authors (30)</h2>
+<p><a href="../authors/alexander-wong.html">Alexander Wong</a>, <a href="../authors/amandla-mabona.html">Amandla Mabona</a>, <a href="../authors/andreas-hougaard-laustsen.html">Andreas Hougaard Laustsen</a>, <a href="../authors/anne-ljungars.html">Anne Ljungars</a>, <a href="../authors/chi-en-amy-tai.html">Chi-en Amy Tai</a>, <a href="../authors/erwin-m-schoof.html">Erwin M. Schoof</a>, <a href="../authors/esperanza-rivera-de-torre.html">Esperanza Rivera-de-Torre</a>, <a href="../authors/jakob-berg-jespersen.html">Jakob Berg Jespersen</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/jiancheng-li.html">Jiancheng Li</a>, <a href="../authors/jingbo-zhou.html">Jingbo Zhou</a>, <a href="../authors/jun-xia.html">Jun Xia</a>, <a href="../authors/karim-beguir.html">Karim Beguir</a>, <a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a>, <a href="../authors/marcin-j-skwark.html">Marcin J. Skwark</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/oliver-morell.html">Oliver Morell</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/sam-p-b-van-beljouw.html">Sam P. B. van Beljouw</a>, <a href="../authors/shaorong-chen.html">Shaorong Chen</a>, <a href="../authors/shiva-ebrahimi.html">Shiva Ebrahimi</a>, <a href="../authors/stan-j-j-brouns.html">Stan J. J. Brouns</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/ulrich-auf-dem-keller.html">Ulrich auf dem Keller</a>, <a href="../authors/vicent-mwanda.html">Vicent Mwanda</a>, <a href="../authors/wanyu-lin.html">Wanyu Lin</a>, <a href="../authors/wesley-williams.html">Wesley Williams</a>, <a href="../authors/xuan-guo.html">Xuan Guo</a>, <a href="../authors/zeyu-an.html">Zeyu An</a></p>
 </section>
 <section id="seen-in-the-charts" class="level2">
 <h2 class="anchored" data-anchor-id="seen-in-the-charts">Seen in the charts</h2>
