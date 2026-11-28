@@ -609,6 +609,21 @@ def render_publication(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
             )
         L.append("")
 
+    if ctx["similar"]:
+        # No similarity scores: SPECTER2 cosines sit between 0.87 and 1.00 for
+        # every pair in the catalog, so the number tells a reader nothing the
+        # order does not.
+        L += ["## Similar papers", "",
+              "<small>The catalogued papers whose title and abstract read most like this one's, "
+              "by [SPECTER2](https://huggingface.co/allenai/specter2) embeddings"
+              + ("; this paper has no abstract here, so the match uses its title alone" if not row["abstract"] else "")
+              + ".</small>", ""]
+        for other_id, title, date, journal in ctx["similar"]:
+            when = ", ".join(x for x in (str(date)[:4] if date else "", journal or "") if x)
+            L.append(f"- {site.link('publications', other_id, title, from_kind=K)}"
+                     + (f" <small>({md_escape(when)})</small>" if when else ""))
+        L.append("")
+
     L += patent_lines(site, "Cited in patents", ctx.get("patents", []), from_kind=K, note=
                       "Patents that list this paper among the literature they cite, "
                       "whether the applicant or the examiner added it.")
@@ -2614,6 +2629,16 @@ def load(conn: sqlite3.Connection) -> dict:
         d["cited_by"][r["cited_id"]].append(
             (r["citing_id"], r["citing_title"], r["citing_date"], r["source"]))
 
+    # Nearest papers by abstract, from build_similar_papers.py (SPECTER2, run by
+    # hand, never in CI). A preprint and its version of record are one work
+    # there already, so a list never spends two lines on one paper.
+    d["similar"] = defaultdict(list)
+    for r in q("SELECT s.publication_id, s.similar_id, p.title, p.publication_date, p.journal "
+               "FROM publication_similar s JOIN publication p ON p.id = s.similar_id "
+               "ORDER BY s.publication_id, s.rank"):
+        d["similar"][r["publication_id"]].append(
+            (r["similar_id"], r["title"], r["publication_date"], r["journal"]))
+
     d["impact"] = {r["publication_id"]: r["cited_by_count"] for r in
                    q("SELECT publication_id, cited_by_count FROM publication_impact "
                      "ORDER BY publication_id")}
@@ -2901,6 +2926,7 @@ def main() -> int:
                 "algorithms": algs,
                 "cites": d["cites"].get(pid, []),
                 "cited_by": d["cited_by"].get(pid, []),
+                "similar": d["similar"].get(pid, []),
                 "cited_by_count": d["impact"].get(pid),
                 "venue_citedness": ji[0] if ji else None,
                 "venue_ids": d["venue_key"],

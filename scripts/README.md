@@ -1,7 +1,7 @@
 # Scripts
 
 Everything that builds, refreshes, mines or checks the catalog. This folder
-holds **35 scripts**; every one has an entry below, under a heading that is its
+holds **36 scripts**; every one has an entry below, under a heading that is its
 filename, and `check_counts.py` fails the commit when the two drift apart:
 **0 scripts** lack an entry below, and **0 entries** name a script that does not
 exist.
@@ -75,6 +75,9 @@ already decided; when something is left, the workflow opens an issue.
 ### `build_abstracts.py`
 Backfills `publication.abstract` from bioRxiv, arXiv, Europe PMC, OpenAlex
 and Crossref, recording the source; never overwrites a hand-entered abstract.
+
+### `build_similar_papers.py`
+Embeds every publication's title and abstract with SPECTER2 (`allenai/specter2_base` plus the `allenai/specter2` proximity adapter, trained on citation links) and records each paper's eight nearest works by cosine similarity in `publication_similar`, for the publication pages' **Similar papers**. A preprint and its version of record are one work, and so are two papers with an identical title, so a list never spends two lines on one paper or lists a paper's own other version. A paper with no abstract is embedded from its title, and its page says so. Embeddings are cached in `.cache/embeddings/`, keyed by model and text, so a rerun embeds only new or edited papers (seconds, against about six minutes on CPU for all of them). The model is not a project dependency: `uv run --with adapters --with torch python3 scripts/build_similar_papers.py --write`. Report-only without `--write` (`--json`, `--csv`); `--write` replaces the table in one transaction. Run it by hand after adding papers, like `build_abstracts.py`; never in CI.
 
 ### `build_affiliations.py`
 Institutions, departments, cities and countries from OpenAlex, matched per
