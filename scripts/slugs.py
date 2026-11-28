@@ -129,7 +129,10 @@ TRANSLITERATE = {
 # two Search Console flagged, recovered from git history and the DB; two are in
 # slugs.lock history. (Some publication/venue slugs also changed over time, but
 # their old forms are still live pages, so they are not retired redirects.)
-REDIRECTS: dict[str, dict[str, str]] = {'algorithms': {'genomicpeptidefinder-de-novo-genomic-mining': 'genomic-peptide-finder'},
+REDIRECTS: dict[str, dict[str, str]] = {'algorithms': {'genomicpeptidefinder-de-novo-genomic-mining': 'genomic-peptide-finder',
+                # 2026-11-28: filed as an application under the paper's title; the
+                # abstract presents a new algorithm, LADS, so the row was renamed.
+                'large-scale-de-novo-application-to-complex-proteomics': 'lads'},
  'authors': {'beatrix-m-ueberheide': 'beatrix-ueberheide',
              # 2026-11-16, flagged by Search Console: three author URLs retired
              # in September without a redirect. "Hammed" was a typo the ORCID

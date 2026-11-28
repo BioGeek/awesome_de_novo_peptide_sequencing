@@ -11437,7 +11437,7 @@ INSERT INTO algorithm VALUES(8,'OmniNovo',NULL,NULL,'Transformer (NAR)','PTM-awa
 INSERT INTO algorithm VALUES(9,'CrossNovo',NULL,NULL,'Transformer (NAR)','AR + NAR hybrid','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(10,'Modanovo',NULL,NULL,'Transformer (AR)','Unified PTM-aware model','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(12,'Casanovo',NULL,NULL,'Transformer (AR)','First Transformer','algorithm',1,'DDA',NULL,NULL);
-INSERT INTO algorithm VALUES(13,'DiffNovo',NULL,NULL,'Transformer (NAR)','Transformer-diffusion model','algorithm',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(13,'DiffNovo',NULL,NULL,'Diffusion','Transformer-diffusion model for de novo sequencing of DIA data','algorithm',1,'DIA',NULL,NULL);
 INSERT INTO algorithm VALUES(14,'RNovA',NULL,NULL,'Transformer (AR)','Zero-shot open PTM discovery','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(15,'XuanjiNovo',NULL,NULL,'Transformer (NAR)','Billion-scale pretraining','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(16,'RefineNovo',NULL,NULL,'Transformer (NAR)','Curriculum learning','algorithm',1,'DDA',NULL,NULL);
@@ -11464,7 +11464,7 @@ INSERT INTO algorithm VALUES(36,'ContraNovo',NULL,NULL,'Transformer (AR)','Contr
 INSERT INTO algorithm VALUES(37,'PepNet',NULL,NULL,'CNN','Temporal convolutional network','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(38,'DeepNovo Peptidome',NULL,NULL,'CNN + RNN','Immunopeptidomics pipeline','downstream-application',1,'DDA',NULL,'immunopeptidomics');
 INSERT INTO algorithm VALUES(39,'GraphNovo',NULL,NULL,'GNN','Missing fragments','algorithm',1,'DDA',NULL,NULL);
-INSERT INTO algorithm VALUES(40,'SeqNovo',NULL,NULL,'Transformer (AR)','Seq2Seq for IoMT','algorithm',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(40,'SeqNovo',NULL,NULL,'CNN + RNN','GRU Seq2Seq with attention and MLP feature extraction, for IoMT','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(41,'GlycanFinder',NULL,NULL,'CNN','Glycopeptide sequencing','adjacent',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(42,'DpNovo',NULL,NULL,'Transformer (AR)','Transformer + dynamic programming','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(43,'BiATNovo',NULL,NULL,'Transformer (AR)','Bidirectional self-attention','algorithm',1,'both',NULL,NULL);
@@ -11498,7 +11498,7 @@ INSERT INTO algorithm VALUES(70,'Comprehensive Review of DL-Based De Novo Peptid
 INSERT INTO algorithm VALUES(71,'Deep Learning Methods for De Novo Peptide Sequencing',NULL,NULL,NULL,'Review of DL de novo methods','review',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(72,'SMSNet',NULL,NULL,'CNN + RNN','Sequence-Mask-Search seq2seq','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(73,'NovoBench',NULL,NULL,NULL,'NeurIPS benchmark for DL de novo','benchmark',NULL,NULL,NULL,NULL);
-INSERT INTO algorithm VALUES(74,'SearchNovo',NULL,NULL,'Transformer (AR)','DB-search + de novo fusion','adjacent',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(74,'SearchNovo',NULL,NULL,'Transformer (AR)','DB-search + de novo fusion','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(75,'NovoBoard',NULL,NULL,NULL,'Decoy-based FDR + accuracy framework','benchmark',0,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(76,'Deep Learning in Proteomics',NULL,NULL,NULL,'Broad DL-in-proteomics review (de novo is one of several topics)','review',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(77,'Open-pNovo',NULL,'http://pfind.org/software/pNovo/','Graph / DP','pNovo with thousands of PTMs','algorithm',0,'DDA',NULL,NULL);
@@ -11521,7 +11521,7 @@ INSERT INTO algorithm VALUES(93,'π-MSNet',NULL,NULL,NULL,'Billion-scale AI-read
 INSERT INTO algorithm VALUES(94,'Casanovo-DM2',NULL,NULL,'Diffusion','Diffusion decoder variants (Casanovo-DS / DM1 / DM2) plugged into Casanovo''s spectrum encoder; DM2 + DINOISER loss reported the best amino-acid recall.','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(95,'Metaproteomics de novo review',NULL,NULL,NULL,'Mini-review on applying de novo peptide sequencing in metaproteomics: challenges (large search spaces, missing references) and tooling outlook.','review',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(96,'De novo sequencing of peptides by MS/MS (Proteomics review)',NULL,NULL,NULL,'Tutorial review (Proteomics 2010) surveying de novo peptide sequencing by MS/MS: fragmentation chemistry, manual interpretation, and the algorithmic landscape pre-deep-learning.','review',NULL,NULL,NULL,NULL);
-INSERT INTO algorithm VALUES(97,'DiffNovo-DIA',NULL,NULL,'Diffusion','Transformer-diffusion model for DIA de novo peptide sequencing: DIA-side companion to DiffNovo, extending Transformer-DIA (DiaTrans) with a diffusion model. From Shiva Ebrahimi''s PhD thesis (UNT, 2025). The code is in her own GitHub repository (Apache-2.0) and on PyPI (diffnovo-dia v0.1.2); the lab repository the package points to is still empty, and no standalone paper has been published.','algorithm',1,'DIA','DiffNovo_DIA',NULL);
+INSERT INTO algorithm VALUES(97,'DiffNovo-DIA',NULL,NULL,'Diffusion','Transformer-diffusion model for DIA de novo peptide sequencing: a second transformer-diffusion model for DIA beside DiffNovo, by the same first author, built on Transformer-DIA''s (DiaTrans) code where DiffNovo is built on Casanovo''s. From Shiva Ebrahimi''s PhD thesis (UNT, 2025). The code is in her own GitHub repository (Apache-2.0) and on PyPI (diffnovo-dia v0.1.2); the lab repository the package points to is still empty, and no standalone paper has been published.','algorithm',1,'DIA','DiffNovo_DIA',NULL);
 INSERT INTO algorithm VALUES(98,'AL-DeepNovo-DIA',NULL,NULL,'CNN + RNN','Active-learning wrapper around Tran et al. 2019''s DeepNovo-DIA. Uses acquisition functions to pick the most informative spectra at each training iteration instead of random selection. First published as AL-DeepNovo-DIA (ICML 2022 Workshop on Computational Biology, Ebrahimi & Guo); rebranded ActiveNovo_DIA in Ebrahimi''s 2025 UNT PhD thesis.','algorithm',1,'DIA','ActiveNovo-DIA, ActiveNovo_DIA',NULL);
 INSERT INTO algorithm VALUES(100,'PowerNovo2',NULL,NULL,'Flow','Non-autoregressive generative-flow-based de novo sequencer: successor to PowerNovo v1, designed to skip the cascading-error problem of autoregressive transformers while running 4-5x faster. Published in PLOS Computational Biology, May 2026.','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(101,'Antilope',NULL,NULL,'Graph / DP','Lagrangian-relaxation formulation of de novo peptide sequencing. Frames the problem as a constrained optimization over the spectrum graph and solves it with iterative subgradient ascent.','algorithm',0,'DDA',NULL,NULL);
@@ -11548,7 +11548,7 @@ INSERT INTO algorithm VALUES(121,'Recent developments in computational de novo p
 INSERT INTO algorithm VALUES(122,'Algorithms for de-novo sequencing of peptides (comprehensive survey)',NULL,NULL,NULL,'Analytica Chimica Acta review of de novo peptide sequencing algorithms for tandem mass spectrometry.','review',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(123,'De novo sequencing and homology searching',NULL,NULL,NULL,'Molecular & Cellular Proteomics review/tutorial on de novo sequencing and homology searching.','review',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(124,'GA-Novo',NULL,NULL,'Genetic algorithm','Genetic-algorithm approach for de novo peptide sequencing from tandem mass spectra.','algorithm',0,'DDA',NULL,NULL);
-INSERT INTO algorithm VALUES(125,'Large-scale de novo application to complex proteomics',NULL,NULL,NULL,'Application of de novo sequencing to large-scale complex proteomics data sets.','downstream-application',0,'DDA',NULL,'general-proteomics');
+INSERT INTO algorithm VALUES(125,'LADS',NULL,NULL,NULL,'De novo sequencing algorithm that uses experimentally disambiguated fragmentation spectra to improve accuracy and sensitivity, most on longer peptides; published with metrics for benchmarking de novo tools on large-scale data and a method to calibrate their false discovery rate.','algorithm',0,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(126,'OpenSea',NULL,NULL,'Alignment','Alignment algorithm using MS/MS de novo sequencing to identify protein modifications.','adjacent',0,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(127,'Lookup Peaks',NULL,NULL,'Hybrid search','Hybrid de novo sequencing and database-search method for protein identification by tandem MS.','adjacent',0,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(128,'2D-MS network peptide mixtures',NULL,NULL,'Network analysis','Framework for de novo sequencing of peptide mixtures via network analysis and two-dimensional tandem MS.','algorithm',0,'DDA',NULL,NULL);

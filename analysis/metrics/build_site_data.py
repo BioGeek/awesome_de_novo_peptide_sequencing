@@ -37,7 +37,7 @@ GROUPS = {
 # Read from each paper's own definition (papers.jsonl, field notes and definition_quote):
 # the peptide-level figure is NAMED one thing and its stated denominator makes it the other.
 # Only papers that state the denominator are listed; an unstated one is not a clash.
-PRECISION_NAMED_RECALL = {4, 9, 20, 22, 30, 38, 120, 254, 440, 979, 1003, 1004}
+PRECISION_NAMED_RECALL = {4, 9, 20, 22, 30, 38, 79, 109, 120, 254, 440, 979, 1003, 1004}
 RECALL_NAMED_PRECISION = {34, 52, 219}
 
 

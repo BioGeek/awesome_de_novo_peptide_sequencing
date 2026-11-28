@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 124,
-  "text": "124",
+  "value": 126,
+  "text": "126",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -212,6 +212,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "Spectralis (2024): Deep learning-driven fragment ion series classification enables highly precise and sensitive de novo peptide sequencing",
     "href": "../publications/deep-learning-driven-fragment-ion-series-classification-enables-highly-precise.html"
    },
@@ -362,6 +366,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "TF-GCNNovo (2025): TF-GCNNovo: A Peptide Sequence Prediction Model Integrating Transformer and Graph Convolutional Network",
@@ -515,8 +523,8 @@
   "items_kind": "papers"
  },
  "n_read": {
-  "value": 116,
-  "text": "116",
+  "value": 118,
+  "text": "118",
   "desc": "Of those, papers whose full text was read",
   "made_by": [
    "papers.jsonl"
@@ -715,6 +723,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "Spectralis (2024): Deep learning-driven fragment ion series classification enables highly precise and sensitive de novo peptide sequencing",
     "href": "../publications/deep-learning-driven-fragment-ion-series-classification-enables-highly-precise.html"
    },
@@ -849,6 +861,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "TSARseqNovo (2025): A transformer-based semi-autoregressive framework for high-speed and accurate de novo peptide sequencing",
@@ -1049,8 +1065,8 @@
   "items_kind": "papers"
  },
  "n_pep": {
-  "value": 98,
-  "text": "98",
+  "value": 100,
+  "text": "100",
   "desc": "Papers reporting a peptide-level figure (recall or precision, under any name)",
   "made_by": [
    "papers.jsonl"
@@ -1221,6 +1237,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-HelixNovo (2024): Introducing π-HelixNovo for practical large-scale de novo peptide sequencing",
     "href": "../publications/introducing-pi-helixnovo-for-practical-large-scale-de-novo-peptide-sequencing.html"
    },
@@ -1327,6 +1347,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "TSARseqNovo (2025): A transformer-based semi-autoregressive framework for high-speed and accurate de novo peptide sequencing",
@@ -1460,8 +1484,8 @@
   "items_kind": "papers"
  },
  "n_aa": {
-  "value": 79,
-  "text": "79",
+  "value": 81,
+  "text": "81",
   "desc": "Papers reporting amino-acid precision or recall",
   "made_by": [
    "papers.jsonl"
@@ -1624,6 +1648,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-HelixNovo (2024): Introducing π-HelixNovo for practical large-scale de novo peptide sequencing",
     "href": "../publications/introducing-pi-helixnovo-for-practical-large-scale-de-novo-peptide-sequencing.html"
    },
@@ -1702,6 +1730,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "TSARseqNovo (2025): A transformer-based semi-autoregressive framework for high-speed and accurate de novo peptide sequencing",
@@ -1795,8 +1827,8 @@
   "items_kind": "papers"
  },
  "n_curve": {
-  "value": 54,
-  "text": "54",
+  "value": 56,
+  "text": "56",
   "desc": "Papers reporting a precision-coverage curve or its area",
   "made_by": [
    "papers.jsonl"
@@ -1895,6 +1927,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-PrimeNovo (2024): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint.html"
    },
@@ -1957,6 +1993,10 @@
    {
     "label": "Pairwise (2025): Pairwise Attention: Leveraging Mass Differences to Enhance De Novo Sequencing of Mass Spectra",
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "π-PrimeNovo (2025): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
@@ -2149,8 +2189,8 @@
   "items_kind": "papers"
  },
  "n_ptm": {
-  "value": 21,
-  "text": "21",
+  "value": 23,
+  "text": "23",
   "desc": "Papers reporting PTM precision or recall",
   "made_by": [
    "papers.jsonl"
@@ -2177,6 +2217,10 @@
     "href": "../publications/powernovo-de-novo-peptide-sequencing-via-tandem-mass-spectrometry-using-an.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-PrimeNovo (2024): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint.html"
    },
@@ -2199,6 +2243,10 @@
    {
     "label": "RNovA (2025): Zero-Shot De Novo Peptide Sequencing with Open Post-Translational Modification Discovery",
     "href": "../publications/zero-shot-de-novo-peptide-sequencing-with-open-post-translational-modification.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "pUniFind (2025): pUniFind: a unified large pre-trained deep learning model pushing the limit of mass spectra interpretation",
@@ -2307,8 +2355,8 @@
   "items_kind": "papers"
  },
  "n_rule_mass": {
-  "value": 44,
-  "text": "44",
+  "value": 46,
+  "text": "46",
   "desc": "Papers that state the 0.1 Da residue / 0.5 Da prefix rule",
   "made_by": [
    "papers.jsonl",
@@ -2408,6 +2456,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-HelixNovo (2024): Introducing π-HelixNovo for practical large-scale de novo peptide sequencing",
     "href": "../publications/introducing-pi-helixnovo-for-practical-large-scale-de-novo-peptide-sequencing.html"
    },
@@ -2450,6 +2502,10 @@
    {
     "label": "RT-GCTnovo (2025): RT-GCTnovo: A Peptide De Novo Sequencing Model Incorporating Gated Multi-scale Features and Dynamic Mass Masks",
     "href": "../publications/rt-gctnovo-a-peptide-de-novo-sequencing-model-incorporating-gated-multi-scale.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "EncNovo (2026): EncNovo: De Novo Peptide Sequencing With an Encoder-Only Architectures",
@@ -2967,8 +3023,8 @@
   "items_kind": "papers"
  },
  "n_il_unstated": {
-  "value": 89,
-  "text": "89",
+  "value": 91,
+  "text": "91",
   "desc": "Papers that do not say how I and L are counted",
   "made_by": [
    "papers.jsonl",
@@ -3148,6 +3204,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "π-HelixNovo (2024): Introducing π-HelixNovo for practical large-scale de novo peptide sequencing",
     "href": "../publications/introducing-pi-helixnovo-for-practical-large-scale-de-novo-peptide-sequencing.html"
    },
@@ -3252,6 +3312,10 @@
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
    },
    {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
+   },
+   {
     "label": "TSARseqNovo (2025): A transformer-based semi-autoregressive framework for high-speed and accurate de novo peptide sequencing",
     "href": "../publications/a-transformer-based-semi-autoregressive-framework-for-high-speed-and-accurate.html"
    },
@@ -3343,8 +3407,8 @@
   "items_kind": "papers"
  },
  "n_prec_named_recall": {
-  "value": 12,
-  "text": "12",
+  "value": 14,
+  "text": "14",
   "desc": "Papers that call a peptide figure 'precision' and define it over all spectra",
   "made_by": [
    "papers.jsonl",
@@ -3380,6 +3444,10 @@
     "href": "../publications/renovo-retrieval-based-de-novo-mass-spectrometry-peptide-sequencing.html"
    },
    {
+    "label": "SearchNovo (2024): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-preprint.html"
+   },
+   {
     "label": "CrossNovo (2025): Bidirectional Representations Augmented Autoregressive Biological Sequence Generation",
     "href": "../publications/bidirectional-representations-augmented-autoregressive-biological-preprint.html"
    },
@@ -3394,6 +3462,10 @@
    {
     "label": "Pairwise (2025): Pairwise Attention: Leveraging Mass Differences to Enhance De Novo Sequencing of Mass Spectra",
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-preprint.html"
+   },
+   {
+    "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
+    "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
    {
     "label": "Casanovo-TMT (2026): Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides",
