@@ -40,6 +40,12 @@ fi
 if [ -n "$DB_STAGED" ]; then
   sqlite3 denovo.db .dump > denovo.sql
   git add denovo.sql
+  # The comparison-tables analysis page reads denovo.db. build_pages.py rebuilds its data on
+  # every publish anyway; this keeps the committed copy in step, so a diff shows what moved.
+  if command -v python3 >/dev/null 2>&1 && [ -x analysis/reported_results/run_all.sh ]; then
+    analysis/reported_results/run_all.sh >/dev/null
+    git add analysis/reported_results/site_data.json analysis/reported_results/page_numbers.json
+  fi
 fi
 
 # Same idea for the counts quoted in CLAUDE.md and WATCHLIST.md, which argue

@@ -396,10 +396,20 @@ paths. Instead its source is committed under `analysis/<name>/` and
 kind, from the `ANALYSES` registry. Its `site_data.json` is INLINED as the OJS
 value `ns`, so a change to the numbers changes the page's hash and the next
 publish re-renders it. `postrender.py` gives it a search record ("Analysis"),
-and the dataset page named in the registry links to it. Two so far:
-`nine-species-versions`, linked from the homepage's *The data underneath*, and
+and the dataset page named in the registry links to it. Three so far:
+`nine-species-versions`, linked from the homepage's *The data underneath*,
 `metrics`, linked from *How they score*, whose registry entry names no dataset
-(`"dataset": None`) because it is about how every benchmark is scored.
+(`"dataset": None`) because it is about how every benchmark is scored, and
+`reported-results`, linked from *Performance in release order*, which reads the
+verified comparison tables across papers (repeated baselines, agreeing
+rankings, the papers against ProteoBench).
+
+**An analysis built from `denovo.db` is rebuilt at publish.** The first two
+read curated files and commit their data. `reported-results` reads only tables
+the catalog already keeps, so its registry entry carries `"rebuild"`, the
+scripts `build_pages.py` runs before copying the page: a weekly ProteoBench
+refresh, which commits no page source, still reaches it. Its scripts write only
+on a change, so the page's hash and date move only when its numbers do.
 
 The metrics page's inputs are curated, not downloaded. `papers.jsonl` records,
 per deep-learning method paper, each metric it reports with its definition

@@ -1,0 +1,272 @@
+---
+title: "What the comparison tables measure"
+subtitle: "Repeated baselines, agreeing rankings, and the papers' numbers against ProteoBench's"
+description: "The catalog's verified comparison tables, read across papers: how many baseline numbers repeat an earlier paper's, how many independent measurements stand behind a ranking, and how the papers' nine-species results compare with what ProteoBench measures for the released checkpoints. Every number links to the code that computes it."
+---
+
+```{=html}
+<style>
+.wrap-table table td, .wrap-table table th { white-space: normal !important; vertical-align: top; }
+.wrap-table table td { overflow: visible !important; text-overflow: clip !important; }
+</style>
+```
+
+A *de novo* sequencing paper proves itself in a comparison table: its model
+against the baselines, on a public benchmark, in the metrics everyone uses. The
+catalog has read {{n:n_tables}} of those tables, from {{n:n_papers}} papers,
+cell by cell (see **Reported comparisons** on each method's page). This page reads
+them *across* papers, and asks three things a single table cannot answer: where a
+baseline's numbers come from, whether the rankings agree, and whether they agree
+with a benchmark that ran the models itself.
+
+**How it was done.** A **series** is one model's numbers in one table, for one
+metric, level and dataset version, one number per species. A baseline series
+**repeats** an earlier one when a different, earlier paper printed the same
+model on the same data and metric, and every species the two share holds the
+same value, at the coarser of the two printed precisions, on at least
+{{n:min_shared}} species. One shared average can agree by chance; three species
+in a row do not. Two papers are **one work**, and never repeat each other, when
+one is a preprint of the other or when both present the same method, and a later
+version's copy of its own preprint's table is counted once. Every number is a
+link to an entry in [Reproducing every number](#reproducing-every-number).
+
+::: {.callout-important appearance="simple"}
+**Three things to take away.**
+
+1. **A quarter of the testable baseline numbers repeat an earlier paper's.**
+   {{n:n_repeat_series}} of {{n:n_testable}} baseline series
+   ({{n:pct_repeat_series}}), {{n:n_repeat_cells}} of {{n:n_testable_cells}}
+   numbers. {{n:n_rep_shared_author}} of the {{n:n_repeat_series}} come from an
+   earlier paper sharing an author, and only {{n:n_rep_quoted}} papers say they
+   quoted them.
+2. **Rankings almost never disagree, partly because they are often one
+   measurement.** Of {{n:n_pairs}} pairs of models that two or more works rank
+   on the same data, {{n:n_flips}} changes order, and in {{n:n_pairs_one_measurement}}
+   every work prints the same two numbers.
+3. **ProteoBench does not reproduce the papers' order.** On the revised
+   nine-species benchmark the papers put π-PrimeNovo ({{n:prime_rep}}) ahead of
+   ContraNovo ({{n:contra_rep}}) and Casanovo ({{n:casa_rep}}) in peptide recall.
+   ProteoBench, running the released checkpoints on the same benchmark, puts
+   π-PrimeNovo last ({{n:prime_pb}}, against {{n:contra_pb}} and {{n:casa_pb}}).
+   The papers mostly score models trained on the benchmark's other species;
+   ProteoBench scores what you get by downloading the model.
+:::
+
+## Where a baseline's numbers come from
+
+Re-running every baseline is expensive, so papers reuse numbers, and they say so
+in different degrees: "results are taken from", a dagger in the table, or
+nothing. Reuse is legitimate, and a lab reusing its own earlier table is the
+cheapest way to stay consistent. What it changes is how to *read* agreement: two
+papers printing the same baseline number are one measurement, not two.
+
+Of {{n:n_baseline_series}} baseline series in the verified tables,
+{{n:n_testable}} hold at least {{n:min_shared}} species and can be tested. The
+{{n:n_repeat_series}} that repeat an earlier work go back to
+{{n:n_source_papers}} papers, and {{n:n_top3_share}} of them to the three most
+repeated. By what the repeating paper says about the numbers:
+
+- {{n:n_rep_quoted}} say they are quoted;
+- {{n:n_rep_unclear}} do not say where they come from;
+- {{n:n_rep_ran}} say the model was run, {{n:n_rep_retrained}} of them that it
+  was retrained. Running a released checkpoint with the same code on the same
+  spectra can legitimately give the same numbers again. Retraining cannot, to
+  every printed digit, across three species; a retrained series that repeats
+  another paper's is that paper's run, reused.
+
+```{ojs}
+//| echo: false
+pub_href = slug => ["..", "publications", `${slug}.html`].join("/")
+paper_link = id => {
+  const p = ns.papers[String(id)]
+  const label = `${p.methods ?? "paper " + id} (${p.date.slice(0, 4)})`
+  return p.slug ? htl.html`<a href=${pub_href(p.slug)} title="${p.title}">${label}</a>` : label
+}
+origin_order = ["an earlier paper sharing an author", "an earlier paper by other authors", "the model's own paper"]
+basis_order = ["quoted", "unclear", "released", "retrained"]
+basis_label = ({quoted: "says quoted", unclear: "does not say", released: "says it ran the released model", retrained: "says it retrained"})
+Plot.plot({
+  width: Math.min(width, 860), height: 190, marginLeft: 250, marginRight: 30, marginBottom: 40,
+  x: {label: "Repeated baseline series", grid: true, labelOffset: 34},
+  y: {label: null, domain: origin_order},
+  color: {legend: true, domain: basis_order.map(b => basis_label[b]),
+          range: ["#0f766e", "#9ca3af", "#2563eb", "#a855f7"]},
+  marks: [
+    Plot.barX(ns.by_class.map(d => ({...d, basis: basis_label[d.basis]})),
+              Plot.stackX({x: "n", y: "origin", fill: "basis", order: basis_order.map(b => basis_label[b]),
+                           tip: true, inset: 1})),
+    Plot.ruleX([0])
+  ]
+})
+```
+
+Every repeated series, with the paper that printed it first:
+
+```{ojs}
+//| echo: false
+viewof rep_rows = Inputs.search(ns.repeats.map(d => ({...d,
+    paper_txt: ns.papers[String(d.paper)].methods ?? "", source_txt: ns.papers[String(d.source)].methods ?? ""})),
+  {placeholder: "Search: model, paper, dataset…"})
+```
+
+::: {.column-page}
+```{ojs}
+//| echo: false
+htl.html`<div class="wrap-table">${Inputs.table(rep_rows, {
+  columns: ["paper", "table", "model", "metric", "level", "data", "n_shared", "basis", "source", "origin"],
+  header: {paper: "Paper", table: "Table", model: "Baseline", metric: "Metric", level: "Level",
+           data: "Data", n_shared: "Species equal", basis: "Paper says", source: "First printed by",
+           origin: "Who printed it first"},
+  format: {paper: paper_link, source: paper_link, basis: b => basis_label[b]},
+  align: {paper: "left", source: "left"},
+  width: {paper: 130, table: 70, model: 100, metric: 75, level: 85, data: 220, n_shared: 70,
+          basis: 130, source: 130, origin: 170},
+  layout: "fixed", height: 480
+})}</div>`
+```
+:::
+
+## One model, several numbers
+
+When papers do measure a baseline themselves, the numbers spread. Casanovo's
+average amino-acid precision on the original nine-species benchmark is printed
+by {{n:casa_aa_papers}} works with {{n:casa_aa_distinct}} distinct values, from
+{{n:casa_aa_lo}} to {{n:casa_aa_hi}}: different Casanovo versions, released or
+retrained, and code that until Casanovo v4.0 swapped amino-acid precision and
+recall (see [How *de novo* sequencing is scored](metrics.html)). DeepNovo's
+is printed by {{n:deepnovo_aa_papers}} works and is one number, {{n:deepnovo_aa_value}},
+every time.
+
+Of the {{n:n_measurement_rows}} combinations of model, dataset version and
+metric that three or more works print, {{n:n_single_measurement}} hold a single
+value.
+
+::: {.column-page}
+```{ojs}
+//| echo: false
+htl.html`<div class="wrap-table">${Inputs.table(ns.measurements, {
+  columns: ["model", "data", "metric", "level", "n_papers", "n_distinct", "lo", "hi", "bases"],
+  header: {model: "Model", data: "Data", metric: "Metric", level: "Level", n_papers: "Works",
+           n_distinct: "Distinct values", lo: "Lowest", hi: "Highest", bases: "Bases stated"},
+  format: {lo: v => v.toFixed(3), hi: v => v.toFixed(3), bases: b => b.join(", ")},
+  width: {model: 100, data: 260, metric: 80, level: 85, n_papers: 60, n_distinct: 80, lo: 70, hi: 70, bases: 200},
+  layout: "fixed", height: 420
+})}</div>`
+```
+:::
+
+## Do the rankings agree?
+
+For every pair of models that two or more works rank on the same data, metric
+and level, using the tables' averages: {{n:n_pairs}} pairs, {{n:n_flips}} of
+which changes order between works. In {{n:n_pairs_one_measurement}} of them
+every work prints the same two numbers, so the agreement is one measurement
+read several times.
+
+```{ojs}
+//| echo: false
+pair_rows = ns.pairs.map(p => ({...p,
+  verdict: p.flips ? "order differs" : (p.n_distinct === 1 ? "one measurement, repeated" : "agrees"),
+  detail: p.obs.map(o => `${ns.papers[String(o.paper)].methods ?? o.paper}: ${o.a.toFixed(3)} vs ${o.b.toFixed(3)}`).join("; ")}))
+viewof pair_view = Inputs.search(pair_rows, {placeholder: "Search: model, dataset…"})
+```
+
+::: {.column-page}
+```{ojs}
+//| echo: false
+htl.html`<div class="wrap-table">${Inputs.table(pair_view, {
+  columns: ["a", "b", "metric", "level", "data", "n_papers", "n_distinct", "verdict", "detail"],
+  header: {a: "Model A", b: "Model B", metric: "Metric", level: "Level", data: "Data", n_papers: "Works",
+           n_distinct: "Distinct measurements", verdict: "", detail: "A vs B, by paper"},
+  width: {a: 95, b: 95, metric: 75, level: 85, data: 210, n_papers: 55, n_distinct: 90, verdict: 140, detail: 300},
+  layout: "fixed", height: 420
+})}</div>`
+```
+:::
+
+## Against an independent benchmark
+
+[ProteoBench](https://proteobench.cubimed.rub.de/denovo_DDA_HCD) runs submitted
+models on one dataset, the revised nine-species benchmark, and scores every
+submission with the same code. {{n:n_h2h}} models have both a ProteoBench
+submission and a peptide recall in the papers on a revised nine-species
+version, and ProteoBench's "recall", correct peptides over all spectra, is what
+those papers' "peptide recall" counts too.
+
+```{ojs}
+//| echo: false
+h2h_rows = ns.h2h.flatMap(h => [
+  ...h.reported.map(v => ({model: h.model, source: v.self ? "its own paper" : `other papers (${v.basis})`,
+                           value: v.value, kind: "papers"})),
+  {model: h.model, source: "ProteoBench, released checkpoint", value: h.pb_recall, kind: "ProteoBench"}])
+Plot.plot({
+  width: Math.min(width, 860), height: 60 * ns.h2h.length + 60, marginLeft: 110, marginRight: 30, marginBottom: 40,
+  x: {label: "Peptide recall, revised nine-species benchmark", domain: [0.35, 0.85], grid: true, labelOffset: 34},
+  y: {label: null, domain: ns.h2h.map(h => h.model)},
+  color: {legend: true, domain: ["papers", "ProteoBench"], range: ["#9ca3af", "#2563eb"]},
+  marks: [
+    Plot.dot(h2h_rows, {x: "value", y: "model", fill: "kind", r: 6, stroke: "white", strokeWidth: 1.5,
+                        channels: {source: "source"}, tip: {format: {x: ".3f", fill: false}}}),
+  ]
+})
+```
+
+The order inverts. The papers put π-PrimeNovo first at {{n:prime_rep}};
+ProteoBench puts it last at {{n:prime_pb}}, mostly because it answers only
+{{n:prime_pb_cov}} of the spectra: over the spectra it does answer, its
+precision ({{n:prime_pb_prec}}) is the highest of the three. Its own paper prints
+{{n:prime_own}}, on the MassIVE 2022 build, lower than what later papers print
+for it.
+
+**This is not a charge of misreporting.** The two measure different things, in
+three ways:
+
+- **The model.** Many of the papers' numbers come from a model trained on the
+  benchmark's other eight species and tested on the ninth, so training and test
+  spectra share labs, instruments and search. ProteoBench scores the checkpoint
+  you can download, whatever it was trained on.
+- **The labels and the spectra.** "Revised" names several builds, and most
+  papers do not say which; ProteoBench uses one selection of its own.
+- **The matching rule.** ProteoBench counts a residue as correct within 20 ppm,
+  with 50 ppm on the prefix, where the papers use 0.1 Da and 0.5 Da, so its
+  numbers run lower for every model.
+
+The second is the number a user meets; the first is the one the papers rank by.
+[Benchmarks](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/BENCHMARKS.md)
+explains the versions, and why NovoBench's retrained numbers belong with neither.
+
+::: {.column-page}
+```{ojs}
+//| echo: false
+htl.html`<div class="wrap-table">${Inputs.table(ns.h2h.flatMap(h => h.reported.map(v => ({
+    model: h.model, value: v.value, who: v.self ? "own paper" : "other papers", basis: v.basis,
+    version: v.version, papers: v.papers, pb: h.pb_recall, pb_auc: h.pb_auc, pb_cov: h.pb_coverage,
+    ckpt: h.pb_checkpoint ?? "", dnb: h.dnb_median_ap}))), {
+  columns: ["model", "value", "who", "basis", "version", "papers", "pb", "pb_cov", "pb_auc", "ckpt", "dnb"],
+  header: {model: "Model", value: "Papers' recall", who: "Printed by", basis: "Basis", version: "Version",
+           papers: "Papers", pb: "ProteoBench recall", pb_cov: "Coverage", pb_auc: "ProteoBench AUC",
+           ckpt: "Checkpoint", dnb: "denovo_benchmarks median AP"},
+  format: {value: v => v.toFixed(3), pb: v => v.toFixed(3), pb_auc: v => v.toFixed(3), pb_cov: v => v.toFixed(2),
+           dnb: v => v == null ? "" : v.toFixed(3),
+           papers: ps => htl.html`${ps.map((p, i) => htl.html`${i ? ", " : ""}${paper_link(p)}`)}`},
+  width: {model: 95, value: 75, who: 90, basis: 75, version: 170, papers: 220, pb: 80, pb_cov: 70, pb_auc: 80, ckpt: 150, dnb: 110},
+  layout: "fixed", rows: 40
+})}</div>`
+```
+:::
+
+denovo_benchmarks, the other independent benchmark, ranks the three differently
+again by its median AP over its own datasets, which are not the revised
+nine-species spectra. No single ordering of these three models survives a change
+of benchmark.
+
+## Reading a comparison table
+
+1. **Ask whether the baselines were run.** A number that repeats an earlier
+   paper's is that paper's measurement, with that paper's version and code.
+2. **Count works, not papers.** Agreement across papers that print the same
+   numbers is one result.
+3. **Ask which model was scored.** The checkpoint trained on the benchmark's
+   other species, a retrained architecture, or the released weights.
+
+{{appendix}}

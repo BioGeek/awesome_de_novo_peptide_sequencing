@@ -1,0 +1,762 @@
+{
+ "n_tables": {
+  "value": 137,
+  "text": "137",
+  "desc": "Verified comparison tables with a catalogued dataset",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_tables\", \"Verified comparison tables with a catalogued dataset\", [\"tables\"])\ndef _():\n    return site()[\"n_tables\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_papers": {
+  "value": 37,
+  "text": "37",
+  "desc": "Papers those tables come from",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_papers\", \"Papers those tables come from\", [\"tables\"])\ndef _():\n    return site()[\"n_papers\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "min_shared": {
+  "value": 3,
+  "text": "3",
+  "desc": "Fewest shared species on which two series are compared",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"min_shared\", \"Fewest shared species on which two series are compared\", [\"builder\"])\ndef _():\n    return site()[\"min_shared\"]\n",
+  "sources": [
+   {
+    "key": "builder",
+    "label": "build_site_data.py: MIN_SHARED, the threshold of the repeat test",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/analysis/reported_results/build_site_data.py"
+   }
+  ]
+ },
+ "n_baseline_series": {
+  "value": 1132,
+  "text": "1,132",
+  "desc": "Baseline series: one competing model's numbers in one table, for one metric, level and dataset version",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_baseline_series\", \"Baseline series: one competing model's numbers in one table, for one metric, level and dataset version\", [\"tables\"])\ndef _():\n    return site()[\"n_baseline_series\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_testable": {
+  "value": 249,
+  "text": "249",
+  "desc": "Baseline series with enough subsets to test for a repeat",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_testable\", \"Baseline series with enough subsets to test for a repeat\", [\"tables\"])\ndef _():\n    return site()[\"n_testable\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_repeat_series": {
+  "value": 61,
+  "text": "61",
+  "desc": "Testable baseline series that repeat a series an earlier, different work printed",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_repeat_series\", \"Testable baseline series that repeat a series an earlier, different work printed\", [\"tables\", \"catalog\"])\ndef _():\n    return site()[\"n_repeat_series\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "pct_repeat_series": {
+  "value": 24,
+  "text": "24%",
+  "desc": "Share of testable baseline series that repeat an earlier work",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"pct_repeat_series\", \"Share of testable baseline series that repeat an earlier work\", [\"tables\", \"catalog\"], fmt=\"{}%\")\ndef _():\n    d = site()\n    return pct(d[\"n_repeat_series\"], d[\"n_testable\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_repeat_cells": {
+  "value": 590,
+  "text": "590",
+  "desc": "Numbers (cells) in those repeated series",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_repeat_cells\", \"Numbers (cells) in those repeated series\", [\"tables\", \"catalog\"])\ndef _():\n    return site()[\"n_repeat_cells\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_testable_cells": {
+  "value": 2333,
+  "text": "2,333",
+  "desc": "Numbers (cells) in all testable baseline series",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_testable_cells\", \"Numbers (cells) in all testable baseline series\", [\"tables\"])\ndef _():\n    return site()[\"n_testable_cells\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "pct_repeat_cells": {
+  "value": 25,
+  "text": "25%",
+  "desc": "Share of the numbers in testable baseline series that repeat an earlier work",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"pct_repeat_cells\", \"Share of the numbers in testable baseline series that repeat an earlier work\", [\"tables\", \"catalog\"], fmt=\"{}%\")\ndef _():\n    d = site()\n    return pct(d[\"n_repeat_cells\"], d[\"n_testable_cells\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_shared_author": {
+  "value": 40,
+  "text": "40",
+  "desc": "Repeated series first printed by an earlier paper sharing an author",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_shared_author\", \"Repeated series first printed by an earlier paper sharing an author\", [\"tables\", \"catalog\"])\ndef _():\n    return by_class(\"an earlier paper sharing an author\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_other_authors": {
+  "value": 13,
+  "text": "13",
+  "desc": "Repeated series first printed by an earlier paper by other authors",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_other_authors\", \"Repeated series first printed by an earlier paper by other authors\", [\"tables\", \"catalog\"])\ndef _():\n    return by_class(\"an earlier paper by other authors\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_own_paper": {
+  "value": 8,
+  "text": "8",
+  "desc": "Repeated series first printed by the model's own paper",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_own_paper\", \"Repeated series first printed by the model's own paper\", [\"tables\", \"catalog\"])\ndef _():\n    return by_class(\"the model's own paper\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_quoted": {
+  "value": 4,
+  "text": "4",
+  "desc": "Repeated series the paper says it quoted",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_quoted\", \"Repeated series the paper says it quoted\", [\"tables\"])\ndef _():\n    return by_class(bases={\"quoted\"})\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_unclear": {
+  "value": 32,
+  "text": "32",
+  "desc": "Repeated series whose paper does not say where the numbers come from",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_unclear\", \"Repeated series whose paper does not say where the numbers come from\", [\"tables\"])\ndef _():\n    return by_class(bases={\"unclear\"})\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_ran": {
+  "value": 25,
+  "text": "25",
+  "desc": "Repeated series whose paper says it ran the model (released checkpoint or retrained)",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_ran\", \"Repeated series whose paper says it ran the model (released checkpoint or retrained)\", [\"tables\"])\ndef _():\n    return by_class(bases={\"released\", \"retrained\"})\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_rep_retrained": {
+  "value": 14,
+  "text": "14",
+  "desc": "Repeated series whose paper says it retrained the model",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_rep_retrained\", \"Repeated series whose paper says it retrained the model\", [\"tables\"])\ndef _():\n    return by_class(bases={\"retrained\"})\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_source_papers": {
+  "value": 9,
+  "text": "9",
+  "desc": "Papers whose series later papers repeat",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_source_papers\", \"Papers whose series later papers repeat\", [\"tables\", \"catalog\"])\ndef _():\n    return paper_list(s[\"paper\"] for s in site()[\"top_sources\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ],
+  "items": [
+   {
+    "label": "Casanovo (2022): De novo mass spectrometry peptide sequencing with a transformer model",
+    "href": "../publications/de-novo-mass-spectrometry-peptide-sequencing-with-a-transformer-model.html"
+   },
+   {
+    "label": "AdaNovo (2024): AdaNovo: Adaptive De Novo Peptide Sequencing with Conditional Mutual Information",
+    "href": "../publications/adanovo-adaptive-de-novo-peptide-sequencing-with-conditional-mutual-information.html"
+   },
+   {
+    "label": "ContraNovo (2024): ContraNovo: A Contrastive Learning Approach to Enhance De Novo Peptide Sequencing",
+    "href": "../publications/contranovo-a-contrastive-learning-approach-to-enhance-de-novo-peptide-sequencing.html"
+   },
+   {
+    "label": "π-PrimeNovo (2024): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
+    "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint.html"
+   },
+   {
+    "label": "ByNovo, RankNovo (2024): RankNovo: A Universal Reranking Approach for Robust De Novo Peptide Sequencing",
+    "href": "../publications/ranknovo-a-universal-reranking-approach-for-robust-de-novo-peptide-sequencing.html"
+   },
+   {
+    "label": "CrossNovo (2025): Distilling Non-Autoregressive Model Knowledge for Autoregressive De Novo Peptide Sequencing",
+    "href": "../publications/distilling-non-autoregressive-model-knowledge-for-autoregressive-de-novo.html"
+   },
+   {
+    "label": "LIPNovo (2025): Latent Imputation before Prediction: A New Computational Paradigm for De Novo Peptide Sequencing",
+    "href": "../publications/latent-imputation-before-prediction-a-new-computational-paradigm-for-preprint.html"
+   },
+   {
+    "label": "CrossNovo (2025): Bidirectional Representations Augmented Autoregressive Biological Sequence Generation",
+    "href": "../publications/bidirectional-representations-augmented-autoregressive-biological-preprint.html"
+   },
+   {
+    "label": "Prime-DiffNovo (2026): Prime-DiffNovo: Accurate Peptide De Novo Sequencing via Non-autoregressive Generation and Diffusion Refinement",
+    "href": "../publications/prime-diffnovo-accurate-peptide-de-novo-sequencing-via-non-autoregressive.html"
+   }
+  ],
+  "items_kind": "papers"
+ },
+ "n_top3_share": {
+  "value": 39,
+  "text": "39",
+  "desc": "Repeated series that go back to the three most repeated papers",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_top3_share\", \"Repeated series that go back to the three most repeated papers\", [\"tables\", \"catalog\"])\ndef _():\n    return sum(s[\"n\"] for s in site()[\"top_sources\"][:3])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "casa_aa_papers": {
+  "value": 5,
+  "text": "5",
+  "desc": "Papers printing an average amino-acid precision for Casanovo on the original nine-species benchmark",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_aa_papers\", \"Papers printing an average amino-acid precision for Casanovo on the original nine-species benchmark\", [\"tables\"])\ndef _():\n    return measurement(\"Casanovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"n_papers\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "casa_aa_distinct": {
+  "value": 6,
+  "text": "6",
+  "desc": "Distinct values among them",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_aa_distinct\", \"Distinct values among them\", [\"tables\"])\ndef _():\n    return measurement(\"Casanovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"n_distinct\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "casa_aa_lo": {
+  "value": 0.667,
+  "text": "0.667",
+  "desc": "Lowest of them",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_aa_lo\", \"Lowest of them\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return measurement(\"Casanovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"lo\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "casa_aa_hi": {
+  "value": 0.759,
+  "text": "0.759",
+  "desc": "Highest of them",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_aa_hi\", \"Highest of them\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return measurement(\"Casanovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"hi\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "deepnovo_aa_papers": {
+  "value": 4,
+  "text": "4",
+  "desc": "Papers printing DeepNovo's average amino-acid precision on the original nine-species benchmark",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"deepnovo_aa_papers\", \"Papers printing DeepNovo's average amino-acid precision on the original nine-species benchmark\", [\"tables\"])\ndef _():\n    return measurement(\"DeepNovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"n_papers\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "deepnovo_aa_distinct": {
+  "value": 1,
+  "text": "1",
+  "desc": "Distinct values among them",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"deepnovo_aa_distinct\", \"Distinct values among them\", [\"tables\"])\ndef _():\n    return measurement(\"DeepNovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"n_distinct\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "deepnovo_aa_value": {
+  "value": 0.673,
+  "text": "0.673",
+  "desc": "That value",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"deepnovo_aa_value\", \"That value\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return measurement(\"DeepNovo\", \"precision\", \"amino acid\", \"Nine-species benchmark, original\")[\"lo\"]\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_single_measurement": {
+  "value": 6,
+  "text": "6",
+  "desc": "Model, dataset and metric combinations printed by three or more papers that hold a single distinct value",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_single_measurement\", \"Model, dataset and metric combinations printed by three or more papers that hold a single distinct value\", [\"tables\"])\ndef _():\n    return sum(m[\"n_distinct\"] == 1 for m in site()[\"measurements\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_measurement_rows": {
+  "value": 16,
+  "text": "16",
+  "desc": "Model, dataset and metric combinations printed by three or more papers",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_measurement_rows\", \"Model, dataset and metric combinations printed by three or more papers\", [\"tables\"])\ndef _():\n    return len(site()[\"measurements\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_pairs": {
+  "value": 40,
+  "text": "40",
+  "desc": "Pairs of models that two or more works compare on the same data, metric and level",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_pairs\", \"Pairs of models that two or more works compare on the same data, metric and level\", [\"tables\", \"catalog\"])\ndef _():\n    return len(site()[\"pairs\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_pairs_one_measurement": {
+  "value": 24,
+  "text": "24",
+  "desc": "Of those, pairs where every work prints the same two numbers",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_pairs_one_measurement\", \"Of those, pairs where every work prints the same two numbers\", [\"tables\", \"catalog\"])\ndef _():\n    return sum(p[\"n_distinct\"] == 1 for p in site()[\"pairs\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_flips": {
+  "value": 1,
+  "text": "1",
+  "desc": "Pairs whose order differs between works",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_flips\", \"Pairs whose order differs between works\", [\"tables\", \"catalog\"])\ndef _():\n    return sum(p[\"flips\"] for p in site()[\"pairs\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "catalog",
+    "label": "denovo.sql: publication, publication_version, publication_author and publication_algorithm",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "n_h2h": {
+  "value": 3,
+  "text": "3",
+  "desc": "Models with a peptide recall in the papers on the revised nine-species benchmark and a ProteoBench submission",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"n_h2h\", \"Models with a peptide recall in the papers on the revised nine-species benchmark and a ProteoBench submission\", [\"tables\", \"proteobench\"])\ndef _():\n    return len(site()[\"h2h\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   },
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "prime_rep": {
+  "value": 0.777,
+  "text": "0.777",
+  "desc": "Highest peptide recall the papers print for π-PrimeNovo on the revised nine-species benchmark",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"prime_rep\", \"Highest peptide recall the papers print for π-PrimeNovo on the revised nine-species benchmark\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"π-PrimeNovo\", \"reported_max\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "contra_rep": {
+  "value": 0.755,
+  "text": "0.755",
+  "desc": "Highest peptide recall the papers print for ContraNovo on the revised nine-species benchmark",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"contra_rep\", \"Highest peptide recall the papers print for ContraNovo on the revised nine-species benchmark\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"ContraNovo\", \"reported_max\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "casa_rep": {
+  "value": 0.714,
+  "text": "0.714",
+  "desc": "Highest peptide recall the papers print for Casanovo on the revised nine-species benchmark",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_rep\", \"Highest peptide recall the papers print for Casanovo on the revised nine-species benchmark\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"Casanovo\", \"reported_max\")\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ },
+ "prime_pb": {
+  "value": 0.59914,
+  "text": "0.599",
+  "desc": "π-PrimeNovo's peptide recall in ProteoBench (mass match)",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"prime_pb\", \"π-PrimeNovo's peptide recall in ProteoBench (mass match)\", [\"proteobench\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"π-PrimeNovo\", \"pb_recall\")\n",
+  "sources": [
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "contra_pb": {
+  "value": 0.656937,
+  "text": "0.657",
+  "desc": "ContraNovo's peptide recall in ProteoBench (mass match)",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"contra_pb\", \"ContraNovo's peptide recall in ProteoBench (mass match)\", [\"proteobench\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"ContraNovo\", \"pb_recall\")\n",
+  "sources": [
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "casa_pb": {
+  "value": 0.64983,
+  "text": "0.650",
+  "desc": "Casanovo's peptide recall in ProteoBench (mass match)",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"casa_pb\", \"Casanovo's peptide recall in ProteoBench (mass match)\", [\"proteobench\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"Casanovo\", \"pb_recall\")\n",
+  "sources": [
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "prime_pb_cov": {
+  "value": 0.878023,
+  "text": "88%",
+  "desc": "Share of ProteoBench's spectra π-PrimeNovo gives a prediction for",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"prime_pb_cov\", \"Share of ProteoBench's spectra π-PrimeNovo gives a prediction for\", [\"proteobench\"], fmt=\"{:.0%}\")\ndef _():\n    return _h(\"π-PrimeNovo\", \"pb_coverage\")\n",
+  "sources": [
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "prime_pb_prec": {
+  "value": 0.682374,
+  "text": "0.682",
+  "desc": "π-PrimeNovo's peptide precision in ProteoBench (mass match), over the spectra it predicts",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"prime_pb_prec\", \"π-PrimeNovo's peptide precision in ProteoBench (mass match), over the spectra it predicts\", [\"proteobench\"], fmt=\"{:.3f}\")\ndef _():\n    return _h(\"π-PrimeNovo\", \"pb_precision\")\n",
+  "sources": [
+   {
+    "key": "proteobench",
+    "label": "ProteoBench de novo DDA-HCD submissions, mirrored in proteobench_submission and proteobench_metric",
+    "url": "https://github.com/Proteobench/Results_denovo_DDA_HCD"
+   }
+  ]
+ },
+ "prime_own": {
+  "value": 0.74,
+  "text": "0.740",
+  "desc": "π-PrimeNovo's peptide recall on the revised nine-species benchmark in its own paper",
+  "made_by": [
+   "build_site_data.py"
+  ],
+  "code": "@number(\"prime_own\", \"π-PrimeNovo's peptide recall on the revised nine-species benchmark in its own paper\", [\"tables\"], fmt=\"{:.3f}\")\ndef _():\n    return next(v[\"value\"] for v in h2h(\"π-PrimeNovo\")[\"reported\"] if v[\"self\"])\n",
+  "sources": [
+   {
+    "key": "tables",
+    "label": "denovo.sql: the verified comparison tables (paper_comparison and its child tables)",
+    "url": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql"
+   }
+  ]
+ }
+}
