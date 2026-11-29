@@ -200,6 +200,9 @@ REJECTED: dict[str, str] = {
     "US11862298B1": "Verily: predicts fragment-ion intensities from a sequence; neither claims nor description mention de novo sequencing",
     "US12362041B1": "Verily: predicts peptide retention time; never mentions de novo sequencing",
     "US12334189B2": "Tesorai: learned molecule identification against spectra; never mentions de novo sequencing",
+    "US20260279487A1": "Tesorai, a continuation-in-part of US12334189B2 (own family 101296002): clusters spectrum "
+                       "embeddings that differ between two samples and matches them to molecule embeddings; the "
+                       "claims never say de novo, the description names it only as one optional fallback",
     # Screened by title from the first full search, 2026-10-27.
     "DE10112002A1": "a designed protein domain for purification, not sequencing",
     "WO2003098219A1": "an ELISA for peptide-MHC binding",
