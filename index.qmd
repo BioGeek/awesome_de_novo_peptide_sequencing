@@ -1928,7 +1928,7 @@ breakdown_apply = {
   const others = d3.rollups(pubs_t.filter(p => p.type !== "peer-reviewed" && p.type !== "preprint"), v => v.length, p => p.type)
     .sort((a, b) => b[1] - a[1])
   const list = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]
-  return md`Since **${first_year}**, the catalog links **${n_papers}** papers to **${n_models}** entries: ${list(kinds.map(([k, n]) => `**${n}** ${kind_noun[k]}`))}. They were written by **${n_authors}** authors across **${n_countries}** countries. Of the papers, **${n_peer_reviewed}** are peer-reviewed, **${n_preprints}** are preprints, and the other ${d3.sum(others, d => d[1])} are ${list(others.map(([t, n]) => `${n} ${noun(t, n)}`))}.`
+  return md`The catalog links **${n_papers}** papers, published from **${first_year}** to **${last_year}**, to **${n_models}** entries: ${list(kinds.map(([k, n]) => `**${n}** ${kind_noun[k]}`))}. They were written by **${n_authors}** authors across **${n_countries}** countries. Of the papers, **${n_peer_reviewed}** are peer-reviewed, **${n_preprints}** are preprints, and the other ${d3.sum(others, d => d[1])} are ${list(others.map(([t, n]) => `${n} ${noun(t, n)}`))}.`
 }
 ```
 
