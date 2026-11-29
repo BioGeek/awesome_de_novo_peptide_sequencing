@@ -14,7 +14,7 @@ so with structure rather than prose. Four tables:
 | `dataset_address` | where a version LIVES | `MSV000090982`, a Hugging Face repo |
 | `publication_dataset` | what a paper DID with it | `introduces`, `trains-on`, `evaluates-on`, `uses` |
 
-**516 datasets, 562 versions, 1336 addresses, 1338 publication links over 317 papers.**
+**516 datasets, 563 versions, 1337 addresses, 1338 publication links over 317 papers.**
 
 ### What a paper did with a dataset
 
@@ -72,7 +72,7 @@ ones:
   `... 2024`, addressed as `MSV000090982#peak` and `MSV000090982#updates/...`;
   InstaNovo's `ninespecies_updated` IPC files are a second address of 2023. The
   BARE accession sits on `revised (build not stated)`, which is where a paper
-  printing only MSV000090982, or only "the revised benchmark", belongs: 20 links
+  printing only MSV000090982, or only "the revised benchmark", belongs: 19 links
   do. `build_dataset_accessions.py` resolves a bare accession to the one
   address that is bare, so those links keep landing there, and the miner's
   `VERSION_LEXICON` sends its generic revised cues to the same version. A
@@ -174,7 +174,7 @@ taken from `sed` land somewhere else and a slice silently drops a group (it
 dropped 15 of InstaNovo-FM's 24 metadata-gap accessions).
 
 **A version may have NO address, and that is a recorded fact rather than a
-missing one.** 29 of 562 versions have none, counting only addresses
+missing one.** 29 of 563 versions have none, counting only addresses
 that are not provenance. Three shapes: tiers that are not published but are
 reproducible from the raw accessions recorded as their provenance (ACFM, and
 ProteomeTools' all-confidence version, InstaNovo's AC-PT); NIST's peptide

@@ -39295,6 +39295,7 @@ INSERT INTO dataset_version VALUES(572,527,'v1','The 4,500,000-spectrum release 
 INSERT INTO dataset_version VALUES(573,528,'v1.0','110,209,043 consensus spectra from 76,615 runs of 1,549 PRIDE projects (projects with at least 20 raw files and at least 100 identified proteins per file; 71% Orbitrap, 22% timsTOF), in 90 shards of msz and Parquet with per-peak b/y annotations. Train and test were split at random by spectrum row, so draws of one peptidoform fall on both sides; the paper calls results on that consensus holdout optimistic for models trained on the matching train split (Section 3.4).',110209043,NULL,NULL,NULL,NULL,1014,'https://openreview.net/forum?id=egB7UnD256','Conclusion (p. 10): "We release MSConsensus, v1.0 (110,209,043 spectra) and the larger, provenance-complete v1.1 (186,614,685 spectra)". These are consensus spectra, up to 225 per (peptidoform, charge) cluster, not distinct acquired MS/MS scans: v1.0 is distilled from 76,615 runs and the whole build processed 3.36 billion spectra from 97,102 runs (Section 3.1).');
 INSERT INTO dataset_version VALUES(574,528,'v1.1','186,614,685 consensus spectra: v1.0''s source plus 20,487 further runs, as 1,024 Parquet parts with build parameters in each file, a run table (PRIDE project, raw file, instrument model, licence), per-cluster support and pair-level q-values. Splits are grouped by peptide backbone (modifications stripped, I/L collapsed), so all forms and draws of a peptide fall on one side.',186614685,NULL,NULL,NULL,NULL,1014,'https://openreview.net/forum?id=egB7UnD256','Conclusion (p. 10): "We release MSConsensus, v1.0 (110,209,043 spectra) and the larger, provenance-complete v1.1 (186,614,685 spectra)". These are consensus spectra, up to 225 per (peptidoform, charge) cluster, not distinct acquired MS/MS scans: v1.0 is distilled from 76,615 runs and the whole build processed 3.36 billion spectra from 97,102 runs (Section 3.1).');
 INSERT INTO dataset_version VALUES(575,529,'as deposited',NULL,NULL,NULL,NULL,NULL,'2022-12-13',NULL,NULL,NULL);
+INSERT INTO dataset_version VALUES(576,1,'revised (Zenodo July 2024)','The first Zenodo release of the re-curated benchmark, version 12819175 of the record whose September 2024 version is the published main. Its main archive ships one MGF per raw file (339, in species folders) rather than one per species, and no mzSpecLib. 2,843,631 spectra and 258,105 peptides, against main''s 2,838,117 and 168,422: a different build, 5,514 spectra larger. The September version is most likely the re-release that fixed the detection of peptides shared between species, which would make this the build before the fix. Papers that pick whole files out of the revised benchmark took them from this archive.',2843631,NULL,NULL,NULL,'2024-07-25',98,'https://doi.org/10.5281/zenodo.12819175','nine-species-main.txt in nine-species-main.zip, column #PSMs, total row: 2843631 (the September 2024 archive''s same file reads 2838117). Read from the zip''s own listing, 2026-11-29.');
 CREATE TABLE dataset_address (
     id                 INTEGER PRIMARY KEY,
     dataset_version_id INTEGER NOT NULL REFERENCES dataset_version(id),
@@ -40641,6 +40642,7 @@ INSERT INTO dataset_address VALUES(1348,572,'Hugging Face','PanLiu/DarkSpec','ht
 INSERT INTO dataset_address VALUES(1349,573,'DOI','10.7910/DVN/NUCT4N','https://doi.org/10.7910/DVN/NUCT4N','Harvard Dataverse, both versions',0);
 INSERT INTO dataset_address VALUES(1350,574,'DOI','10.7910/DVN/NUCT4N','https://doi.org/10.7910/DVN/NUCT4N','Harvard Dataverse, both versions',0);
 INSERT INTO dataset_address VALUES(1351,575,'PRIDE','PXD036445','https://www.ebi.ac.uk/pride/archive/projects/PXD036445',NULL,0);
+INSERT INTO dataset_address VALUES(1352,576,'Zenodo','10.5281/zenodo.12819175','https://doi.org/10.5281/zenodo.12819175','main variant, one MGF per raw file',0);
 CREATE TABLE publication_dataset (
     id                 INTEGER PRIMARY KEY,
     publication_id     INTEGER NOT NULL REFERENCES publication(id),
@@ -41985,7 +41987,7 @@ INSERT INTO publication_dataset VALUES(1682,1016,279,302,'uses');
 INSERT INTO publication_dataset VALUES(1683,1016,529,575,'uses');
 INSERT INTO publication_dataset VALUES(1684,744,529,575,'uses');
 INSERT INTO publication_dataset VALUES(1685,1017,1,1,'evaluates-on');
-INSERT INTO publication_dataset VALUES(1686,1017,1,533,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1686,1017,1,576,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
