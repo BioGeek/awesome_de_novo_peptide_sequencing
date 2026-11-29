@@ -6374,6 +6374,7 @@ institutions	1450	gec-aei-electronics-ltd
 institutions	1451	argonne-national-laboratory
 institutions	1452	universidad-autonoma-de-queretaro
 institutions	1453	universidad-nacional-autonoma-de-mexico
+institutions	1454	the-laboratory-for-molecular-infection-medicine-sweden
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7452,6 +7453,7 @@ publications	1012	some-problems-associated-with-the-amino-acid-sequence-analysis
 publications	1013	mass-spectrometric-determination-of-the-amino-acid-sequences-in-peptides
 publications	1014	msconsensus-a-hundred-million-scale-batch-effect-suppressed-dataset-and
 publications	1015	unveiling-the-proteomic-complexity-of-poecilotheria-regalis-venom
+publications	1016	novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

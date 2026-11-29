@@ -14,7 +14,7 @@ so with structure rather than prose. Four tables:
 | `dataset_address` | where a version LIVES | `MSV000090982`, a Hugging Face repo |
 | `publication_dataset` | what a paper DID with it | `introduces`, `trains-on`, `evaluates-on`, `uses` |
 
-**515 datasets, 561 versions, 1335 addresses, 1332 publication links over 315 papers.**
+**515 datasets, 561 versions, 1335 addresses, 1334 publication links over 316 papers.**
 
 ### What a paper did with a dataset
 
