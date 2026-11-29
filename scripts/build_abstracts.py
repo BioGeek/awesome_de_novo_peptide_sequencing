@@ -45,14 +45,11 @@ from pathlib import Path
 import requests
 
 import openalex_key
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB_PATH = Path(__file__).resolve().parent.parent / "denovo.db"
 
-USER_AGENT = (
-    "awesome-de-novo-peptide-sequencing/0.1 "
-    "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-    "mailto:j.vangoey@instadeep.com)"
-)
+USER_AGENT = contact.user_agent()
 
 BIORXIV_BASE = "https://api.biorxiv.org/details/biorxiv"
 ARXIV_BASE = "http://export.arxiv.org/api/query"

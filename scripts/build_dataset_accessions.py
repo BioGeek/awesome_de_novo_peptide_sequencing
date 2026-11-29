@@ -43,6 +43,7 @@ import sqlite3
 import subprocess
 import sys
 import zipfile
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB = (pathlib.Path(__file__).resolve().parent.parent / "denovo.db")
 DEFAULT_DIR = pathlib.Path.home() / "Documents" / "de_novo_peptide_sequencing"  # = build_pdf_library.DEFAULT_DIR
@@ -115,7 +116,7 @@ def datacite_attributes(doi: str, cache: pathlib.Path) -> dict:
         payload = json.loads(key.read_text())
     else:
         out = subprocess.run(
-            ["curl", "-s", "-A", "awesome-de-novo (mailto:j.vangoey@instadeep.com)",
+            ["curl", "-s", "-A", contact.user_agent("awesome-de-novo"),
              f"https://api.datacite.org/dois/{doi}"],
             capture_output=True, text=True, timeout=60).stdout
         try:

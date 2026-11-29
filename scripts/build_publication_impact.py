@@ -22,14 +22,11 @@ import requests
 from rapidfuzz import fuzz
 
 import openalex_key
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB_PATH = Path(__file__).resolve().parent.parent / "denovo.db"
 OPENALEX_BASE = "https://api.openalex.org/works"
-USER_AGENT = (
-    "awesome-de-novo-peptide-sequencing/0.1 "
-    "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-    "mailto:j.vangoey@instadeep.com)"
-)
+USER_AGENT = contact.user_agent()
 REQUEST_DELAY = 0.2
 TITLE_MATCH_THRESHOLD = 92
 
@@ -73,7 +70,7 @@ def get_json(url: str, params: dict | None = None) -> dict | None:
 def fetch_by_doi(doi: str) -> dict | None:
     return get_json(
         f"{OPENALEX_BASE}/https://doi.org/{requests.utils.quote(doi, safe='')}",
-        params={"mailto": "j.vangoey@instadeep.com"},
+        params=contact.mailto_params(),
     )
 
 
@@ -84,7 +81,7 @@ def fetch_by_title(title: str) -> tuple[dict | None, float | None]:
             "search": title,
             "per-page": 5,
             "select": "id,display_name,doi,cited_by_count",
-            "mailto": "j.vangoey@instadeep.com",
+            **contact.mailto_params(),
         },
     )
     if not body:

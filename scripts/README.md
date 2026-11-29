@@ -1,7 +1,7 @@
 # Scripts
 
 Everything that builds, refreshes, mines or checks the catalog. This folder
-holds **36 scripts**; every one has an entry below, under a heading that is its
+holds **37 scripts**; every one has an entry below, under a heading that is its
 filename, and `check_counts.py` fails the commit when the two drift apart:
 **0 scripts** lack an entry below, and **0 entries** name a script that does not
 exist.
@@ -210,6 +210,13 @@ stability; this guards URL existence (a slug computed differently for a page and
 a link to it 404s). Runs in CI (`check-links.yml`).
 
 ## Shared modules
+
+### `contact.py`
+Reads the polite-pool contact address from `$DENOVO_CONTACT` and builds the
+User-Agent and the OpenAlex `mailto` parameter that every builder calling
+OpenAlex, Crossref, Unpaywall, DataCite or Europe PMC sends. Unset, the
+builders name only themselves and the repository. Set it in your shell profile;
+the refresh workflows pass the repository variable of the same name.
 
 ### `openalex_key.py`
 Reads `OPENALEX_API_KEY` from the environment or `.env` and adds it only to

@@ -58,9 +58,10 @@ import sqlite3
 import subprocess
 import sys
 from datetime import date
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB = (pathlib.Path(__file__).resolve().parent.parent / "denovo.db")
-UA = "awesome-de-novo (mailto:j.vangoey@instadeep.com)"
+UA = contact.user_agent("awesome-de-novo")
 
 # Hosts where a 200 means the bytes are there, because the host is an archive
 # that serves files rather than pages.

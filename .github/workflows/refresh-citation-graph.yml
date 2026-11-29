@@ -45,6 +45,9 @@ jobs:
         # INSERT OR IGNORE so existing edges aren't re-touched, but Crossref
         # / Semantic Scholar may have surfaced newly-indexed references for
         # pubs we previously processed.
+        env:
+          # The polite-pool contact for OpenAlex and Crossref; see scripts/contact.py.
+          DENOVO_CONTACT: ${{ vars.DENOVO_CONTACT }}
         run: |
           uv run python scripts/build_citations.py
           sqlite3 denovo.db .dump > denovo.sql

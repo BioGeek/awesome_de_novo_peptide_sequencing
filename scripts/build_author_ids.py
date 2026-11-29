@@ -54,15 +54,12 @@ from collections import defaultdict
 from pathlib import Path
 
 import requests
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB_PATH = Path(__file__).resolve().parent.parent / "denovo.db"
 AUDIT_PATH = Path(__file__).resolve().parent.parent / "author_id_audit.csv"
 
-USER_AGENT = (
-    "awesome-de-novo-peptide-sequencing/0.1 "
-    "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-    "mailto:j.vangoey@instadeep.com)"
-)
+USER_AGENT = contact.user_agent()
 OPENALEX_BASE = "https://api.openalex.org/works"
 CROSSREF_BASE = "https://api.crossref.org/works"
 ORCID_SEARCH = "https://pub.orcid.org/v3.0/expanded-search/"

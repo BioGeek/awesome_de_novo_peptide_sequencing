@@ -46,13 +46,13 @@ from collections import defaultdict
 from pathlib import Path
 
 import openalex_key
+import contact  # $DENOVO_CONTACT, see contact.py
 
 HERE = Path(__file__).resolve().parent.parent
 DB_PATH = HERE / "denovo.db"
 WATCHLIST = HERE / "WATCHLIST.md"
 DECISIONS = HERE / "screening_decisions.tsv"
 API = "https://api.openalex.org/works"
-MAILTO = "j.vangoey@instadeep.com"
 BACKWARD_BATCH = 50      # ids per request when fetching our own works
 FORWARD_BATCH = 20       # ids per cites: request; longer filters get rejected
 RETRIES = 3
@@ -60,11 +60,11 @@ RETRIES = 3
 
 def get(params: dict) -> dict:
     """GET with a short retry. OpenAlex 429s under load and 500s occasionally."""
-    params = openalex_key.with_key(API, {**params, "mailto": MAILTO})
+    params = openalex_key.with_key(API, {**params, **contact.mailto_params()})
     url = f"{API}?{urllib.parse.urlencode(params)}"
     for attempt in range(RETRIES):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": f"awesome-de-novo ({MAILTO})"})
+            req = urllib.request.Request(url, headers={"User-Agent": contact.user_agent("awesome-de-novo")})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:

@@ -49,11 +49,12 @@ import tempfile
 
 import build_pdf_library as bpl
 import build_paper_comparisons as B
+import contact  # $DENOVO_CONTACT, see contact.py
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 CACHE = HERE / ".cache" / "arxiv-src"
 OUT = HERE / "table_structure_candidates.csv"
-UA = "awesome-de-novo (mailto:j.vangoey@instadeep.com)"
+UA = contact.user_agent("awesome-de-novo")
 
 
 def arxiv_id(doi: str | None, url: str | None) -> str | None:

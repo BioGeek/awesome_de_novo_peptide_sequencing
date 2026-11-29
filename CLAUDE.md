@@ -37,6 +37,7 @@ CLAUDE.md holds what every change needs. Everything specific to one area is in `
 ```bash
 # Environment (Python >=3.12, managed by uv)
 uv sync                          # install deps from pyproject.toml / uv.lock
+export DENOVO_CONTACT=you@example.org   # polite-pool contact the API builders send (scripts/contact.py)
 uv run jupyter notebook plots.ipynb
 
 # Regenerate the SQL dump after any change to denovo.db, commit BOTH files together

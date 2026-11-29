@@ -32,12 +32,13 @@ from pathlib import Path
 
 import requests
 from rapidfuzz import fuzz, process
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB_PATH    = Path(__file__).resolve().parent.parent / "denovo.db"
 AUDIT_PATH = Path(__file__).resolve().parent.parent / "citation_audit.csv"
 REFUSED_PATH = Path(__file__).resolve().parent.parent / "citation_refused.csv"
 
-USER_AGENT     = "awesome-de-novo-peptide-sequencing/0.1 (https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; mailto:j.vangoey@instadeep.com)"
+USER_AGENT     = contact.user_agent()
 CROSSREF_BASE  = "https://api.crossref.org/works"
 SS_BASE        = "https://api.semanticscholar.org/graph/v1/paper"
 

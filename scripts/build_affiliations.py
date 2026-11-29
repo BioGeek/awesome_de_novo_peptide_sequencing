@@ -103,16 +103,13 @@ import requests
 from build_author_ids import same_person, tokens  # noqa: F401  (tokens re-exported)
 
 import openalex_key
+import contact  # $DENOVO_CONTACT, see contact.py
 
 DB_PATH = Path(__file__).resolve().parent.parent / "denovo.db"
 AUDIT_PATH = Path(__file__).resolve().parent.parent / "affiliation_audit.csv"
 CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache" / "openalex"
 
-USER_AGENT = (
-    "awesome-de-novo-peptide-sequencing/0.1 "
-    "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-    "mailto:j.vangoey@instadeep.com)"
-)
+USER_AGENT = contact.user_agent()
 WORKS_BASE = "https://api.openalex.org/works"
 INSTITUTIONS_BASE = "https://api.openalex.org/institutions"
 REQUEST_DELAY = 0.12   # OpenAlex allows 10 req/sec for the polite pool

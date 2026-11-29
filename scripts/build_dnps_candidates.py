@@ -59,6 +59,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from rapidfuzz import fuzz
+import contact  # $DENOVO_CONTACT, see contact.py
 
 HERE = Path(__file__).resolve().parent.parent
 DB_PATH = HERE / "denovo.db"
@@ -69,10 +70,7 @@ OUT = HERE / "dnps_candidates.csv"
 DECISIONS = HERE / "screening_decisions.tsv"
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s`)>,]+")
 SPACE = "yangtingpeng/DNPS-DR"
-MAILTO = "j.vangoey@instadeep.com"
-UA = ("awesome_de_novo_peptide_sequencing/1.0 "
-      "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-      f"mailto:{MAILTO})")
+UA = contact.user_agent("awesome_de_novo_peptide_sequencing/1.0")   # $DENOVO_CONTACT, see contact.py
 
 # A title must say it sequences, and say what: both halves are required.
 SEQ = re.compile(r"de ?novo[^.]{0,40}?sequenc|sequenc\w*[^.]{0,30}de ?novo", re.I)

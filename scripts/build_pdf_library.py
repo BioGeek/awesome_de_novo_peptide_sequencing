@@ -84,9 +84,10 @@ import tempfile
 import time
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from rapidfuzz import fuzz
+import contact  # $DENOVO_CONTACT, see contact.py
 
 HERE = Path(__file__).resolve().parent.parent
 DB_PATH = HERE / "denovo.db"
@@ -102,10 +103,7 @@ def pdf_dir(root: Path) -> Path:
     d = root / PDF_SUBDIR
     d.mkdir(parents=True, exist_ok=True)
     return d
-MAILTO = "j.vangoey@instadeep.com"          # same contact the other builders send
-UA = ("awesome_de_novo_peptide_sequencing/1.0 "
-      "(https://github.com/BioGeek/awesome_de_novo_peptide_sequencing; "
-      f"mailto:{MAILTO})")
+UA = contact.user_agent("awesome_de_novo_peptide_sequencing/1.0")   # $DENOVO_CONTACT, see contact.py
 # A desktop browser's UA, sent only when --browser-ua is passed. The papers it
 # is for are ones a source reports as OPEN ACCESS and which a person can open in
 # a browser and save; what blocks the scripted fetch is bot detection, not a
@@ -673,12 +671,12 @@ def candidates(cache: Path, pub: dict) -> tuple[list[tuple[str, str]], bool]:
             if epmc_verdict:
                 free = True
         oa = get_json(cache, f"oa_{doi}",
-                      f"https://api.openalex.org/works/doi:{doi}?mailto={MAILTO}")
+                      f"https://api.openalex.org/works/doi:{doi}?{urlencode(contact.mailto_params())}")
     else:
         q = re.sub(r"[^A-Za-z0-9 ]+", " ", pub["title"])[:180].strip()
         res = get_json(cache, f"oatitle_{norm(pub['title'])[:120]}",
-                       "https://api.openalex.org/works?per-page=1&mailto="
-                       + MAILTO + "&filter=title.search:" + quote(q, safe=""))
+                       "https://api.openalex.org/works?" + urlencode({"per-page": 1, **contact.mailto_params()})
+                       + "&filter=title.search:" + quote(q, safe=""))
         hits = res.get("results") or []
         oa = hits[0] if hits else {}
     # Note the key: OpenAlex puts is_oa under open_access, not at the top level,
