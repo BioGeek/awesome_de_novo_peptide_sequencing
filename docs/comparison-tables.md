@@ -254,7 +254,7 @@ it and put its numbers beside another paper's:
 Plus the view **`paper_comparison_measurement`**, which flattens a result
 with its paper, method and dataset and is where a standardised table starts.
 
-**145 verified tables from 41 papers, 7299 measurements.** The 233 refusals the
+**158 verified tables from 44 papers, 7513 measurements.** The 253 refusals the
 reviewer confirmed are kept as `rejected`, with their reason and no cells, so
 a refusal is a recorded decision and not an absence.
 
@@ -720,7 +720,7 @@ them corrected silently:
 
 ### On the algorithm pages
 
-**32 methods carry a `## Reported comparisons` section**, placed after
+**34 methods carry a `## Reported comparisons` section**, placed after
 `## Benchmarks` so a reader meets the independently run numbers first. One
 STANDARDISED table per printed table (or dataset part): methods down the side,
 species then metric across, every value on 0-1 at the

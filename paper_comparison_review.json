@@ -27,6 +27,41 @@
   "pub": 10,
   "state": "dismissed"
  },
+ "p1014-pg10-t8": {
+  "cells": 2,
+  "label": "Table 8",
+  "on": "2026-11-26",
+  "pub": 1014,
+  "state": "approved"
+ },
+ "p1014-pg6-t2": {
+  "cells": 0,
+  "label": "Table2",
+  "on": "2026-11-26",
+  "pub": 1014,
+  "state": "dismissed"
+ },
+ "p1014-pg7-t5": {
+  "cells": 0,
+  "label": "Table5",
+  "on": "2026-11-26",
+  "pub": 1014,
+  "state": "dismissed"
+ },
+ "p1014-pg8-t6": {
+  "cells": 0,
+  "label": "Table6",
+  "on": "2026-11-26",
+  "pub": 1014,
+  "state": "dismissed"
+ },
+ "p1014-pg9-t7": {
+  "cells": 0,
+  "label": "Table 7",
+  "on": "2026-11-26",
+  "pub": 1014,
+  "state": "dismissed"
+ },
  "p102-pg6-t2": {
   "cells": 9,
   "label": "Table2",
@@ -853,6 +888,13 @@
   "pub": 255,
   "state": "approved"
  },
+ "p265-pg50-t5.4": {
+  "cells": 0,
+  "label": "Table 5.4",
+  "on": "2026-11-26",
+  "pub": 265,
+  "state": "dismissed"
+ },
  "p266-pg10-t3": {
   "cells": 0,
   "label": "Table 3",
@@ -1013,6 +1055,34 @@
   "on": "2026-10-03",
   "pub": 30,
   "state": "approved"
+ },
+ "p308-pg16-t3": {
+  "cells": 0,
+  "label": "Table 3",
+  "on": "2026-11-26",
+  "pub": 308,
+  "state": "dismissed"
+ },
+ "p308-pg18-t4": {
+  "cells": 0,
+  "label": "Table 4",
+  "on": "2026-11-26",
+  "pub": 308,
+  "state": "dismissed"
+ },
+ "p308-pg19-t5": {
+  "cells": 0,
+  "label": "Table 5",
+  "on": "2026-11-26",
+  "pub": 308,
+  "state": "dismissed"
+ },
+ "p308-pg5-t2": {
+  "cells": 0,
+  "label": "Table 2",
+  "on": "2026-11-26",
+  "pub": 308,
+  "state": "dismissed"
  },
  "p309-pg3-t1": {
   "cells": 0,
@@ -1756,6 +1826,69 @@
   "pub": 440,
   "state": "dismissed"
  },
+ "p441-pg3-t1": {
+  "cells": 0,
+  "label": "Table1",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "dismissed"
+ },
+ "p441-pg6-t2-hc-pt": {
+  "cells": 6,
+  "label": "Table2 [HC-PT]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg6-t2-nine-species": {
+  "cells": 6,
+  "label": "Table2 [Nine-species]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg6-t2-seven-species": {
+  "cells": 6,
+  "label": "Table2 [Seven-species]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg7-t3-hc-pt": {
+  "cells": 6,
+  "label": "Table3 [HC-PT]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg7-t3-nine-species": {
+  "cells": 6,
+  "label": "Table3 [Nine-species]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg7-t3-seven-species": {
+  "cells": 6,
+  "label": "Table3 [Seven-species]",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "approved"
+ },
+ "p441-pg7-t4": {
+  "cells": 0,
+  "label": "Table 4",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "dismissed"
+ },
+ "p441-pg9-t5": {
+  "cells": 0,
+  "label": "Table5",
+  "on": "2026-11-26",
+  "pub": 441,
+  "state": "dismissed"
+ },
  "p447-pg5-t1": {
   "cells": 0,
   "label": "Table 1",
@@ -1854,6 +1987,20 @@
   "pub": 53,
   "state": "dismissed"
  },
+ "p551-pg2-t1": {
+  "cells": 0,
+  "label": "Table 1",
+  "on": "2026-11-26",
+  "pub": 551,
+  "state": "dismissed"
+ },
+ "p551-pg4-t2": {
+  "cells": 0,
+  "label": "Table 2",
+  "on": "2026-11-26",
+  "pub": 551,
+  "state": "dismissed"
+ },
  "p556-pg62-t4.4-img": {
   "cells": 0,
   "label": "Table 4.4",
@@ -1916,6 +2063,13 @@
   "on": "2026-10-03",
   "pub": 58,
   "state": "approved"
+ },
+ "p589-pg39-supplementary-table-3": {
+  "cells": 0,
+  "label": "Supplementary Table 3",
+  "on": "2026-11-26",
+  "pub": 589,
+  "state": "dismissed"
  },
  "p618-pg4-t1": {
   "cells": 0,
@@ -2211,6 +2365,69 @@
   "pub": 77,
   "state": "dismissed"
  },
+ "p78-pg3-t1": {
+  "cells": 0,
+  "label": "Table1",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "dismissed"
+ },
+ "p78-pg6-t2-hc-pt": {
+  "cells": 6,
+  "label": "Table2 [HC-PT]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg6-t2-nine-species": {
+  "cells": 6,
+  "label": "Table2 [Nine-species]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg6-t2-seven-species": {
+  "cells": 6,
+  "label": "Table2 [Seven-species]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg7-t3-hc-pt": {
+  "cells": 6,
+  "label": "Table3 [HC-PT]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg7-t3-nine-species": {
+  "cells": 6,
+  "label": "Table3 [Nine-species]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg7-t3-seven-species": {
+  "cells": 6,
+  "label": "Table3 [Seven-species]",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "approved"
+ },
+ "p78-pg7-t4": {
+  "cells": 0,
+  "label": "Table 4",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "dismissed"
+ },
+ "p78-pg9-t5": {
+  "cells": 0,
+  "label": "Table5",
+  "on": "2026-11-26",
+  "pub": 78,
+  "state": "dismissed"
+ },
  "p85-pg5-t2": {
   "cells": 0,
   "label": "Table2",
@@ -2463,6 +2680,13 @@
   "pub": 979,
   "state": "dismissed"
  },
+ "p98-pg2-t1": {
+  "cells": 0,
+  "label": "Table 1",
+  "on": "2026-11-26",
+  "pub": 98,
+  "state": "dismissed"
+ },
  "p981-pg24-t10": {
   "cells": 0,
   "label": "Table 10",
@@ -2650,6 +2874,13 @@
   "label": "Table 2",
   "on": "2026-10-16",
   "pub": 990,
+  "state": "dismissed"
+ },
+ "p997-pg7-t1": {
+  "cells": 0,
+  "label": "Table 1",
+  "on": "2026-11-26",
+  "pub": 997,
   "state": "dismissed"
  }
 }

@@ -967,7 +967,8 @@ CREATE TABLE IF NOT EXISTS paper_comparison_result (
     is_self           INTEGER NOT NULL DEFAULT 0,   -- the paper's own method
     metric            TEXT NOT NULL CHECK (metric IN ('precision','recall','auc',
                           'precision@cov1','ptm-precision','ptm-recall','accuracy',
-                          'accuracy-filtered','coverage','positional-accuracy')),
+                          'accuracy-filtered','coverage','positional-accuracy',
+                          'ap','f1')),
     level             TEXT NOT NULL CHECK (level IN ('peptide','amino acid','ptm')),
     -- The table's dataset, or the ROW's where the rows are datasets
     -- (InstaNovo's results tables, see ROW_DATASET): one dataset per table
@@ -1229,7 +1230,7 @@ def main() -> int:
         SELECT DISTINCT p.id, p.title, p.publication_date FROM publication p
           JOIN publication_algorithm pa ON pa.publication_id = p.id AND pa.role='describes'
           JOIN algorithm a ON a.id = pa.algorithm_id
-         WHERE a.kind IN ('algorithm', 'post-processor') ORDER BY p.id""").fetchall()
+         WHERE a.kind IN """ + B.MINED_KINDS_SQL + """ ORDER BY p.id""").fetchall()
 
     # A CROP IS RE-RENDERED ONLY IF IT MOVED. Every pass used to run pdftoppm
     # over every page of every paper, which is almost all of the several

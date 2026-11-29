@@ -183,6 +183,17 @@ CELL_MARKERS: dict[tuple[int, str], dict[str, dict]] = {
 # which rejected the whole table. A URL is not a measurement in any layout, so
 # it is dropped before the cell guards see it rather than being allowed to fail
 # them.
+# WHICH PAPERS ARE MINED: those that describe a method, and since 2026-11-26
+# those that describe a benchmark. A benchmark paper's table is the
+# independent half of the evidence: every model in it is a baseline, so its
+# rows land on each model's page under "Compared against in other papers". It
+# is also where the retrained-versus-released trap lives (NovoBench retrains
+# every architecture), which is why each such table is reviewed and its basis
+# recorded like any other. MSConsensus's Table 8, released InstaNovo 1.2.2 and
+# Casanovo 5.1.2 on one holdout, was the table that prompted it.
+MINED_KINDS = ("algorithm", "post-processor", "benchmark")
+MINED_KINDS_SQL = "(" + ", ".join(f"'{kind}'" for kind in MINED_KINDS) + ")"
+
 URLISH = re.compile(r"(?i)^(?:https?://|www\.|doi:|10\.\d{4,}/)\S*$")
 # A row of raw counts is not a row of measurements. pNovo 3's '#TotalPSMs' row
 # sits under seven percentages, and its 62,089 against their 64.6 tripped the
@@ -250,8 +261,11 @@ METRIC_WORDS = [
     (re.compile(r"(?i)ptm[- ]?prec"), "ptm-precision"),
     (re.compile(r"(?i)ptm[- ]?rec"), "ptm-recall"),
     (re.compile(r"(?i)\bAUC\b|area under"), "auc"),
-    (re.compile(r"(?i)\bAP\b|average precision"), "ap"),
-    (re.compile(r"(?i)\bF1\b|f1[- ]score"), "f1"),
+    # 'AP' and 'F1' also GLUED to their level, as the text layer delivers
+    # MSConsensus's Table 8 headers: 'PeptideAP↑', 'AAAP↑', 'AAF1↑'. Unread, the
+    # leftover header became the column's subset.
+    (re.compile(r"(?i)(?:\b|(?<=AA)|(?<=Peptide))AP\b|average precision"), "ap"),
+    (re.compile(r"(?i)(?:\b|(?<=AA))F1\b|f1[- ]score"), "f1"),
     (re.compile(r"(?i)precision|\bprec\b|\bprec\."), "precision"),
     (re.compile(r"(?i)recall|\brec\b|\brec\."), "recall"),
     # Footnoted variants of accuracy, printed as extra numbers inside a cell
@@ -272,7 +286,7 @@ METRIC_WORDS = [
 # and last rows of such a group with no level at all.
 LEVEL_WORDS = [
     # 'AAid' is BiATNovo's preprint's own abbreviation ('Precision_AAid(%)').
-    (re.compile(r"(?i)amino[- ]?acid|\bamino\b|\bAA(?:id)?\b|residue[- ]level"), "amino acid"),
+    (re.compile(r"(?i)amino[- ]?acid|\bamino\b|\bAA(?:id)?\b|\bAA(?=AP\b|F1\b)|residue[- ]level"), "amino acid"),
     (re.compile(r"(?i)peptide|\bpep\b|\bpept\.|full[- ]sequence"), "peptide"),
     # 'PTMs' and the glued 'PTMsprecision' too: AdaNovo heads its PTM table
     # 'PTMs precision', which the old '\bPTM\b' missed, leaving only the
@@ -3896,7 +3910,7 @@ def main() -> int:
         SELECT DISTINCT p.id, p.title FROM publication p
           JOIN publication_algorithm pa ON pa.publication_id = p.id AND pa.role = 'describes'
           JOIN algorithm a ON a.id = pa.algorithm_id
-         WHERE a.kind IN ('algorithm', 'post-processor') ORDER BY p.id""").fetchall()
+         WHERE a.kind IN """ + MINED_KINDS_SQL + """ ORDER BY p.id""").fetchall()
 
     audit: list[dict] = []
     tally: collections.Counter = collections.Counter()
@@ -4327,6 +4341,18 @@ ROW_SUBSET_OVERRIDE: dict[tuple[int, str], list[str]] = {}
 # is what `basis_cue` stores: B1 in the plan says a basis is licensed by a
 # sentence, and a curated entry is that sentence written down.
 TABLE_BASIS: dict[tuple[int, str], dict[str, tuple[str, str]]] = {
+    # NovoBench, Tables 2 and 3, both versions (Section 7.1, "Experimental
+    # Settings"): every architecture is trained from scratch with batch size 32
+    # for 30 epochs and the lowest-validation-loss checkpoint, EXCEPT InstaNovo,
+    # which is the released model and is not run on seven-species at all.
+    **{(pid, t): {"InstaNovo": ("released", 'We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.'),
+                  "*": ("retrained", 'We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.')}
+       for pid in (78, 441) for t in ("Table2", "Table3")},
+    # MSConsensus, Table 8: the released checkpoints, casanovo_v5_0_0_v5_0_0.ckpt
+    # under Casanovo 5.1.2 and instanovo-v1.2.0.ckpt under InstaNovo 1.2.2,
+    # InstaNovo without its InstaNovo+ refiner.
+    (1014, "Table 8"): {"InstaNovo": ("released", 'Both were run through their official entry points (casanovo sequence evaluate, with tokenizer style matched to the checkpoint, and instanovo evaluate on UNIMOD-formatted MGFs) on the consensus holdout; neither checkpoint was trained on MSConsensus.'),
+                        "Casanovo": ("released", 'Both were run through their official entry points (casanovo sequence evaluate, with tokenizer style matched to the checkpoint, and instanovo evaluate on UNIMOD-formatted MGFs) on the consensus holdout; neither checkpoint was trained on MSConsensus.')},
     # RankNovo, its base-model tables: Casanovo V2 and ContraNovo are the
     # released models, the reverse-decoding ones RankNovo's own training.
     # Plain Casanovo, the original, is a baseline with no sentence about
@@ -4978,6 +5004,11 @@ TABLE_SELF: dict[tuple[int, str], list[str]] = {
 
 
 TABLE_DATASET: dict[tuple[int, str], tuple[str | None, str] | tuple[str | None, str, str]] = {
+    # MSConsensus, Table 8: "De novo peptide sequencing on the v1.0 consensus
+    # holdout". v1.0's train and test were split at random by spectrum row
+    # (Section 3.4), so draws of one peptidoform sit on both sides; neither
+    # InstaNovo 1.2.2 nor Casanovo 5.1.2 was trained on MSConsensus.
+    (1014, "Table 8"): ("MSConsensus", "the v1.0 consensus holdout", "v1.0"),
     # RankNovo's arXiv Table 1 holds both versions, one block each, so the
     # table names the benchmark and ROW_VERSION gives each row its version.
     (352, "Table1"): ("Nine-species benchmark", "9-species-V1 and 9-species-V2, a block each"),
@@ -5140,6 +5171,15 @@ TABLE_DATASET: dict[tuple[int, str], tuple[str | None, str] | tuple[str | None, 
 # {"rows": [...]} for one per row that carries values.
 TABLE_METRIC: dict[tuple[int, str],
                    tuple[str, str] | list[tuple[str, str]] | dict] = {
+    # MSConsensus, Table 8: Peptide AP, AA AP, AA Precision, AA Recall, AA F1.
+    # The caption's "AP (primary)" had lent AP to all five columns. Section
+    # 5.3 defines them: AP integrates precision over coverage, predictions
+    # sorted by confidence; "AA precision = correct / predicted amino acids;
+    # AA recall = correct / true amino acids", a residue correct when its
+    # prefix mass is within 0.1 Da, a peptide when all its residues are.
+    (1014, "Table 8"): [("ap", "peptide"), ("ap", "amino acid"),
+                        ("precision", "amino acid"), ("recall", "amino acid"),
+                        ("f1", "amino acid")],
     # MassNet's source-data sheets name the column 'Pep_Precision', but the
     # figures' axes say peptide recall and so does the prose, whose numbers
     # are the sheet's rounded: HCC "a peptide recall of 0.68" is 0.676, and
@@ -5647,6 +5687,17 @@ def emit(con, base, tb, vocab, index, subject, near, whole, audit, tally, show,
     # InstaNovo+ results table was refused for lacking an InstaNovo column.
     own_ids = {aid for aid, _n in tb.get("own_methods") or []} or (
         {subject["id"]} if subject else set())
+    # A BENCHMARK PAPER HAS NO SELF COLUMN TO REQUIRE. What it describes is
+    # the benchmark, never a row of its own tables: every model in them is a
+    # baseline it ran. So N2 is waived when everything the paper describes is
+    # a benchmark, and only then; N1 and G6 still demand two or more
+    # resolved, distinct methods. MSConsensus's Table 8 and NovoBench's
+    # Tables 2 and 3 were refused here before benchmark papers were mined.
+    own_kinds = {kind for (kind,) in con.execute(
+        "SELECT kind FROM algorithm WHERE id IN (%s)" % ",".join("?" * len(own_ids)),
+        tuple(own_ids))} if own_ids else set()
+    if own_kinds == {"benchmark"}:
+        own_ids = set()
     if own_ids and not any(v[0] in own_ids for v in methods.values()):
         raise Reject("N2 no self column")
     # AN ABLATION BY STRUCTURE, whatever its caption says. C2 reads the

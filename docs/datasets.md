@@ -96,7 +96,7 @@ ones:
   train/validation/test split and its own DOI (`10.57967/hf/3821`), which makes
   it the only version reproducible by citation alone. Its 499,402 training
   spectra are the same count `BENCHMARKS.md` records NovoBench retraining every
-  architecture on.
+  architecture but InstaNovo on.
 - **ProteoBench selection**, the 779,879 spectra that benchmark scores against.
 
 A fifth row, dIon's **representation benchmark** (publication 981), is derived

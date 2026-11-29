@@ -1,9 +1,9 @@
 {
  "min_shared": 3,
- "n_tables": 137,
- "n_papers": 37,
- "n_reprint_values": 2316,
- "n_baseline_series": 1132,
+ "n_tables": 150,
+ "n_papers": 40,
+ "n_reprint_values": 2418,
+ "n_baseline_series": 1244,
  "n_testable": 249,
  "n_testable_cells": 2333,
  "n_repeat_series": 67,

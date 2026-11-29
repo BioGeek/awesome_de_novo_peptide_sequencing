@@ -1,7 +1,7 @@
 {
  "n_tables": {
-  "value": 137,
-  "text": "137",
+  "value": 150,
+  "text": "150",
   "desc": "Verified comparison tables with a catalogued dataset",
   "made_by": [
    "build_site_data.py"
@@ -16,8 +16,8 @@
   ]
  },
  "n_papers": {
-  "value": 37,
-  "text": "37",
+  "value": 40,
+  "text": "40",
   "desc": "Papers those tables come from",
   "made_by": [
    "build_site_data.py"
@@ -48,8 +48,8 @@
   ]
  },
  "n_baseline_series": {
-  "value": 1132,
-  "text": "1,132",
+  "value": 1244,
+  "text": "1,244",
   "desc": "Baseline series: one competing model's numbers in one table, for one metric, level and dataset version",
   "made_by": [
    "build_site_data.py"

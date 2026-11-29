@@ -427,9 +427,14 @@ CLAIMS: list[tuple[str, str, str, object]] = [
      "SELECT COUNT(*) FROM paper_comparison WHERE review_status='rejected'"),
     ("docs/comparison-tables.md", "verified tables without the paper's own method",
      r"(\d+) verified tables without a result for the paper's own method",
+     # A benchmark paper's tables are exempt: what it describes is the
+     # benchmark, never a row, so every model in them is a baseline.
      "SELECT COUNT(*) FROM paper_comparison c WHERE review_status='verified' "
      "AND NOT EXISTS (SELECT 1 FROM paper_comparison_result r "
-     "WHERE r.comparison_id = c.id AND r.is_self = 1)"),
+     "WHERE r.comparison_id = c.id AND r.is_self = 1) "
+     "AND EXISTS (SELECT 1 FROM publication_algorithm pa JOIN algorithm a "
+     "ON a.id = pa.algorithm_id WHERE pa.publication_id = c.publication_id "
+     "AND pa.role = 'describes' AND a.kind <> 'benchmark')"),
     ("docs/comparison-tables.md", "duplicate measurements",
      r"(\d+) duplicate\s+measurements within a table",
      # The DATASET VERSION is part of a measurement: RankNovo's arXiv Table 1
@@ -443,9 +448,16 @@ CLAIMS: list[tuple[str, str, str, object]] = [
      # kind = 'comparison' only: an own-results table compares nothing and is
      # kept off the method pages, so InstaNovo and InstaNovo+, whose only
      # tables are their own results, carry no such section.
-     "SELECT COUNT(DISTINCT r.algorithm_id) FROM paper_comparison_result r "
+     # ...plus each benchmark whose paper prints a verified table: its page
+     # takes them through the describing paper (build_pages.py, bench_of).
+     "SELECT COUNT(*) FROM (SELECT r.algorithm_id FROM paper_comparison_result r "
      "JOIN paper_comparison c ON c.id = r.comparison_id "
-     "WHERE r.is_self = 1 AND c.review_status = 'verified' AND c.kind = 'comparison'"),
+     "WHERE r.is_self = 1 AND c.review_status = 'verified' AND c.kind = 'comparison' "
+     "UNION SELECT pa.algorithm_id FROM paper_comparison c "
+     "JOIN publication_algorithm pa ON pa.publication_id = c.publication_id "
+     "AND pa.role = 'describes' JOIN algorithm a ON a.id = pa.algorithm_id "
+     "WHERE a.kind = 'benchmark' AND c.review_status = 'verified' "
+     "AND c.kind = 'comparison')"),
     ("docs/comparison-tables.md", "results with a subset but no canonical subset",
      r"(\d+) results with a printed subset and no canonical one",
      "SELECT COUNT(*) FROM paper_comparison_result "
