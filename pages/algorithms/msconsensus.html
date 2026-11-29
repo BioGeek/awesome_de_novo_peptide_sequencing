@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1b015d7693019fc7f60c4bd115417c42.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-78060e89236083bbb6100eb869ec3fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -198,6 +198,85 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="../datasets/msconsensus.html">MSConsensus</a> <small>(v1.0)</small></li>
 <li><a href="../datasets/msconsensus.html">MSConsensus</a> <small>(v1.1)</small></li>
 </ul>
+</section>
+</section>
+<section id="reported-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="reported-comparison">Reported comparison</h2>
+<p>The comparison table this method’s own papers print, standardised: every value on a 0-1 scale, methods down the side, the measure and then the species across. These are numbers papers report <strong>about themselves and their baselines</strong>. They are not a leaderboard, and they do not compare across tables: each was produced by a different group, on the dataset named in its corner, with each baseline either retrained, run from released weights or quoted from another paper. Where the paper says which, it follows the method’s name (hover it for the sentence); most papers do not say. <strong>Bold</strong> is the best value in a column and underline the runner-up, our ranking rather than the paper’s own marks.</p>
+<section id="table-8" class="level3">
+<h3 class="anchored" data-anchor-id="table-8">Table 8</h3>
+<p><a href="../publications/msconsensus-a-hundred-million-scale-batch-effect-suppressed-dataset-and.html">MSConsensus: A Hundred-Million-Scale, Batch-Effect–Suppressed Dataset and Benchmark for Proteomics Machine Learning</a>, page 10: <em>De novo peptide sequencing on the v1.0 consensus holdout. AP (primary) integrates precision over coverage.</em></p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/msconsensus.html">MSConsensus</a><br><small>v1.0</small>
+</th>
+<th colspan="1" style="text-align:center">
+Peptide average precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid average precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid recall
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid F1
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="instanovo.html">InstaNovo</a> <small class="text-muted" title="Both were run through their official entry points (casanovo sequence evaluate, with tokenizer style matched to the checkpoint, and instanovo evaluate on UNIMOD-formatted MGFs) on the consensus holdout; neither checkpoint was trained on MSConsensus.">· <em>released</em></small>
+</th>
+<td>
+<strong>0.979</strong>
+</td>
+<td>
+<strong>0.987</strong>
+</td>
+<td>
+0.8913
+</td>
+<td>
+<strong>0.8923</strong>
+</td>
+<td>
+<strong>0.8918</strong>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="Both were run through their official entry points (casanovo sequence evaluate, with tokenizer style matched to the checkpoint, and instanovo evaluate on UNIMOD-formatted MGFs) on the consensus holdout; neither checkpoint was trained on MSConsensus.">· <em>released</em></small>
+</th>
+<td>
+0.949
+</td>
+<td>
+0.978
+</td>
+<td>
+<strong>0.9418</strong>
+</td>
+<td>
+0.6195
+</td>
+<td>
+0.7474
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="comparison-notes">
+<small>In the paper: column amino acid ap: the original table bolded InstaNovo (0.987), Casanovo (0.978).<br>In the paper: column peptide ap: the original table bolded InstaNovo (0.979), Casanovo (0.949).<br>In the paper: column amino acid f1: the original table bolded InstaNovo (0.8918), Casanovo (0.7474).<br>In the paper: column amino acid precision: the original table bolded InstaNovo (0.8913), Casanovo (0.9418).<br>In the paper: column amino acid recall: the original table bolded InstaNovo (0.8923), Casanovo (0.6195).</small>
+</p>
 </section>
 </section>
 <section id="paper-describing-it" class="level2">

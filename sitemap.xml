@@ -22358,7 +22358,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/analyses/reported-results.html</loc>
-    <lastmod>2026-11-29T15:50:38.902Z</lastmod>
+    <lastmod>2026-11-29T19:31:36.317Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/datasets/synthetic-phospho-peptide-library.html</loc>
@@ -31235,5 +31235,9 @@
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html</loc>
     <lastmod>2026-11-28T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/</loc>
+    <lastmod>2026-11-29T19:31:36.377Z</lastmod>
   </url>
 </urlset>

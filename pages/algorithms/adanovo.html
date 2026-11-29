@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1b015d7693019fc7f60c4bd115417c42.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-78060e89236083bbb6100eb869ec3fd3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1635,9 +1635,9 @@ Ptm precision
 </div>
 </section>
 </section>
-<section id="compared-against-in-other-papers-11" class="level2">
-<h2 class="anchored" data-anchor-id="compared-against-in-other-papers-11">Compared against in other papers (11)</h2>
-<p>47 tables from 11 papers that report this method as a <strong>baseline</strong>, newest first. The caveats of the comparisons above hold twice over: each paper ran, retrained or quoted this method its own way, so its number here is that paper’s claim, not a measurement of the method. Where a paper says which it did, the word follows the method’s name.</p>
+<section id="compared-against-in-other-papers-12" class="level2">
+<h2 class="anchored" data-anchor-id="compared-against-in-other-papers-12">Compared against in other papers (12)</h2>
+<p>53 tables from 12 papers that report this method as a <strong>baseline</strong>, newest first. The caveats of the comparisons above hold twice over: each paper ran, retrained or quoted this method its own way, so its number here is that paper’s claim, not a measurement of the method. Where a paper says which it did, the word follows the method’s name.</p>
 <details>
 <summary>
 ScopeNovo: a De Novo Peptide Sequencing Method Using Spectrum-Spectrum Similarity to Refine the Prediction Accuracy (2026) · 2 tables
@@ -4164,7 +4164,7 @@ Ptm recall
 <thead>
 <tr>
 <th>
-<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a><br><small>revised (balanced)</small>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
 </th>
 <th colspan="1" style="text-align:center">
 Ptm precision
@@ -4568,7 +4568,7 @@ Peptide AUC
 <thead>
 <tr>
 <th>
-<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a><br><small>revised (balanced)</small>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
 </th>
 <th colspan="1" style="text-align:center">
 Amino acid precision
@@ -4966,7 +4966,7 @@ MemNovo: Look Back at the Spectrum for Balanced De Novo Peptide Sequencing from 
 <thead>
 <tr>
 <th rowspan="2">
-<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a><br><small>revised (balanced)</small>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
 </th>
 <th colspan="10" style="text-align:center">
 Amino acid precision
@@ -5259,7 +5259,7 @@ Amino acid precision
 <thead>
 <tr>
 <th rowspan="2">
-<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a><br><small>revised (balanced)</small>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
 </th>
 <th colspan="10" style="text-align:center">
 Peptide precision
@@ -11204,6 +11204,649 @@ Peptide recall
 </td>
 <td>
 <strong>0.653</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<details>
+<summary>
+NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics (2024) · 6 tables
+</summary>
+</details></section>
+<section id="table3-seven-species-1" class="level4">
+<h4 class="anchored" data-anchor-id="table3-seven-species-1">Table3 (Seven-species)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 7: <em>Empirical comparison of de novo sequencing models in terms of identifying PTMs. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table3, page 7).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/seven-species-benchmark.html">Seven-species benchmark</a><br><small>NovoBench split</small>
+</th>
+<th colspan="1" style="text-align:center">
+Ptm recall
+</th>
+<th colspan="1" style="text-align:center">
+Ptm precision
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<strong>0.373</strong>
+</td>
+<td>
+0.391
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.094
+</td>
+<td>
+0.117
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.251
+</td>
+<td>
+0.360
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.321
+</td>
+<td>
+<u>0.448</u>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.366</u>
+</td>
+<td>
+<strong>0.473</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table3-nine-species-1" class="level4">
+<h4 class="anchored" data-anchor-id="table3-nine-species-1">Table3 (Nine-species)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 7: <em>Empirical comparison of de novo sequencing models in terms of identifying PTMs. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table3, page 7).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
+</th>
+<th colspan="1" style="text-align:center">
+Ptm recall
+</th>
+<th colspan="1" style="text-align:center">
+Ptm precision
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.529
+</td>
+<td>
+0.576
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.546
+</td>
+<td>
+0.629
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.566
+</td>
+<td>
+<strong>0.706</strong>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="instanovo.html">InstaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>released</em></small>
+</th>
+<td>
+0.550
+</td>
+<td>
+0.674
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.570</u>
+</td>
+<td>
+0.652
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<strong>0.598</strong>
+</td>
+<td>
+<u>0.680</u>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table3-hc-pt-1" class="level4">
+<h4 class="anchored" data-anchor-id="table3-hc-pt-1">Table3 (HC-PT)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 7: <em>Empirical comparison of de novo sequencing models in terms of identifying PTMs. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table3, page 7).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/proteometools.html">ProteomeTools</a><br><small>HC-PT (NovoBench)</small>
+</th>
+<th colspan="1" style="text-align:center">
+Ptm recall
+</th>
+<th colspan="1" style="text-align:center">
+Ptm precision
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.615
+</td>
+<td>
+0.626
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.740</u>
+</td>
+<td>
+<u>0.676</u>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.460
+</td>
+<td>
+0.501
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="instanovo.html">InstaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>released</em></small>
+</th>
+<td>
+<strong>0.829</strong>
+</td>
+<td>
+<strong>0.754</strong>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.482
+</td>
+<td>
+0.552
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.667
+</td>
+<td>
+0.568
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table2-seven-species-6" class="level4">
+<h4 class="anchored" data-anchor-id="table2-seven-species-6">Table2 (Seven-species)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 6: <em>Empirical comparison of de novo sequencing models using amino acid-level and peptide-level metrics. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table2, page 6).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/seven-species-benchmark.html">Seven-species benchmark</a><br><small>NovoBench split</small>
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid recall
+</th>
+<th colspan="1" style="text-align:center">
+Peptide precision
+</th>
+<th colspan="1" style="text-align:center">
+Peptide AUC
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<strong>0.492</strong>
+</td>
+<td>
+<u>0.433</u>
+</td>
+<td>
+<u>0.204</u>
+</td>
+<td>
+<u>0.136</u>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.196
+</td>
+<td>
+0.169
+</td>
+<td>
+0.022
+</td>
+<td>
+0.007
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.322
+</td>
+<td>
+0.327
+</td>
+<td>
+0.119
+</td>
+<td>
+0.084
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.379
+</td>
+<td>
+0.385
+</td>
+<td>
+0.174
+</td>
+<td>
+0.135
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.481</u>
+</td>
+<td>
+<strong>0.472</strong>
+</td>
+<td>
+<strong>0.234</strong>
+</td>
+<td>
+<strong>0.173</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table2-nine-species-6" class="level4">
+<h4 class="anchored" data-anchor-id="table2-nine-species-6">Table2 (Nine-species)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 6: <em>Empirical comparison of de novo sequencing models using amino acid-level and peptide-level metrics. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table2, page 6).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a>
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid recall
+</th>
+<th colspan="1" style="text-align:center">
+Peptide precision
+</th>
+<th colspan="1" style="text-align:center">
+Peptide AUC
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.696
+</td>
+<td>
+0.638
+</td>
+<td>
+0.428
+</td>
+<td>
+0.376
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.740</u>
+</td>
+<td>
+0.671
+</td>
+<td>
+0.480
+</td>
+<td>
+0.436
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.697
+</td>
+<td>
+0.696
+</td>
+<td>
+0.481
+</td>
+<td>
+0.439
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="instanovo.html">InstaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>released</em></small>
+</th>
+<td>
+0.736
+</td>
+<td>
+0.703
+</td>
+<td>
+<strong>0.532</strong>
+</td>
+<td>
+<strong>0.495</strong>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.698
+</td>
+<td>
+<u>0.709</u>
+</td>
+<td>
+0.505
+</td>
+<td>
+<u>0.469</u>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<strong>0.765</strong>
+</td>
+<td>
+<strong>0.758</strong>
+</td>
+<td>
+<u>0.517</u>
+</td>
+<td>
+0.453
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table2-hc-pt-6" class="level4">
+<h4 class="anchored" data-anchor-id="table2-hc-pt-6">Table2 (HC-PT)</h4>
+<p><a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-sequencing-methods-in.html">NovoBench: Benchmarking Deep Learning-based De Novo Sequencing Methods in Proteomics</a>, page 6: <em>Empirical comparison of de novo sequencing models using amino acid-level and peptide-level metrics. The best and the second best are highlighted with bold and underline, respectively.</em></p>
+<p>The same table is also printed in <a href="../publications/novobench-benchmarking-deep-learning-based-de-novo-peptide-sequencing-methods.html">NovoBench: Benchmarking Deep Learning-based De Novo Peptide Sequencing Methods in Proteomics</a> (Table2, page 6).</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover comparison" style="font-size:0.85em; width:auto">
+<thead>
+<tr>
+<th>
+<a href="../datasets/proteometools.html">ProteomeTools</a><br><small>HC-PT (NovoBench)</small>
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid precision
+</th>
+<th colspan="1" style="text-align:center">
+Amino acid recall
+</th>
+<th colspan="1" style="text-align:center">
+Peptide precision
+</th>
+<th colspan="1" style="text-align:center">
+Peptide AUC
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="white-space:nowrap">
+<a href="deepnovo.html">DeepNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.531
+</td>
+<td>
+0.534
+</td>
+<td>
+0.313
+</td>
+<td>
+0.255
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pointnovo.html">PointNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+<u>0.623</u>
+</td>
+<td>
+<u>0.622</u>
+</td>
+<td>
+<u>0.419</u>
+</td>
+<td>
+<u>0.373</u>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="casanovo.html">Casanovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.442
+</td>
+<td>
+0.453
+</td>
+<td>
+0.211
+</td>
+<td>
+0.177
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="instanovo.html">InstaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>released</em></small>
+</th>
+<td>
+<strong>0.714</strong>
+</td>
+<td>
+<strong>0.712</strong>
+</td>
+<td>
+<strong>0.572</strong>
+</td>
+<td>
+<strong>0.549</strong>
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="adanovo.html">AdaNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.442
+</td>
+<td>
+0.451
+</td>
+<td>
+0.212
+</td>
+<td>
+0.178
+</td>
+</tr>
+<tr>
+<th style="white-space:nowrap">
+<a href="pi-helixnovo.html">π-HelixNovo</a> <small class="text-muted" title="We used the official pre-trained Instanovo model for testing on the Nine-species and HC-PT datasets, while the remaining models were trained from scratch on three datasets.">· <em>retrained</em></small>
+</th>
+<td>
+0.588
+</td>
+<td>
+0.582
+</td>
+<td>
+0.356
+</td>
+<td>
+0.318
 </td>
 </tr>
 </tbody>
