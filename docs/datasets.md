@@ -14,7 +14,7 @@ so with structure rather than prose. Four tables:
 | `dataset_address` | where a version LIVES | `MSV000090982`, a Hugging Face repo |
 | `publication_dataset` | what a paper DID with it | `introduces`, `trains-on`, `evaluates-on`, `uses` |
 
-**516 datasets, 562 versions, 1336 addresses, 1336 publication links over 316 papers.**
+**516 datasets, 562 versions, 1336 addresses, 1338 publication links over 317 papers.**
 
 ### What a paper did with a dataset
 
@@ -47,7 +47,7 @@ invariant. It read 10 when first registered, every one a `uses` beside an
 `trains-on` and `evaluates-on`, since a paper that deposits a corpus usually
 trains on it too, and one paper can hold both of those for one version, its
 training and test splits.
-**365 links are `trains-on` and 422 `evaluates-on`.**
+**365 links are `trains-on` and 424 `evaluates-on`.**
 
 **The nine-species benchmark has a version per build anyone ran on**, and
 they are distinguishable by number, which is the only reliable way. The main
@@ -72,7 +72,7 @@ ones:
   `... 2024`, addressed as `MSV000090982#peak` and `MSV000090982#updates/...`;
   InstaNovo's `ninespecies_updated` IPC files are a second address of 2023. The
   BARE accession sits on `revised (build not stated)`, which is where a paper
-  printing only MSV000090982, or only "the revised benchmark", belongs: 19 links
+  printing only MSV000090982, or only "the revised benchmark", belongs: 20 links
   do. `build_dataset_accessions.py` resolves a bare accession to the one
   address that is bare, so those links keep landing there, and the miner's
   `VERSION_LEXICON` sends its generic revised cues to the same version. A
@@ -115,8 +115,8 @@ real datasets about honeybees and tomatoes that happen to be where these
 spectra came from, and treating them as nine catalog datasets would be wrong
 twice: it would invent nine rows and lose the fact that they are one benchmark.
 
-**A NULL `dataset_version_id` is the finding, not a gap.** 86 papers use the
-nine-species benchmark; 52 name the original, 30 the revised, 3 the InstaNovo
+**A NULL `dataset_version_id` is the finding, not a gap.** 87 papers use the
+nine-species benchmark; 53 name the original, 31 the revised, 3 the InstaNovo
 split, 1 dIon's retrieval benchmark, and **35 print only a per-species provenance accession**, which does not
 determine which curated version they ran on. A paper naming two versions is counted
 under each, so the parts add up to more than the whole. Inventing a version for those

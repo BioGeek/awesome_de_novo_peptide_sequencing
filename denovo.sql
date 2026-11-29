@@ -3871,6 +3871,15 @@ INSERT INTO author VALUES(3984,'Michell García-García',NULL,NULL,NULL,NULL,'00
 INSERT INTO author VALUES(3985,'Lorena Hernández-Orihuela',NULL,NULL,NULL,NULL,'0009-0009-8634-5678','A5075865792');
 INSERT INTO author VALUES(3986,'Antonio Romo-Mancillas',NULL,NULL,NULL,NULL,'0000-0003-2869-588X','A5048056798');
 INSERT INTO author VALUES(3987,'José Alejandro García-Arredondo',NULL,NULL,NULL,NULL,'0000-0003-0002-8436','A5099517988');
+INSERT INTO author VALUES(3988,'Peng Xiong',NULL,NULL,NULL,NULL,'0009-0005-5484-4692',NULL);
+INSERT INTO author VALUES(3989,'Yining Wang',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(3990,'Ruidi Zhang',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(3991,'Kai Wang',NULL,NULL,'Institute of AI for Industries',NULL,NULL,NULL);
+INSERT INTO author VALUES(3992,'Hongtao Xu',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(3993,'Weiqi Wu',NULL,NULL,NULL,NULL,'0000-0002-1260-4106',NULL);
+INSERT INTO author VALUES(3994,'Weizun Zhao',NULL,NULL,NULL,NULL,'0000-0001-6305-6843',NULL);
+INSERT INTO author VALUES(3995,'Xugang Wang',NULL,NULL,NULL,NULL,'0009-0005-0828-1251',NULL);
+INSERT INTO author VALUES(3996,'Zheng Tang',NULL,NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -5915,6 +5924,9 @@ INSERT INTO affiliation VALUES(1451,'Argonne National Laboratory',NULL,8,582,'ht
 INSERT INTO affiliation VALUES(1452,'Universidad Autónoma de Querétaro','Posgrado en Ciencias Químico-Biológicas, Facultad de Química',91,583,'https://ror.org/00v8fdc16','Universidad Autónoma de Querétaro','openalex',NULL,'openalex');
 INSERT INTO affiliation VALUES(1453,'Universidad Nacional Autónoma de México','Departamento de Medicina Molecular y Bioprocesos, Instituto de Biotecnología',91,490,'https://ror.org/01tmp8f25','Universidad Nacional Autónoma de México','openalex',NULL,'openalex');
 INSERT INTO affiliation VALUES(1454,'The Laboratory for Molecular Infection Medicine Sweden',NULL,6,458,NULL,'The Laboratory for Molecular Infection Medicine Sweden',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1455,'Chinese Academy of Sciences','Institute of AI for Industries',2,217,'https://ror.org/034t30j35','Chinese Academy of Sciences',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1456,'Chinese Academy of Sciences','Jiangsu Key Laboratory of AI for Industries, Institute of AI for Industries',2,217,'https://ror.org/034t30j35','Chinese Academy of Sciences',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1457,'University of Science and Technology of China','School of Computer Science and Technology',2,250,'https://ror.org/04c4dkn09','University of Science and Technology of China',NULL,NULL,NULL);
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11423,6 +11435,15 @@ INSERT INTO author_affiliation VALUES(3986,1452);
 INSERT INTO author_affiliation VALUES(3987,1452);
 INSERT INTO author_affiliation VALUES(2808,1454);
 INSERT INTO author_affiliation VALUES(2808,1087);
+INSERT INTO author_affiliation VALUES(3988,1455);
+INSERT INTO author_affiliation VALUES(3989,1455);
+INSERT INTO author_affiliation VALUES(3990,1455);
+INSERT INTO author_affiliation VALUES(3991,1455);
+INSERT INTO author_affiliation VALUES(3992,1457);
+INSERT INTO author_affiliation VALUES(3993,1457);
+INSERT INTO author_affiliation VALUES(3994,1456);
+INSERT INTO author_affiliation VALUES(3995,1456);
+INSERT INTO author_affiliation VALUES(3996,1456);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12265,6 +12286,7 @@ INSERT INTO algorithm VALUES(837,'Computer interpretation of high-resolution mas
 INSERT INTO algorithm VALUES(838,'Mass spectrometric sequencing of permethylated peptides (Morris, 1969)',NULL,NULL,'Manual interpretation','Howard Morris, A. J. Geddes and G. N. Graham at Leeds, with F. Lucas of the Shirley Institute and M. Barber and W. A. Wolstenholme of GEC-AEI, read the sequences of peptides from a chymotryptic digest of Bombyx mori silk fibroin from their mass spectra, after permethylating the N-acetyl peptide methyl esters to make them volatile. Three sequences confirmed earlier chemical work and a fourth, previously only partly known, was established; the authors call it the first use of mass spectrometry to sequence peptides from a protein hydrolysate. The Leeds group''s Biochemical Society abstract earlier that year is on the problems of sequencing proteins by mass spectrometry.','adjacent',0,NULL,'Morris 1969',NULL);
 INSERT INTO algorithm VALUES(839,'MSConsensus',NULL,NULL,NULL,'Hundred-million-scale dataset and benchmark for proteomics machine learning: consensus spectra distilled from 1,549 PRIDE projects by Weighted-Score Binning, which keeps only peaks most replicates share to suppress per-instrument batch effects, served in a random-access binary format, with a three-task leaderboard whose peptide-identification task runs InstaNovo and Casanovo on one held-out split.','benchmark',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(840,'Poecilotheria regalis venom proteomics',NULL,NULL,NULL,'De novo sequences tryptic peptides from the high-molecular-weight bands (37, 50, 55 and 100 kDa) of Poecilotheria regalis tarantula venom that two Mexican fabotherapeutics recognise, after a bite treated with an anti-Latrodectus antivenom, and finds them similar to CRISP-like, hyaluronidase-like, neprilysin-like, latrotoxin-like and other arachnid venom proteins.','downstream-application',0,NULL,NULL,'venomics');
+INSERT INTO algorithm VALUES(841,'FragR',NULL,NULL,NULL,'Training-free rescoring of beam-search candidates that adds fragment evidence computed from the raw peaks (intensity-weighted fragment coverage and b/y-ion ladders) to the model''s score, paired with a raised decoding temperature; tested on Casanovo, InstaNovo and ContraNovo.','post-processor',0,'DDA','Fragment-based Rescoring',NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13291,6 +13313,7 @@ INSERT INTO publication VALUES(1013,'Mass-spectrometric determination of the ami
 INSERT INTO publication VALUES(1014,'MSConsensus: A Hundred-Million-Scale, Batch-Effect–Suppressed Dataset and Benchmark for Proteomics Machine Learning','2026-12-06',NULL,NULL,'Computational proteomics has been growing rapidly in recent years, and the rapid growth of machine learning, especially of data size, brings new challenges: (i) noisy mass-spectrometry (MS) data with per-instrument batch effects, (ii) slow data loading from XML-based and text-based file formats, and (iii) a fragmented and inconsistent evaluation landscape that complicates cross-study comparisons. Here we try to address some aspects of these challenges with MSConsensus, a hundred-million-scale, multi-task dataset and benchmark distilled from more than 1 petabyte of publicly available mass spectrometry data spanning 1,549 contributing projects. A new Weighted-Score Binning (WSBIN) consensus algorithm is introduced to produce multiple consensus spectra per precursor to suppress noise and batch effects, while preserving true signals, achieving an average +3.86 dB SNR improvement (range +0.57 to +10.47 dB) across five held-out PRIDE projects. We also introduce a new binary format “msz” that compresses to 45% of mzML size while delivering 25,378 random-access spectra/sec (3.2× HDF5) through a drop-in PyTorch loader. In addition, we have designed a unified leaderboard with three core tasks: (i) spectrum embedding, (ii) intensity prediction, and (iii) peptide identification. When MSConsensus replaces the original training data of the same size, Prosit’s spectral angle similarity improves from 0.6964 to 0.8137 on a raw 2025 holdout dataset (and from 0.5879 to 0.6983 on a 2026 holdout), and MSConsensus improves Spec2Vec top-1 retrieval by +7.66 points (+16.2% relative) over a medoid-selected MassIVE-KB v2 library. To facilitate different downstream applications, we provide two versions: v1.0 (110 million spectra, anonymous) and an extended v1.1 (186 million spectra, with per-spectrum data provenance). Both versions are released on Harvard Dataverse (doi:10.7910/DVN/NUCT4N) under CC BY 4.0.','https://openreview.net/forum?id=egB7UnD256','NeurIPS 2026','ML conference',NULL,'pdf');
 INSERT INTO publication VALUES(1015,'Unveiling the proteomic complexity of Poecilotheria regalis venom','2026-11-01','10.1016/j.toxicon.2026.109372','Elsevier BV','Tarantula bites are usually considered low risk, but Poecilotheria envenomation can cause more severe clinical effects, and there is currently no specific treatment or antivenom available. In Mexico, a 31-year-old male bitten by P. regalis was treated with Aracmyn Plus®, a monovalent anti-Latrodectus mactans fabotherapeutic, resolving most symptoms except muscle cramps and suggesting possible cross-immunoreactivity. Subsequent studies showed that Aracmyn Plus® and Alacramyn® (polyvalent anti-Centruroides fabotherapeutic) recognize high-molecular-weight components of P. regalis venom and significantly reduce its hyaluronidase activity. Therefore, this study aims to characterize these immunoreactive components, particularly the bands at 37, 50, 55, and 100 kDa. P. regalis venom was separated by discontinuous SDS-PAGE under non-reducing conditions. The tryptic peptides generated from the selected bands were analyzed by liquid chromatography-mass spectrometry (LC-MS), and peptides obtained by de novo sequencing were processed in RStudio. The analysis identified peptide sequences showing similarity to reference proteins and peptides annotated as CRISP-like proteins, allergen/PR-1-like proteins, latarcin-like peptides, cathepsin-like proteins, dipeptidyl peptidase IV-like proteins, hyaluronidase-like proteins, neprilysin-like proteins, huwentoxin-like peptides, latrotoxin-like proteins, Mu-theraphotoxin-Cg2a-like peptides, and putative toxins with uncharacterized functions. These sequence similarities suggest that high-molecular-weight components of P. regalis venom may be related to proteins reported in the venoms of other arachnids.','https://doi.org/10.1016/j.toxicon.2026.109372','Toxicon','peer-reviewed',NULL,'europepmc');
 INSERT INTO publication VALUES(1016,'NovoTax: sample-specific database construction for prokaryotic mass spectrometry-based proteomics','2026-11-24','10.1093/bioinformatics/btag860','Oxford University Press (OUP)','Summary Traditional mass spectrometry-based proteomics typically requires prior knowledge of sample composition to match spectra to peptides. Here, we introduce a pipeline (NovoTax) to identify well matching prokaryotic proteomes directly from bottom-up proteomics data. The approach combines peptide sequencing tools with an optimized implementation of peptide searching against an extensive proteome database. On a benchmark dataset of species isolates, we identified the reported species and strain neighborhood in the majority of cases and showed that in discordant cases NovoTax databases better reflected the protein content of the sample. Interestingly, NovoTax was also able to identify additional species in samples. The algorithm also identified the most abundant organisms in bacterial communities. In summary, NovoTax provides a compact proteome database that enables downstream use of conventional proteomics search engines. Availability and Implementation The open-source software is available on GitHub at https://github.com/mateuslab-prot/NovoTax (https://doi.org/10.5281/zenodo.23732583). Supplementary information Supplementary data are available at Bioinformatics online.','https://doi.org/10.1093/bioinformatics/btag860','Bioinformatics','peer-reviewed',NULL,'crossref');
+INSERT INTO publication VALUES(1017,'Temperature Scaling as a Free Lunch for De Novo Peptide Sequencing: Further Gains from Training-Free Candidate Rescoring','2026-11-28','10.64898/2026.11.23.768748','Cold Spring Harbor Laboratory','De novo peptide sequencing infers peptide sequences directly from tandem mass spectra without relying on a reference database, enabling the identification of peptides absent from reference collections. Autoregressive models commonly decode with beam search and return the candidate with the highest model score. We first show that decoding temperature constitutes a free lunch for this pipeline: raising the decoding temperature alone improves top-1 peptide recall of Casanovo, InstaNovo, and ContraNovo by 0.5-1.0 percentage points without retraining, changes to model weights, or additional decoding passes. Temperature affects both the sequences admitted to the beam-search candidate pool and the final candidate scores, although the former effect depends on the implementation. Under the T=1.0 baseline ranking defined here, the proportion of spectra whose candidate pools contain the correct peptide exceeds top-1 peptide recall by 9-12 percentage points, revealing additional ranking headroom. To exploit this headroom, we then introduce FragR (Fragment-based Rescoring), a training-free method that combines model scores with fragment evidence computed directly from raw spectral peaks: intensity-weighted fragment coverage and b/y-ion ladder evidence. On the nine-species V1 dataset (approximately 1.53 million monoisotopic spectra), combining an elevated decoding temperature with FragR improves peptide recall over the T=1.0 baseline by 1.24-1.49 percentage points across the three models. The combined approach also improves recall on the nine-species V2 dataset (232,738 spectra), which includes isotope-shifted precursors. Asynchronous CPU rescoring overlaps with GPU decoding, so the additional FragR step adds little end-to-end inference overhead.','https://www.biorxiv.org/content/10.64898/2026.11.23.768748v1','bioRxiv','preprint',NULL,'biorxiv');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19785,6 +19808,15 @@ INSERT INTO publication_author VALUES(1015,3986,3);
 INSERT INTO publication_author VALUES(1015,3987,4);
 INSERT INTO publication_author VALUES(1016,2807,1);
 INSERT INTO publication_author VALUES(1016,2808,2);
+INSERT INTO publication_author VALUES(1017,3988,1);
+INSERT INTO publication_author VALUES(1017,3989,2);
+INSERT INTO publication_author VALUES(1017,3990,3);
+INSERT INTO publication_author VALUES(1017,3991,4);
+INSERT INTO publication_author VALUES(1017,3992,5);
+INSERT INTO publication_author VALUES(1017,3993,6);
+INSERT INTO publication_author VALUES(1017,3994,7);
+INSERT INTO publication_author VALUES(1017,3995,8);
+INSERT INTO publication_author VALUES(1017,3996,9);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -28078,6 +28110,15 @@ INSERT INTO publication_author_affiliation VALUES(1016,2808,1071,0,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1016,2808,1454,1,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1016,2808,1072,2,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1016,2808,1087,3,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3988,1455,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3989,1455,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3990,1455,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3991,1455,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3992,1457,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3993,1457,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3994,1456,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3995,1456,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1017,3996,1456,0,'crossref');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29399,6 +29440,10 @@ INSERT INTO publication_algorithm VALUES(1016,15,'uses');
 INSERT INTO publication_algorithm VALUES(1016,27,'uses');
 INSERT INTO publication_algorithm VALUES(744,15,'uses');
 INSERT INTO publication_algorithm VALUES(744,27,'uses');
+INSERT INTO publication_algorithm VALUES(1017,841,'describes');
+INSERT INTO publication_algorithm VALUES(1017,12,'uses');
+INSERT INTO publication_algorithm VALUES(1017,1,'uses');
+INSERT INTO publication_algorithm VALUES(1017,36,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -41938,6 +41983,8 @@ INSERT INTO publication_dataset VALUES(1681,1016,252,275,'uses');
 INSERT INTO publication_dataset VALUES(1682,1016,279,302,'uses');
 INSERT INTO publication_dataset VALUES(1683,1016,529,575,'uses');
 INSERT INTO publication_dataset VALUES(1684,744,529,575,'uses');
+INSERT INTO publication_dataset VALUES(1685,1017,1,1,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1686,1017,1,533,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
@@ -77279,10 +77326,10 @@ INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanov
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',583);
-INSERT INTO sqlite_sequence VALUES('affiliation',1454);
-INSERT INTO sqlite_sequence VALUES('author',3987);
-INSERT INTO sqlite_sequence VALUES('algorithm',840);
-INSERT INTO sqlite_sequence VALUES('publication',1016);
+INSERT INTO sqlite_sequence VALUES('affiliation',1457);
+INSERT INTO sqlite_sequence VALUES('author',3996);
+INSERT INTO sqlite_sequence VALUES('algorithm',841);
+INSERT INTO sqlite_sequence VALUES('publication',1017);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''
