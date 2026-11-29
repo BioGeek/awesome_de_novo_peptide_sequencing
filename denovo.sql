@@ -20022,6 +20022,7 @@ INSERT INTO algorithm_repository VALUES(825,'https://github.com/gagneurlab/PepPr
 INSERT INTO algorithm_repository VALUES(826,'https://github.com/volpato30/NovoCRF-release',0);
 INSERT INTO algorithm_repository VALUES(830,'https://github.com/existstar4-gif/casanovo-tmtpro',0);
 INSERT INTO algorithm_repository VALUES(831,'https://github.com/grandOrgan/Seminovo',0);
+INSERT INTO algorithm_repository VALUES(841,'https://github.com/sword-nan/FragR',0);
 CREATE TABLE publication_impact (
             publication_id INTEGER PRIMARY KEY,
             openalex_id TEXT,
