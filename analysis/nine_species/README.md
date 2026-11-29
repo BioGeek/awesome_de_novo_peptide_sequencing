@@ -72,3 +72,41 @@ writes `dnb_keyed.parquet`, which a second run of `a_leak.py` picks up.
   scan, precursor string, RT), and through Percolator's PSM for the 20,123
   spectra the 2024 release does not hold. Balanced and dIon are keyed through
   main.
+
+## To do: a twelfth version, Zenodo's July 2024 release
+
+Found on 2026-11-29, after the page was computed, and postponed by choice. Zenodo
+record 12819174 has two versions: [12819175](https://doi.org/10.5281/zenodo.12819175)
+(2024-07-25) and 13685813 (2024-09-04), the v2 main and balanced this page uses. The
+July `nine-species-main.zip` is a different build. Its own `nine-species-main.txt`
+counts 2,843,631 spectra and 258,105 peptides, against 2,838,117 and 168,422 in
+September's. It ships one MGF per raw file (339 in species folders) and no mzSpecLib,
+so it carries the raw file that v2 main lacks. Its total is 1,274 short of the
+MassIVE 2024 build's, so it may be that build trimmed. FragR (bioRxiv
+10.64898/2026.11.23.768748) evaluates on 77 whole MGFs from it. The catalog already
+records it, as dataset version "revised (Zenodo July 2024)".
+
+To add it to the page:
+
+1. In `sources.py`, add `v2_main_july2024`
+   (`https://zenodo.org/records/12819175/files/nine-species-main.zip`, 12.4 GB), and
+   fetch it with `pdl.py`.
+2. In `make_jobs_zip.py`, add one `zip_mgf` job per member, with source
+   `zenodo_july2024` and the raw file taken from the member path.
+3. Compare it with v2 main on (species, scan, precursor string, RT), and with the
+   MassIVE 2024 build on (species, raw file, scan). Count spectra shared and only
+   in one version, labels changed, and peptides in more than one species.
+4. Add `page_numbers.py` functions for those counts. Then add a row to the
+   versions table and change "eleven" to "twelve" in `page.qmd`, its description
+   and NINE_SPECIES.md.
+
+Three ways to scope it, as weighed on 2026-11-29:
+
+- **Targeted:** both Zenodo mains, about 37 GB, 1 to 2 hours.
+- **Plus MassIVE 2024:** adds about 30 GB more.
+- **Full rerun of `run_all.sh`:** puts it in the flow chart, the registry and the
+  leak numbers too. About 110 GB, and space has to be freed on localchor first.
+
+`page_numbers.py` has no merge mode: `--only` computes without writing. A targeted
+run therefore needs one, or the full rerun, because the tables behind the other
+numbers are gone.
