@@ -9,7 +9,7 @@ downloaded, and this field keeps them in places with very different durability.
 The `checkpoint` table records where they are and whether that is still true:
 `(algorithm_id, label, tool_version, trained_on, host, url, accession, licence,
 size_bytes, archival, status, http_code, last_checked, mirror_url, notes)`.
-The 17 methods with a recorded checkpoint carry a **## Checkpoints** table on
+The 18 methods with a recorded checkpoint carry a **## Checkpoints** table on
 their page, listing version, training data, host, licence, size and when the
 link was last checked.
 
@@ -149,7 +149,7 @@ The pages print the date that matches the verdict: `verified_at` for a verified
 row, `last_checked` for everything else. One date for both would conflate "we
 have this file" with "this link answered".
 
-Measured over the 32 recorded checkpoints: 21 live, 10 verified, 1 gated.
+Measured over the 33 recorded checkpoints: 21 live, 10 verified, 1 gated.
 
 **A gated checkpoint can still be backed up, and DeepNovo now is.** Its weights
 were retrieved from a signed-in session and mirrored, so the backup is the only
@@ -216,7 +216,7 @@ v2.0.15`, `the default --model orbitrap selector from v5.2.0 onward` and
 would link a selector flag to nothing and miss the checkpoints whose only
 evidence is a FILENAME.
 
-9 links over 3 datasets, and the evidence differs per row, which is the reason
+10 links over 4 datasets, and the evidence differs per row, which is the reason
 the column exists: a paper's own words for Casanovo 4.0.0 and 4.2.0, a Zenodo
 record title for the two nine-species ones, the filename `model_massivekb.ckpt`
 for RefineNovo-30M, and for π-PrimeNovo's phosphorylation model two: an

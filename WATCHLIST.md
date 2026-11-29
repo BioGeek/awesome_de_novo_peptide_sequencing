@@ -47,36 +47,20 @@ When a manuscript appears, the classification is already worked out:
 `kind='algorithm'`, `algorithm_family='Transformer (AR)'`, `is_deep_learning=1`,
 `acquisition_mode='DDA'` (NovoBench benchmarks are DDA), repo as above.
 
-### tims-Casanovo
+### tims-Casanovo, ADDED 2026-11-29
 
-| | |
-|---|---|
-| Announced | 2026-06-01, Bruker's ASMS 2026 press release ("Bruker Announces Major Strides in 4D Proteomics Performance...") |
-| Collaborators | William Noble (University of Washington), Fabian Theis (Helmholtz Munich), Wout Bittremieux (University of Antwerp), and Bruker's software team |
-| Related release | Casanovo v5.2.0, 2026-06-02: timsTOF `.d` input and a `timstof` weights selector; `casanovo_timstof_v5-2-0.ckpt` is recorded as a Casanovo checkpoint |
-| Last checked | 2026-10-06 |
-
-A transformer *de novo* sequencer for timsTOF data, described by Bruker as
-translating "peaks in MS/MS spectra into amino acid sequences", with Noble
-quoted that it "expands the training datasets significantly" for
-immunopeptidomics, antibody characterization and incomplete reference
-databases. Trade coverage (Drug Discovery News, Separation Science) repeats the
-release and adds nothing.
-
-Searched 2026-10-06 with no manuscript, preprint or poster found: web search
-for "tims-Casanovo", the Noble-Lab/casanovo releases and discussions, and
-GitHub repository search. The press release names none either.
-
-Not a separate catalog row, and not a version label on Casanovo, until
-something citable says what it is. Two readings fit the evidence and the
-catalog should not pick one: tims-Casanovo may simply be Casanovo with the
-v5.2.0 timsTOF checkpoint, shipped inside Bruker's software (then it is a
-Casanovo checkpoint, already recorded), or a separately trained model whose
-paper is still to come (then it is a new `algorithm` row, `kind='algorithm'`,
-`algorithm_family='Transformer (AR)'`, `is_deep_learning=1`,
-`acquisition_mode='DDA'`, and the checkpoint row moves to it). The release
-landing the day after the announcement makes the first likely, not
-established.
+Promoted into the catalog when its manuscript appeared: Dammann, Krishnan et
+al., "Instrument-specific learning improves *de novo* peptide sequencing from
+timsTOF spectra", bioRxiv 10.64898/2026.11.19.767847 (2026-11-28), publication
+1018. The byline is the collaboration the June press release named: Noble,
+Theis, Bittremieux and Bruker's Willems and Rosenberger. The paper calls the
+model Casanovo with a subscript "tims"; the catalog row is `Casanovo-tims`, with
+"Casanovotims" and "tims-Casanovo" as aliases. It is the second of the two
+readings this entry left open: a separately trained model (6.8 million timsTOF
+PSMs from 23 PRIDE projects), released as the `timstof` model of Casanovo v5.2.2
+(2026-11-24). Both timsTOF checkpoints now sit on the new row: v5.2.2's, the
+paper's model, and v5.2.0's, the earlier one this entry recorded on Casanovo.
+The paper never mentions v5.2.0's.
 
 ### Beyond Best Guesses (Wilhelm lab, HUPO 2026 poster), ADDED 2026-10-26
 
