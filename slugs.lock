@@ -5219,6 +5219,7 @@ datasets	525	serial-multi-omics-uncovers-anti-glioblastoma-responses-not-evident
 datasets	526	19s-proteasome-loss-regulates-mitotic-spindle-assembly-through-a-ubiquitin
 datasets	527	darkspec
 datasets	528	msconsensus
+datasets	529	consistency-across-multi-omics-layers-in-a-drug-perturbed-gut-microbial
 families	1	transformer-ar
 families	2	diffusion
 families	8	transformer-nar

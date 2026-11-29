@@ -341,7 +341,7 @@ local PDF library**.
 ## Describing a method or using it
 
 `publication_algorithm.role` says what a paper does with a method: `'describes'`
-or `'uses'`. 272 of the 1297 are `'uses'`, and they are concentrated rather than
+or `'uses'`. 273 of the 1298 are `'uses'`, and they are concentrated rather than
 spread: 142 of PEAKS's 149 papers are applications that ran it, mostly snake-venom
 proteomics.
 

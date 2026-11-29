@@ -28986,7 +28986,6 @@ INSERT INTO publication_algorithm VALUES(741,621,'describes');
 INSERT INTO publication_algorithm VALUES(742,622,'describes');
 INSERT INTO publication_algorithm VALUES(743,623,'describes');
 INSERT INTO publication_algorithm VALUES(744,624,'describes');
-INSERT INTO publication_algorithm VALUES(744,12,'uses');
 INSERT INTO publication_algorithm VALUES(745,625,'describes');
 INSERT INTO publication_algorithm VALUES(746,626,'describes');
 INSERT INTO publication_algorithm VALUES(747,274,'describes');
@@ -29386,6 +29385,8 @@ INSERT INTO publication_algorithm VALUES(1015,840,'describes');
 INSERT INTO publication_algorithm VALUES(1016,624,'describes');
 INSERT INTO publication_algorithm VALUES(1016,15,'uses');
 INSERT INTO publication_algorithm VALUES(1016,27,'uses');
+INSERT INTO publication_algorithm VALUES(744,15,'uses');
+INSERT INTO publication_algorithm VALUES(744,27,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -38660,6 +38661,7 @@ INSERT INTO dataset VALUES(525,'Serial Multi-omics Uncovers Anti-Glioblastoma Re
 INSERT INTO dataset VALUES(526,'19S proteasome loss regulates mitotic spindle assembly through a ubiquitin-independent degradation mechanism','19S proteasome loss regulates mitotic spindle assembly through a ubiquitin-independent degradation mechanism','deposit',NULL,'Homo sapiens',NULL);
 INSERT INTO dataset VALUES(527,'DarkSpec','Unlabeled tandem mass spectra, identified or not, pooled from 43 public PRIDE projects (44,963,379 spectra), quality-filtered and near-duplicate-reduced to 4,500,000 for semi-supervised de novo training.','training','DDA','mixed','https://huggingface.co/datasets/PanLiu/DarkSpec');
 INSERT INTO dataset VALUES(528,'MSConsensus','Consensus MS/MS spectra for machine learning, distilled from public PRIDE projects: every (peptidoform, charge) cluster of PSMs found by both Sage and MSFragger yields up to 225 consensus spectra by Weighted-Score Binning, with per-peak b/y annotations. CC BY 4.0 on Harvard Dataverse.','training',NULL,NULL,'https://doi.org/10.7910/DVN/NUCT4N');
+INSERT INTO dataset VALUES(529,'Consistency across multi-omics layers in a drug-perturbed gut microbial community','Consistency across multi-omics layers in a drug-perturbed gut microbial community','deposit',NULL,NULL,NULL);
 CREATE TABLE dataset_version (
     id            INTEGER PRIMARY KEY,
     dataset_id    INTEGER NOT NULL REFERENCES dataset(id),
@@ -39234,6 +39236,7 @@ INSERT INTO dataset_version VALUES(571,526,'as deposited',NULL,NULL,NULL,NULL,NU
 INSERT INTO dataset_version VALUES(572,527,'v1','The 4,500,000-spectrum release used to train SemiNovo.',4500000,4500000,NULL,NULL,'2026-11-16',1004,NULL,NULL);
 INSERT INTO dataset_version VALUES(573,528,'v1.0','110,209,043 consensus spectra from 76,615 runs of 1,549 PRIDE projects (projects with at least 20 raw files and at least 100 identified proteins per file; 71% Orbitrap, 22% timsTOF), in 90 shards of msz and Parquet with per-peak b/y annotations. Train and test were split at random by spectrum row, so draws of one peptidoform fall on both sides; the paper calls results on that consensus holdout optimistic for models trained on the matching train split (Section 3.4).',110209043,NULL,NULL,NULL,NULL,1014,'https://openreview.net/forum?id=egB7UnD256','Conclusion (p. 10): "We release MSConsensus, v1.0 (110,209,043 spectra) and the larger, provenance-complete v1.1 (186,614,685 spectra)". These are consensus spectra, up to 225 per (peptidoform, charge) cluster, not distinct acquired MS/MS scans: v1.0 is distilled from 76,615 runs and the whole build processed 3.36 billion spectra from 97,102 runs (Section 3.1).');
 INSERT INTO dataset_version VALUES(574,528,'v1.1','186,614,685 consensus spectra: v1.0''s source plus 20,487 further runs, as 1,024 Parquet parts with build parameters in each file, a run table (PRIDE project, raw file, instrument model, licence), per-cluster support and pair-level q-values. Splits are grouped by peptide backbone (modifications stripped, I/L collapsed), so all forms and draws of a peptide fall on one side.',186614685,NULL,NULL,NULL,NULL,1014,'https://openreview.net/forum?id=egB7UnD256','Conclusion (p. 10): "We release MSConsensus, v1.0 (110,209,043 spectra) and the larger, provenance-complete v1.1 (186,614,685 spectra)". These are consensus spectra, up to 225 per (peptidoform, charge) cluster, not distinct acquired MS/MS scans: v1.0 is distilled from 76,615 runs and the whole build processed 3.36 billion spectra from 97,102 runs (Section 3.1).');
+INSERT INTO dataset_version VALUES(575,529,'as deposited',NULL,NULL,NULL,NULL,NULL,'2022-12-13',NULL,NULL,NULL);
 CREATE TABLE dataset_address (
     id                 INTEGER PRIMARY KEY,
     dataset_version_id INTEGER NOT NULL REFERENCES dataset_version(id),
@@ -40579,6 +40582,7 @@ INSERT INTO dataset_address VALUES(1347,571,'PRIDE','PXD065357','https://www.ebi
 INSERT INTO dataset_address VALUES(1348,572,'Hugging Face','PanLiu/DarkSpec','https://huggingface.co/datasets/PanLiu/DarkSpec',NULL,0);
 INSERT INTO dataset_address VALUES(1349,573,'DOI','10.7910/DVN/NUCT4N','https://doi.org/10.7910/DVN/NUCT4N','Harvard Dataverse, both versions',0);
 INSERT INTO dataset_address VALUES(1350,574,'DOI','10.7910/DVN/NUCT4N','https://doi.org/10.7910/DVN/NUCT4N','Harvard Dataverse, both versions',0);
+INSERT INTO dataset_address VALUES(1351,575,'PRIDE','PXD036445','https://www.ebi.ac.uk/pride/archive/projects/PXD036445',NULL,0);
 CREATE TABLE publication_dataset (
     id                 INTEGER PRIMARY KEY,
     publication_id     INTEGER NOT NULL REFERENCES publication(id),
@@ -41920,6 +41924,8 @@ INSERT INTO publication_dataset VALUES(1679,1014,528,573,'introduces');
 INSERT INTO publication_dataset VALUES(1680,1014,528,574,'introduces');
 INSERT INTO publication_dataset VALUES(1681,1016,252,275,'uses');
 INSERT INTO publication_dataset VALUES(1682,1016,279,302,'uses');
+INSERT INTO publication_dataset VALUES(1683,1016,529,575,'uses');
+INSERT INTO publication_dataset VALUES(1684,744,529,575,'uses');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
