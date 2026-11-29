@@ -9,8 +9,8 @@ machine that runs the builder and not in the repository:
 
     export DENOVO_CONTACT=you@example.org      # in your shell profile
 
-In CI the refresh workflows pass the repository variable of the same name
-(`gh variable set DENOVO_CONTACT`).
+In CI the refresh workflows pass the repository secret of the same name
+(`gh secret set DENOVO_CONTACT`), which GitHub also masks in the logs.
 
 Nothing here raises when it is unset. The builders then identify themselves by
 name and repository alone and drop the `mailto` parameter: slower on a busy day,

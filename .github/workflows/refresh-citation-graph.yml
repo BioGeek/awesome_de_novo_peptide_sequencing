@@ -47,7 +47,7 @@ jobs:
         # pubs we previously processed.
         env:
           # The polite-pool contact for OpenAlex and Crossref; see scripts/contact.py.
-          DENOVO_CONTACT: ${{ vars.DENOVO_CONTACT }}
+          DENOVO_CONTACT: ${{ secrets.DENOVO_CONTACT }}
         run: |
           uv run python scripts/build_citations.py
           sqlite3 denovo.db .dump > denovo.sql

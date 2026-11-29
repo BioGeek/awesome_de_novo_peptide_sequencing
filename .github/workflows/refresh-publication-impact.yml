@@ -34,7 +34,7 @@ jobs:
           # Moves the calls off OpenAlex's shared anonymous budget; see scripts/openalex_key.py.
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           # The polite-pool contact for OpenAlex and Crossref; see scripts/contact.py.
-          DENOVO_CONTACT: ${{ vars.DENOVO_CONTACT }}
+          DENOVO_CONTACT: ${{ secrets.DENOVO_CONTACT }}
         run: |
           uv run python scripts/build_publication_impact.py
           sqlite3 denovo.db .dump > denovo.sql

@@ -216,7 +216,7 @@ Reads the polite-pool contact address from `$DENOVO_CONTACT` and builds the
 User-Agent and the OpenAlex `mailto` parameter that every builder calling
 OpenAlex, Crossref, Unpaywall, DataCite or Europe PMC sends. Unset, the
 builders name only themselves and the repository. Set it in your shell profile;
-the refresh workflows pass the repository variable of the same name.
+the refresh workflows pass the repository secret of the same name.
 
 ### `openalex_key.py`
 Reads `OPENALEX_API_KEY` from the environment or `.env` and adds it only to

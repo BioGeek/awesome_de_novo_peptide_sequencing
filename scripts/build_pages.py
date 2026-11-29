@@ -768,7 +768,11 @@ METRIC_LABEL = {"precision": "Precision", "recall": "Recall", "auc": "AUC",
                 "precision@cov1": "Precision at coverage 1",
                 "ptm-precision": "PTM precision", "ptm-recall": "PTM recall",
                 "accuracy": "Accuracy", "accuracy-filtered": "Filtered accuracy",
-                "coverage": "Coverage", "positional-accuracy": "Positional accuracy"}
+                "coverage": "Coverage", "positional-accuracy": "Positional accuracy",
+                # Benchmark papers' measures, from MSConsensus's Table 8: AP is
+                # precision integrated over coverage, predictions sorted by
+                # confidence, and F1 the harmonic mean of precision and recall.
+                "ap": "Average precision", "f1": "F1"}
 
 
 def comparison_table(site: Site, c: dict, from_kind: str) -> list[str]:
@@ -2746,6 +2750,15 @@ def load(conn: sqlite3.Connection) -> dict:
     by_subject: dict[int, list[dict]] = defaultdict(list)
     by_own: dict[int, list[dict]] = defaultdict(list)
     by_baseline: dict[int, list[dict]] = defaultdict(list)
+    # A BENCHMARK'S TABLES LAND ON THE BENCHMARK'S PAGE, through the paper
+    # that describes it, since a benchmark is never a row of its own tables:
+    # every model in MSConsensus's Table 8 and NovoBench's Tables 2 and 3 is a
+    # baseline, so the is_self route below gives the benchmark nothing.
+    bench_of: dict[int, set[int]] = defaultdict(set)
+    for r in q("SELECT pa.publication_id, pa.algorithm_id FROM publication_algorithm pa "
+               "JOIN algorithm a ON a.id = pa.algorithm_id "
+               "WHERE pa.role = 'describes' AND a.kind = 'benchmark'"):
+        bench_of[r["publication_id"]].add(r["algorithm_id"])
     for c in comps.values():
         # The BASIS is left out on purpose: it is our reading of each paper's
         # prose, not part of the printed table. CrossNovo's two preprints print
@@ -2760,7 +2773,7 @@ def load(conn: sqlite3.Connection) -> dict:
             for aid in own:
                 by_own[aid].append(c)
             continue
-        for aid in own:
+        for aid in own | bench_of.get(c["publication_id"], set()):
             by_subject[aid].append(c)
         # A BASELINE is a method in the table that this paper does not
         # describe: what OTHER papers report about it, the half no other page

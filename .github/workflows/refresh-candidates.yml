@@ -55,7 +55,7 @@ jobs:
           # Moves the calls off OpenAlex's shared anonymous budget; see scripts/openalex_key.py.
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           # The polite-pool contact for OpenAlex and Crossref; see scripts/contact.py.
-          DENOVO_CONTACT: ${{ vars.DENOVO_CONTACT }}
+          DENOVO_CONTACT: ${{ secrets.DENOVO_CONTACT }}
         run: |
           python3 scripts/build_candidates.py \
             --direction "${{ github.event.inputs.direction || 'both' }}" \
