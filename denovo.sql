@@ -236,7 +236,7 @@ INSERT INTO author VALUES(230,'Mingjie Xie',NULL,NULL,NULL,NULL,'0000-0002-8399-
 INSERT INTO author VALUES(231,'Dennis Trede',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(232,'Tharan Srikumar',NULL,NULL,NULL,NULL,'0000-0003-3359-0281','A5012692219');
 INSERT INTO author VALUES(234,'Bin Ma','binma@uwaterloo.ca',NULL,NULL,NULL,'0000-0001-6254-4087','A5100749727');
-INSERT INTO author VALUES(235,'George Rosenberger',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(235,'George Rosenberger',NULL,NULL,NULL,NULL,'0000-0002-1655-6789',NULL);
 INSERT INTO author VALUES(236,'Runtao Wang',NULL,NULL,NULL,NULL,NULL,'A5021592916');
 INSERT INTO author VALUES(237,'Jangho Seo',NULL,NULL,NULL,NULL,'0000-0003-1319-832X','A5091755573');
 INSERT INTO author VALUES(238,'Joon-Yong Lee',NULL,NULL,NULL,NULL,'0000-0002-5864-8518','A5058099040');
@@ -3880,6 +3880,10 @@ INSERT INTO author VALUES(3993,'Weiqi Wu',NULL,NULL,NULL,NULL,'0000-0002-1260-41
 INSERT INTO author VALUES(3994,'Weizun Zhao',NULL,NULL,NULL,NULL,'0000-0001-6305-6843',NULL);
 INSERT INTO author VALUES(3995,'Xugang Wang',NULL,NULL,NULL,NULL,'0009-0005-0828-1251',NULL);
 INSERT INTO author VALUES(3996,'Zheng Tang',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(3997,'Michael Dammann',NULL,NULL,NULL,NULL,'0009-0003-4425-3288',NULL);
+INSERT INTO author VALUES(3998,'Bhavya Krishnan',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(3999,'Sander Willems',NULL,NULL,NULL,NULL,'0000-0002-7124-610X',NULL);
+INSERT INTO author VALUES(4000,'Fabian J. Theis',NULL,NULL,NULL,NULL,'0000-0002-2419-1943',NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -4511,6 +4515,7 @@ INSERT INTO city VALUES(580,'Silver Spring',8,38.9906700000000014,-77.0260899999
 INSERT INTO city VALUES(581,'Leeds',7,53.7964800000000025,-1.54784999999999994,'geonames','geonames');
 INSERT INTO city VALUES(582,'Lemont',8,41.6736399999999989,-88.0017299999999949,'geonames','geonames');
 INSERT INTO city VALUES(583,'Querétaro',91,20.5880599999999986,-100.388059999999995,'geonames','geonames');
+INSERT INTO city VALUES(584,'Kontich',1,NULL,NULL,NULL,NULL);
 CREATE TABLE affiliation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -5927,6 +5932,8 @@ INSERT INTO affiliation VALUES(1454,'The Laboratory for Molecular Infection Medi
 INSERT INTO affiliation VALUES(1455,'Chinese Academy of Sciences','Institute of AI for Industries',2,217,'https://ror.org/034t30j35','Chinese Academy of Sciences',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1456,'Chinese Academy of Sciences','Jiangsu Key Laboratory of AI for Industries, Institute of AI for Industries',2,217,'https://ror.org/034t30j35','Chinese Academy of Sciences',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1457,'University of Science and Technology of China','School of Computer Science and Technology',2,250,'https://ror.org/04c4dkn09','University of Science and Technology of China',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1458,'Helmholtz Center Munich','Institute of Computational Biology, Computational Health Center',4,23,'https://ror.org/00cfam450','Helmholtz Center Munich',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1459,'Bruker Belgium nv.','Research and Development',1,584,NULL,'Bruker Belgium nv.',NULL,NULL,NULL);
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11444,6 +11451,13 @@ INSERT INTO author_affiliation VALUES(3993,1457);
 INSERT INTO author_affiliation VALUES(3994,1456);
 INSERT INTO author_affiliation VALUES(3995,1456);
 INSERT INTO author_affiliation VALUES(3996,1456);
+INSERT INTO author_affiliation VALUES(3997,1458);
+INSERT INTO author_affiliation VALUES(3997,42);
+INSERT INTO author_affiliation VALUES(3998,48);
+INSERT INTO author_affiliation VALUES(3999,1459);
+INSERT INTO author_affiliation VALUES(4000,1458);
+INSERT INTO author_affiliation VALUES(4000,42);
+INSERT INTO author_affiliation VALUES(4000,41);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12287,6 +12301,7 @@ INSERT INTO algorithm VALUES(838,'Mass spectrometric sequencing of permethylated
 INSERT INTO algorithm VALUES(839,'MSConsensus',NULL,NULL,NULL,'Hundred-million-scale dataset and benchmark for proteomics machine learning: consensus spectra distilled from 1,549 PRIDE projects by Weighted-Score Binning, which keeps only peaks most replicates share to suppress per-instrument batch effects, served in a random-access binary format, with a three-task leaderboard whose peptide-identification task runs InstaNovo and Casanovo on one held-out split.','benchmark',NULL,NULL,NULL,NULL);
 INSERT INTO algorithm VALUES(840,'Poecilotheria regalis venom proteomics',NULL,NULL,NULL,'De novo sequences tryptic peptides from the high-molecular-weight bands (37, 50, 55 and 100 kDa) of Poecilotheria regalis tarantula venom that two Mexican fabotherapeutics recognise, after a bite treated with an anti-Latrodectus antivenom, and finds them similar to CRISP-like, hyaluronidase-like, neprilysin-like, latrotoxin-like and other arachnid venom proteins.','downstream-application',0,NULL,NULL,'venomics');
 INSERT INTO algorithm VALUES(841,'FragR',NULL,NULL,NULL,'Training-free rescoring of beam-search candidates that adds fragment evidence computed from the raw peaks (intensity-weighted fragment coverage and b/y-ion ladders) to the model''s score, paired with a raised decoding temperature; tested on Casanovo, InstaNovo and ContraNovo.','post-processor',0,'DDA','Fragment-based Rescoring',NULL);
+INSERT INTO algorithm VALUES(842,'Casanovo-tims',NULL,NULL,'Transformer (AR)','Casanovo trained on timsTOF ddaPASEF spectra: 6.8 million PSMs from 3,030 runs in 23 PRIDE projects, 14 species, five proteases and HLA class I and II immunopeptidomics, with up to 500 peaks per spectrum and unmodified and cysteinylated cysteine in its vocabulary. Released as the timstof model of Casanovo v5.2.2.','algorithm',1,'DDA','Casanovotims, Casanovo timsTOF model',NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13314,6 +13329,7 @@ INSERT INTO publication VALUES(1014,'MSConsensus: A Hundred-Million-Scale, Batch
 INSERT INTO publication VALUES(1015,'Unveiling the proteomic complexity of Poecilotheria regalis venom','2026-11-01','10.1016/j.toxicon.2026.109372','Elsevier BV','Tarantula bites are usually considered low risk, but Poecilotheria envenomation can cause more severe clinical effects, and there is currently no specific treatment or antivenom available. In Mexico, a 31-year-old male bitten by P. regalis was treated with Aracmyn Plus®, a monovalent anti-Latrodectus mactans fabotherapeutic, resolving most symptoms except muscle cramps and suggesting possible cross-immunoreactivity. Subsequent studies showed that Aracmyn Plus® and Alacramyn® (polyvalent anti-Centruroides fabotherapeutic) recognize high-molecular-weight components of P. regalis venom and significantly reduce its hyaluronidase activity. Therefore, this study aims to characterize these immunoreactive components, particularly the bands at 37, 50, 55, and 100 kDa. P. regalis venom was separated by discontinuous SDS-PAGE under non-reducing conditions. The tryptic peptides generated from the selected bands were analyzed by liquid chromatography-mass spectrometry (LC-MS), and peptides obtained by de novo sequencing were processed in RStudio. The analysis identified peptide sequences showing similarity to reference proteins and peptides annotated as CRISP-like proteins, allergen/PR-1-like proteins, latarcin-like peptides, cathepsin-like proteins, dipeptidyl peptidase IV-like proteins, hyaluronidase-like proteins, neprilysin-like proteins, huwentoxin-like peptides, latrotoxin-like proteins, Mu-theraphotoxin-Cg2a-like peptides, and putative toxins with uncharacterized functions. These sequence similarities suggest that high-molecular-weight components of P. regalis venom may be related to proteins reported in the venoms of other arachnids.','https://doi.org/10.1016/j.toxicon.2026.109372','Toxicon','peer-reviewed',NULL,'europepmc');
 INSERT INTO publication VALUES(1016,'NovoTax: sample-specific database construction for prokaryotic mass spectrometry-based proteomics','2026-11-24','10.1093/bioinformatics/btag860','Oxford University Press (OUP)','Summary Traditional mass spectrometry-based proteomics typically requires prior knowledge of sample composition to match spectra to peptides. Here, we introduce a pipeline (NovoTax) to identify well matching prokaryotic proteomes directly from bottom-up proteomics data. The approach combines peptide sequencing tools with an optimized implementation of peptide searching against an extensive proteome database. On a benchmark dataset of species isolates, we identified the reported species and strain neighborhood in the majority of cases and showed that in discordant cases NovoTax databases better reflected the protein content of the sample. Interestingly, NovoTax was also able to identify additional species in samples. The algorithm also identified the most abundant organisms in bacterial communities. In summary, NovoTax provides a compact proteome database that enables downstream use of conventional proteomics search engines. Availability and Implementation The open-source software is available on GitHub at https://github.com/mateuslab-prot/NovoTax (https://doi.org/10.5281/zenodo.23732583). Supplementary information Supplementary data are available at Bioinformatics online.','https://doi.org/10.1093/bioinformatics/btag860','Bioinformatics','peer-reviewed',NULL,'crossref');
 INSERT INTO publication VALUES(1017,'Temperature Scaling as a Free Lunch for De Novo Peptide Sequencing: Further Gains from Training-Free Candidate Rescoring','2026-11-28','10.64898/2026.11.23.768748','Cold Spring Harbor Laboratory','De novo peptide sequencing infers peptide sequences directly from tandem mass spectra without relying on a reference database, enabling the identification of peptides absent from reference collections. Autoregressive models commonly decode with beam search and return the candidate with the highest model score. We first show that decoding temperature constitutes a free lunch for this pipeline: raising the decoding temperature alone improves top-1 peptide recall of Casanovo, InstaNovo, and ContraNovo by 0.5-1.0 percentage points without retraining, changes to model weights, or additional decoding passes. Temperature affects both the sequences admitted to the beam-search candidate pool and the final candidate scores, although the former effect depends on the implementation. Under the T=1.0 baseline ranking defined here, the proportion of spectra whose candidate pools contain the correct peptide exceeds top-1 peptide recall by 9-12 percentage points, revealing additional ranking headroom. To exploit this headroom, we then introduce FragR (Fragment-based Rescoring), a training-free method that combines model scores with fragment evidence computed directly from raw spectral peaks: intensity-weighted fragment coverage and b/y-ion ladder evidence. On the nine-species V1 dataset (approximately 1.53 million monoisotopic spectra), combining an elevated decoding temperature with FragR improves peptide recall over the T=1.0 baseline by 1.24-1.49 percentage points across the three models. The combined approach also improves recall on the nine-species V2 dataset (232,738 spectra), which includes isotope-shifted precursors. Asynchronous CPU rescoring overlaps with GPU decoding, so the additional FragR step adds little end-to-end inference overhead.','https://www.biorxiv.org/content/10.64898/2026.11.23.768748v1','bioRxiv','preprint',NULL,'biorxiv');
+INSERT INTO publication VALUES(1018,'Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra','2026-11-28','10.64898/2026.11.19.767847','Cold Spring Harbor Laboratory','Deep learning has substantially advanced de novo peptide sequencing, yet most models have been developed using Orbitrap mass spectra, limiting their ability to recover peptide sequence information from other mass spectrometry platforms. Here, we demonstrate how instrument-specific learning can overcome this limitation by introducing Casanovotims, a transformer-based model trained on nearly seven million peptide-spectrum matches from trapped ion mobility-time-of-flight (timsTOF) mass spectrometry data. On a held-out timsTOF benchmark, Casanovotims substantially outperforms existing Orbitrap-trained de novo sequencing methods, achieving over fourfold higher peptide prediction coverage at 90% precision and more than eightfold higher coverage at 95% precision compared with the strongest baseline. Importantly, these gains extend beyond benchmark performance to challenging biological applications. In immunopeptidomics, high-confidence Casanovotims predictions increase the number of unique peptides recovered from an HLA class I pulldown by 15% over database search alone, including 280 non-canonical candidates absent from the reference proteome. In gut metaproteomics, Casanovotims adds 16% more peptides confirmed in a 13.8-million-cluster microbial catalogue and proposes further plausible sequences that are not included in the catalogue. Together, these findings demonstrate that instrument-specific learning can recover peptide sequence information missed by existing de novo sequencing models, expanding opportunities for peptide discovery in complex biological samples where reference-based detection remains incomplete.','https://www.biorxiv.org/content/10.64898/2026.11.19.767847v1','bioRxiv','preprint',NULL,'biorxiv');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19817,6 +19833,14 @@ INSERT INTO publication_author VALUES(1017,3993,6);
 INSERT INTO publication_author VALUES(1017,3994,7);
 INSERT INTO publication_author VALUES(1017,3995,8);
 INSERT INTO publication_author VALUES(1017,3996,9);
+INSERT INTO publication_author VALUES(1018,3997,1);
+INSERT INTO publication_author VALUES(1018,3998,2);
+INSERT INTO publication_author VALUES(1018,3999,3);
+INSERT INTO publication_author VALUES(1018,89,4);
+INSERT INTO publication_author VALUES(1018,4000,5);
+INSERT INTO publication_author VALUES(1018,95,6);
+INSERT INTO publication_author VALUES(1018,235,7);
+INSERT INTO publication_author VALUES(1018,96,8);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -20023,6 +20047,7 @@ INSERT INTO algorithm_repository VALUES(826,'https://github.com/volpato30/NovoCR
 INSERT INTO algorithm_repository VALUES(830,'https://github.com/existstar4-gif/casanovo-tmtpro',0);
 INSERT INTO algorithm_repository VALUES(831,'https://github.com/grandOrgan/Seminovo',0);
 INSERT INTO algorithm_repository VALUES(841,'https://github.com/sword-nan/FragR',0);
+INSERT INTO algorithm_repository VALUES(842,'https://github.com/Noble-Lab/casanovo',0);
 CREATE TABLE publication_impact (
             publication_id INTEGER PRIMARY KEY,
             openalex_id TEXT,
@@ -28120,6 +28145,18 @@ INSERT INTO publication_author_affiliation VALUES(1017,3993,1457,0,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1017,3994,1456,0,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1017,3995,1456,0,'crossref');
 INSERT INTO publication_author_affiliation VALUES(1017,3996,1456,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,3997,1458,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,3997,42,1,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,3998,48,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,3999,1459,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,89,48,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,4000,1458,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,4000,42,1,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,4000,41,2,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,95,46,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,235,107,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,96,48,0,'crossref');
+INSERT INTO publication_author_affiliation VALUES(1018,96,47,1,'crossref');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29445,6 +29482,11 @@ INSERT INTO publication_algorithm VALUES(1017,841,'describes');
 INSERT INTO publication_algorithm VALUES(1017,12,'uses');
 INSERT INTO publication_algorithm VALUES(1017,1,'uses');
 INSERT INTO publication_algorithm VALUES(1017,36,'uses');
+INSERT INTO publication_algorithm VALUES(1018,842,'describes');
+INSERT INTO publication_algorithm VALUES(1018,12,'describes');
+INSERT INTO publication_algorithm VALUES(1018,1,'uses');
+INSERT INTO publication_algorithm VALUES(1018,2,'uses');
+INSERT INTO publication_algorithm VALUES(1018,20,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -38720,6 +38762,8 @@ INSERT INTO dataset VALUES(526,'19S proteasome loss regulates mitotic spindle as
 INSERT INTO dataset VALUES(527,'DarkSpec','Unlabeled tandem mass spectra, identified or not, pooled from 43 public PRIDE projects (44,963,379 spectra), quality-filtered and near-duplicate-reduced to 4,500,000 for semi-supervised de novo training.','training','DDA','mixed','https://huggingface.co/datasets/PanLiu/DarkSpec');
 INSERT INTO dataset VALUES(528,'MSConsensus','Consensus MS/MS spectra for machine learning, distilled from public PRIDE projects: every (peptidoform, charge) cluster of PSMs found by both Sage and MSFragger yields up to 225 consensus spectra by Weighted-Score Binning, with per-peak b/y annotations. CC BY 4.0 on Harvard Dataverse.','training',NULL,NULL,'https://doi.org/10.7910/DVN/NUCT4N');
 INSERT INTO dataset VALUES(529,'Consistency across multi-omics layers in a drug-perturbed gut microbial community','Consistency across multi-omics layers in a drug-perturbed gut microbial community','deposit',NULL,NULL,NULL);
+INSERT INTO dataset VALUES(530,'Casanovo-tims timsTOF corpus','Annotated timsTOF ddaPASEF spectra assembled to train Casanovo-tims: 6,792,127 PSMs from 3,030 runs in 23 PRIDE projects, searched with Sage and rescored, split 8:1:1 by peptide.','training','DDA','14 species (human, rat, Drosophila, yeast, E. coli, Arabidopsis, B. subtilis and others)','https://doi.org/10.5281/zenodo.23592958');
+INSERT INTO dataset VALUES(531,'Comparing and optimizing protein extraction methods for the analyses of human fecal microbiome via metaproteomics approach','Comparing and optimizing protein extraction methods for the analyses of human fecal microbiome via metaproteomics approach','deposit',NULL,NULL,NULL);
 CREATE TABLE dataset_version (
     id            INTEGER PRIMARY KEY,
     dataset_id    INTEGER NOT NULL REFERENCES dataset(id),
@@ -39296,6 +39340,8 @@ INSERT INTO dataset_version VALUES(573,528,'v1.0','110,209,043 consensus spectra
 INSERT INTO dataset_version VALUES(574,528,'v1.1','186,614,685 consensus spectra: v1.0''s source plus 20,487 further runs, as 1,024 Parquet parts with build parameters in each file, a run table (PRIDE project, raw file, instrument model, licence), per-cluster support and pair-level q-values. Splits are grouped by peptide backbone (modifications stripped, I/L collapsed), so all forms and draws of a peptide fall on one side.',186614685,NULL,NULL,NULL,NULL,1014,'https://openreview.net/forum?id=egB7UnD256','Conclusion (p. 10): "We release MSConsensus, v1.0 (110,209,043 spectra) and the larger, provenance-complete v1.1 (186,614,685 spectra)". These are consensus spectra, up to 225 per (peptidoform, charge) cluster, not distinct acquired MS/MS scans: v1.0 is distilled from 76,615 runs and the whole build processed 3.36 billion spectra from 97,102 runs (Section 3.1).');
 INSERT INTO dataset_version VALUES(575,529,'as deposited',NULL,NULL,NULL,NULL,NULL,'2022-12-13',NULL,NULL,NULL);
 INSERT INTO dataset_version VALUES(576,1,'revised (Zenodo July 2024)','The first Zenodo release of the re-curated benchmark, version 12819175 of the record whose September 2024 version is the published main. Its main archive ships one MGF per raw file (339, in species folders) rather than one per species, and no mzSpecLib. 2,843,631 spectra and 258,105 peptides, against main''s 2,838,117 and 168,422: a different build, 5,514 spectra larger. The September version is most likely the re-release that fixed the detection of peptides shared between species, which would make this the build before the fix. Papers that pick whole files out of the revised benchmark took them from this archive.',2843631,NULL,NULL,NULL,'2024-07-25',98,'https://doi.org/10.5281/zenodo.12819175','nine-species-main.txt in nine-species-main.zip, column #PSMs, total row: 2843631 (the September 2024 archive''s same file reads 2838117). Read from the zip''s own listing, 2026-11-29.');
+INSERT INTO dataset_version VALUES(577,530,'as deposited','Train, validation and test MGFs (casanovo_tims_corpus_mgf.zip, 26 GB), the PSM overview, Sage configurations and the scripts that build them. Five proteases (trypsin, LysC, LysN, AspN, GluC) plus non-enzymatic HLA class I and II runs; about a third of the runs are non-tryptic. The test set is about 680,000 spectra, no peptide of which is in training.',6792127,NULL,NULL,NULL,'2026-10-23',1018,'https://doi.org/10.64898/2026.11.19.767847','Table 1, row ''Total'': 3030 raw files, 6,792,127 annotated spectra written to train, validation or test.');
+INSERT INTO dataset_version VALUES(578,531,'as deposited',NULL,NULL,NULL,NULL,NULL,'2025-05-10',NULL,NULL,NULL);
 CREATE TABLE dataset_address (
     id                 INTEGER PRIMARY KEY,
     dataset_version_id INTEGER NOT NULL REFERENCES dataset_version(id),
@@ -40643,6 +40689,31 @@ INSERT INTO dataset_address VALUES(1349,573,'DOI','10.7910/DVN/NUCT4N','https://
 INSERT INTO dataset_address VALUES(1350,574,'DOI','10.7910/DVN/NUCT4N','https://doi.org/10.7910/DVN/NUCT4N','Harvard Dataverse, both versions',0);
 INSERT INTO dataset_address VALUES(1351,575,'PRIDE','PXD036445','https://www.ebi.ac.uk/pride/archive/projects/PXD036445',NULL,0);
 INSERT INTO dataset_address VALUES(1352,576,'Zenodo','10.5281/zenodo.12819175','https://doi.org/10.5281/zenodo.12819175','main variant, one MGF per raw file',0);
+INSERT INTO dataset_address VALUES(1353,577,'Zenodo','10.5281/zenodo.23592958','https://doi.org/10.5281/zenodo.23592958',NULL,0);
+INSERT INTO dataset_address VALUES(1354,577,'PRIDE','PXD019086','https://www.ebi.ac.uk/pride/archive/projects/PXD019086','C. elegans, D. melanogaster, E. coli, H. sapiens, S. cerevisiae; ProteomeTools synthetic peptides',1);
+INSERT INTO dataset_address VALUES(1355,577,'PRIDE','PXD025671','https://www.ebi.ac.uk/pride/archive/projects/PXD025671','Homo sapiens plasma, M. tuberculosis',1);
+INSERT INTO dataset_address VALUES(1356,577,'PRIDE','PXD029260','https://www.ebi.ac.uk/pride/archive/projects/PXD029260','Oryza sativa',1);
+INSERT INTO dataset_address VALUES(1357,577,'PRIDE','PXD029649','https://www.ebi.ac.uk/pride/archive/projects/PXD029649','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1358,577,'PRIDE','PXD030994','https://www.ebi.ac.uk/pride/archive/projects/PXD030994','Bos taurus',1);
+INSERT INTO dataset_address VALUES(1359,577,'PRIDE','PXD038782','https://www.ebi.ac.uk/pride/archive/projects/PXD038782','Homo sapiens, HLA class I and II',1);
+INSERT INTO dataset_address VALUES(1360,577,'PRIDE','PXD040661','https://www.ebi.ac.uk/pride/archive/projects/PXD040661','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1361,577,'PRIDE','PXD040890','https://www.ebi.ac.uk/pride/archive/projects/PXD040890','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1362,577,'PRIDE','PXD045602','https://www.ebi.ac.uk/pride/archive/projects/PXD045602','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1363,577,'PRIDE','PXD046117','https://www.ebi.ac.uk/pride/archive/projects/PXD046117','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1364,577,'PRIDE','PXD047626','https://www.ebi.ac.uk/pride/archive/projects/PXD047626','Mus musculus',1);
+INSERT INTO dataset_address VALUES(1365,577,'PRIDE','PXD048346','https://www.ebi.ac.uk/pride/archive/projects/PXD048346','Arabidopsis thaliana',1);
+INSERT INTO dataset_address VALUES(1366,577,'PRIDE','PXD050156','https://www.ebi.ac.uk/pride/archive/projects/PXD050156','Staphylococcus aureus',1);
+INSERT INTO dataset_address VALUES(1367,577,'PRIDE','PXD050504','https://www.ebi.ac.uk/pride/archive/projects/PXD050504','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1368,577,'PRIDE','PXD050814','https://www.ebi.ac.uk/pride/archive/projects/PXD050814','Arabidopsis thaliana',1);
+INSERT INTO dataset_address VALUES(1369,577,'PRIDE','PXD053191','https://www.ebi.ac.uk/pride/archive/projects/PXD053191','Bacillus subtilis',1);
+INSERT INTO dataset_address VALUES(1370,577,'PRIDE','PXD053195','https://www.ebi.ac.uk/pride/archive/projects/PXD053195','Bacillus subtilis',1);
+INSERT INTO dataset_address VALUES(1371,577,'PRIDE','PXD057988','https://www.ebi.ac.uk/pride/archive/projects/PXD057988','Sus scrofa',1);
+INSERT INTO dataset_address VALUES(1372,577,'PRIDE','PXD061633','https://www.ebi.ac.uk/pride/archive/projects/PXD061633','Rattus norvegicus',1);
+INSERT INTO dataset_address VALUES(1373,577,'PRIDE','PXD062015','https://www.ebi.ac.uk/pride/archive/projects/PXD062015','Bacillus subtilis',1);
+INSERT INTO dataset_address VALUES(1374,577,'PRIDE','PXD063170','https://www.ebi.ac.uk/pride/archive/projects/PXD063170','Oryza sativa',1);
+INSERT INTO dataset_address VALUES(1375,577,'MassIVE','MSV000091456','https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000091456','PXD040740, Homo sapiens, HLA class I and II',1);
+INSERT INTO dataset_address VALUES(1376,577,'iProX','IPX0003578000','https://www.iprox.cn/page/project.html?id=IPX0003578000','PXD077178, Homo sapiens',1);
+INSERT INTO dataset_address VALUES(1377,578,'iProX','IPX0011920000','https://www.iprox.cn/page/project.html?id=IPX0011920000','PXD063844',0);
 CREATE TABLE publication_dataset (
     id                 INTEGER PRIMARY KEY,
     publication_id     INTEGER NOT NULL REFERENCES publication(id),
@@ -41988,6 +42059,9 @@ INSERT INTO publication_dataset VALUES(1683,1016,529,575,'uses');
 INSERT INTO publication_dataset VALUES(1684,744,529,575,'uses');
 INSERT INTO publication_dataset VALUES(1685,1017,1,1,'evaluates-on');
 INSERT INTO publication_dataset VALUES(1686,1017,1,576,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1687,1018,530,577,'introduces');
+INSERT INTO publication_dataset VALUES(1688,1018,2,51,'trains-on');
+INSERT INTO publication_dataset VALUES(1689,1018,531,578,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
@@ -77328,11 +77402,11 @@ INSERT INTO repository_metrics VALUES('https://github.com/grandOrgan/Seminovo',2
 INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanovo-tmtpro',0,0,0,0,0,0,'2026-11-24T01:07:56Z','2026-11-26T15:52:34',NULL);
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
-INSERT INTO sqlite_sequence VALUES('city',583);
-INSERT INTO sqlite_sequence VALUES('affiliation',1457);
-INSERT INTO sqlite_sequence VALUES('author',3996);
-INSERT INTO sqlite_sequence VALUES('algorithm',841);
-INSERT INTO sqlite_sequence VALUES('publication',1017);
+INSERT INTO sqlite_sequence VALUES('city',584);
+INSERT INTO sqlite_sequence VALUES('affiliation',1459);
+INSERT INTO sqlite_sequence VALUES('author',4000);
+INSERT INTO sqlite_sequence VALUES('algorithm',842);
+INSERT INTO sqlite_sequence VALUES('publication',1018);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''

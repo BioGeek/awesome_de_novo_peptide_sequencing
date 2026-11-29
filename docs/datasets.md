@@ -14,7 +14,7 @@ so with structure rather than prose. Four tables:
 | `dataset_address` | where a version LIVES | `MSV000090982`, a Hugging Face repo |
 | `publication_dataset` | what a paper DID with it | `introduces`, `trains-on`, `evaluates-on`, `uses` |
 
-**516 datasets, 563 versions, 1337 addresses, 1338 publication links over 317 papers.**
+**518 datasets, 565 versions, 1362 addresses, 1341 publication links over 318 papers.**
 
 ### What a paper did with a dataset
 
@@ -47,7 +47,7 @@ invariant. It read 10 when first registered, every one a `uses` beside an
 `trains-on` and `evaluates-on`, since a paper that deposits a corpus usually
 trains on it too, and one paper can hold both of those for one version, its
 training and test splits.
-**365 links are `trains-on` and 424 `evaluates-on`.**
+**366 links are `trains-on` and 425 `evaluates-on`.**
 
 **The nine-species benchmark has a version per build anyone ran on**, and
 they are distinguishable by number, which is the only reliable way. The main
@@ -174,7 +174,7 @@ taken from `sed` land somewhere else and a slice silently drops a group (it
 dropped 15 of InstaNovo-FM's 24 metadata-gap accessions).
 
 **A version may have NO address, and that is a recorded fact rather than a
-missing one.** 29 of 563 versions have none, counting only addresses
+missing one.** 29 of 565 versions have none, counting only addresses
 that are not provenance. Three shapes: tiers that are not published but are
 reproducible from the raw accessions recorded as their provenance (ACFM, and
 ProteomeTools' all-confidence version, InstaNovo's AC-PT); NIST's peptide

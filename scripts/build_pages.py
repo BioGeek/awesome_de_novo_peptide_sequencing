@@ -2181,7 +2181,7 @@ def load(conn: sqlite3.Connection) -> dict:
     # 'describes' or 'uses'. It is carried through both directions here: an
     # algorithm page separates the papers that define it from the papers that
     # merely run it, and a publication page says which of its methods it
-    # introduces. 276 of 1302 links are 'uses', but they are concentrated: 18 of
+    # introduces. 279 of 1307 links are 'uses', but they are concentrated: 18 of
     # PEAKS's 21 papers are applications, and listing them as its papers also
     # credited all 107 of their authors as its authors.
     d["pub_algs"] = defaultdict(list)
@@ -2838,7 +2838,7 @@ def main() -> int:
     produced: set[Path] = set()
 
     # Per-directory metadata, written by the generator so CI needs nothing
-    # committed under pages/. search: false keeps ~7789 thin pages out of
+    # committed under pages/. search: false keeps ~7798 thin pages out of
     # search.json, which every visitor downloads before their first keystroke.
     # Little is lost: index.qmd's own "Browse all papers" / "Browse all authors"
     # tables already search the same data, with filters, and more usefully.
@@ -2975,7 +2975,7 @@ def main() -> int:
         pub_doi = {p["id"]: p["doi"] for p in d["publications"]}
         for row in d["algorithms"]:
             gid = row["id"]
-            # Byline order, not alphabetical. 683 of 837 algorithms have exactly
+            # Byline order, not alphabetical. 684 of 838 algorithms have exactly
             # one paper, so for most pages the byline is unambiguous and sorting
             # by name simply loses it: Denovo-GCN read "Haipeng Wang, Ruitao Wu,
             # Runtao Wang, Xiang Zhang" against a byline of "Ruitao Wu, Xiang

@@ -839,6 +839,7 @@ algorithms	838	mass-spectrometric-sequencing-of-permethylated-peptides-morris-19
 algorithms	839	msconsensus
 algorithms	840	poecilotheria-regalis-venom-proteomics
 algorithms	841	fragr
+algorithms	842	casanovo-tims
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4714,6 +4715,10 @@ authors	3993	weiqi-wu
 authors	3994	weizun-zhao
 authors	3995	xugang-wang
 authors	3996	zheng-tang
+authors	3997	michael-dammann
+authors	3998	bhavya-krishnan
+authors	3999	sander-willems
+authors	4000	fabian-j-theis
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -5230,6 +5235,8 @@ datasets	526	19s-proteasome-loss-regulates-mitotic-spindle-assembly-through-a-ub
 datasets	527	darkspec
 datasets	528	msconsensus
 datasets	529	consistency-across-multi-omics-layers-in-a-drug-perturbed-gut-microbial
+datasets	530	casanovo-tims-timstof-corpus
+datasets	531	comparing-and-optimizing-protein-extraction-methods-for-the-analyses-of-human
 families	1	transformer-ar
 families	2	diffusion
 families	8	transformer-nar
@@ -6387,6 +6394,7 @@ institutions	1452	universidad-autonoma-de-queretaro
 institutions	1453	universidad-nacional-autonoma-de-mexico
 institutions	1454	the-laboratory-for-molecular-infection-medicine-sweden
 institutions	1457	university-of-science-and-technology-of-china
+institutions	1459	bruker-belgium-nv
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7467,6 +7475,7 @@ publications	1014	msconsensus-a-hundred-million-scale-batch-effect-suppressed-da
 publications	1015	unveiling-the-proteomic-complexity-of-poecilotheria-regalis-venom
 publications	1016	novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry
 publications	1017	temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequencing-further
+publications	1018	instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

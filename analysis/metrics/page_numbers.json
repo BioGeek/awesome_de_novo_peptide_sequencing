@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 126,
-  "text": "126",
+  "value": 127,
+  "text": "127",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -402,6 +402,10 @@
    {
     "label": "Casanovo Foundation (2026): Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks",
     "href": "../publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"
+   },
+   {
+    "label": "Casanovo, Casanovo-tims (2026): Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra",
+    "href": "../publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html"
    },
    {
     "label": "Casanovo-TMT (2026): Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides",
@@ -1014,8 +1018,8 @@
   "items_kind": "papers"
  },
  "n_unread": {
-  "value": 8,
-  "text": "8",
+  "value": 9,
+  "text": "9",
   "desc": "Papers not read for this page: no full text in the library, or added since it was last read",
   "made_by": [
    "papers.jsonl"
@@ -1060,6 +1064,10 @@
    {
     "label": "TF-GCNNovo (2025): TF-GCNNovo: A Peptide Sequence Prediction Model Integrating Transformer and Graph Convolutional Network",
     "href": "../publications/tf-gcnnovo-a-peptide-sequence-prediction-model-integrating-transformer-and.html"
+   },
+   {
+    "label": "Casanovo, Casanovo-tims (2026): Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra",
+    "href": "../publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html"
    }
   ],
   "items_kind": "papers"
