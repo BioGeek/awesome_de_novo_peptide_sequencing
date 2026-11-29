@@ -87,6 +87,9 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from rapidfuzz import fuzz
+# contact.py sits beside this file. denovo_wiki loads this script by path, with
+# scripts/ not on sys.path, so put it there before importing it.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contact  # $DENOVO_CONTACT, see contact.py
 
 HERE = Path(__file__).resolve().parent.parent
