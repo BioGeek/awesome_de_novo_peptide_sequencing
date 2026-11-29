@@ -1042,94 +1042,109 @@ def write_db(items: list[dict], approved: dict) -> None:
     depends on nothing but the PDFs, the code and paper_comparison_review.json.
     A table nobody has signed off is not written; it is counted instead.
     """
-    con = __import__("sqlite3").connect(B.DB)
-    # DROPPED AND RECREATED, not emptied: the tables are rebuilt whole on every
-    # run, and `CREATE TABLE IF NOT EXISTS` would silently keep an older shape
-    # after the schema changed (as it did when header_row_end was added).
-    con.execute("DROP VIEW IF EXISTS paper_comparison_measurement")
-    for t in PC_TABLES:
-        con.execute(f"DROP TABLE IF EXISTS {t}")
-    con.executescript(PAPER_COMPARISON_SCHEMA)
+    # ONE TRANSACTION FOR THE WHOLE REBUILD. The legacy sqlite3 mode commits
+    # before executescript(), so the DROPs and the new schema used to be
+    # committed on their own: when an insert then failed (an 'ap' result
+    # against a CHECK that predated it, 2026-11-26), the seven tables were left
+    # EMPTY rather than untouched. Explicit BEGIN/COMMIT with autocommit=True,
+    # where executescript() adds no transaction control of its own, makes a
+    # failure roll back to the previous tables. Foreign keys are switched on
+    # first, because the pragma is a no-op inside a transaction.
+    con = __import__("sqlite3").connect(B.DB, autocommit=True)
     con.execute("PRAGMA foreign_keys = ON")
-    n = collections.Counter()
-    for rec in sorted(items, key=lambda r: (r["pub"], r["page"], r["tid"])):
-        state = (approved.get(rec["tid"]) or {}).get("state")
-        if state not in ("approved", "dismissed"):
-            n["not signed off, skipped"] += 1
-            continue
-        if state == "approved" and not rec.get("grid"):
-            n["approved but no grid, skipped"] += 1
-            continue
-        m = re.match(r"^(.*?)\s*\[(.+)\]$", rec["table_label"] or "")
-        label, part = (m.group(1), m.group(2)) if m else (rec["table_label"], None)
-        did = None
-        if rec.get("dataset"):
-            row = con.execute("SELECT id FROM dataset WHERE name = ?",
-                              (rec["dataset"],)).fetchone()
-            did = row[0] if row else None
-        verified = state == "approved"
-        cur = con.execute(
-            "INSERT INTO paper_comparison (publication_id, review_id, table_label,"
-            " part, kind, extraction, pdf_page, pdf_file, bbox, caption, footnote,"
-            " design_note, methods_along, metrics_along, unit_printed, dataset_id,"
-            " dataset_version_id, dataset_printed, review_status, reject_reason,"
-            " reviewed_on) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (rec["pub"], rec["tid"], label, part, rec.get("kind") or "comparison",
-             rec.get("extraction") or "text",
-             rec["pdf_page"], rec["pdf_name"],
-             ",".join(f"{x:.1f}" for x in rec["bbox"]) if rec.get("bbox") else None,
-             rec["caption"] or "", rec.get("footnote") or None,
-             rec.get("design_note") or None,
-             rec.get("axis") if verified else None,
-             rec.get("metric_axis") if verified else None,
-             rec.get("unit") if verified else None,
-             did if verified else None,
-             rec.get("dataset_version_id") if verified else None,
-             (rec.get("dataset_printed") or None) if verified else None,
-             "verified" if verified else "rejected",
-             None if verified else (rec.get("reason") or "refused"),
-             (approved.get(rec["tid"]) or {}).get("on")))
-        cid = cur.lastrowid
-        n["verified" if verified else "rejected"] += 1
-        if not verified:
-            continue
-        g = rec["grid"]
-        con.executemany(
-            "INSERT INTO paper_comparison_column VALUES (?,?,?,?)",
-            [(cid, i, c["role"], c["why"] or None) for i, c in enumerate(g["columns"])])
-        con.executemany(
-            "INSERT INTO paper_comparison_header VALUES (?,?,?,?,?,?)",
-            [(cid, h["row"], h.get("row_end", h["row"]), h["c0"], h["c1"], h["text"])
-             for h in g["header"]])
-        con.executemany(
-            "INSERT INTO paper_comparison_row VALUES (?,?,?,?,?,?)",
-            [(cid, i, r["role"], r["label"], r["group"] or None, r["why"] or None)
-             for i, r in enumerate(g["rows"])])
-        con.executemany(
-            "INSERT INTO paper_comparison_cell VALUES (?,?,?,?,?,?,?)",
-            [(cid, c["r"], c["c"], c["text"], int(c["bold"]), int(c["underlined"]),
-              int(c["not_run"])) for c in g["cells"]])
-        con.executemany(
-            "INSERT INTO paper_comparison_result (comparison_id, row_index, col_index,"
-            " part_index, algorithm_id, algorithm_printed, variant_printed, is_self,"
-            " metric, level, dataset_id, dataset_version_id, subset_printed,"
-            " subset_canonical, subset_accession,"
-            " is_aggregate, value, stddev, basis, basis_cue, derived_from)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            [(cid, x["r"], x["c"], x["part"], x["algorithm_id"], x["printed"],
-              x["variant"] or None, x["is_self"], x["metric"], x["level"],
-              x.get("dataset_id"), x.get("dataset_version_id"),
-              x["subset"] or None, x["subset_canonical"] or None,
-              x["subset_accession"] or None, x["is_aggregate"], round(x["value"], 6),
-              x["stddev"], x["basis"], x["basis_cue"] or None, x["derived"] or None)
-             for x in g["results"]])
-        n["results"] += len(g["results"])
-        _rank, notes = emphasis(rec)
-        con.executemany(
-            "INSERT INTO paper_comparison_note VALUES (?,?,?,?)",
-            [(cid, i, "emphasis", t) for i, t in enumerate(notes)])
-        n["notes"] += len(notes)
-    con.commit()
+    con.execute("BEGIN")
+    try:
+        # DROPPED AND RECREATED, not emptied: the tables are rebuilt whole on every
+        # run, and `CREATE TABLE IF NOT EXISTS` would silently keep an older shape
+        # after the schema changed (as it did when header_row_end was added).
+        con.execute("DROP VIEW IF EXISTS paper_comparison_measurement")
+        for t in PC_TABLES:
+            con.execute(f"DROP TABLE IF EXISTS {t}")
+        con.executescript(PAPER_COMPARISON_SCHEMA)
+        n = collections.Counter()
+        for rec in sorted(items, key=lambda r: (r["pub"], r["page"], r["tid"])):
+            state = (approved.get(rec["tid"]) or {}).get("state")
+            if state not in ("approved", "dismissed"):
+                n["not signed off, skipped"] += 1
+                continue
+            if state == "approved" and not rec.get("grid"):
+                n["approved but no grid, skipped"] += 1
+                continue
+            m = re.match(r"^(.*?)\s*\[(.+)\]$", rec["table_label"] or "")
+            label, part = (m.group(1), m.group(2)) if m else (rec["table_label"], None)
+            did = None
+            if rec.get("dataset"):
+                row = con.execute("SELECT id FROM dataset WHERE name = ?",
+                                  (rec["dataset"],)).fetchone()
+                did = row[0] if row else None
+            verified = state == "approved"
+            cur = con.execute(
+                "INSERT INTO paper_comparison (publication_id, review_id, table_label,"
+                " part, kind, extraction, pdf_page, pdf_file, bbox, caption, footnote,"
+                " design_note, methods_along, metrics_along, unit_printed, dataset_id,"
+                " dataset_version_id, dataset_printed, review_status, reject_reason,"
+                " reviewed_on) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (rec["pub"], rec["tid"], label, part, rec.get("kind") or "comparison",
+                 rec.get("extraction") or "text",
+                 rec["pdf_page"], rec["pdf_name"],
+                 ",".join(f"{x:.1f}" for x in rec["bbox"]) if rec.get("bbox") else None,
+                 rec["caption"] or "", rec.get("footnote") or None,
+                 rec.get("design_note") or None,
+                 rec.get("axis") if verified else None,
+                 rec.get("metric_axis") if verified else None,
+                 rec.get("unit") if verified else None,
+                 did if verified else None,
+                 rec.get("dataset_version_id") if verified else None,
+                 (rec.get("dataset_printed") or None) if verified else None,
+                 "verified" if verified else "rejected",
+                 None if verified else (rec.get("reason") or "refused"),
+                 (approved.get(rec["tid"]) or {}).get("on")))
+            cid = cur.lastrowid
+            n["verified" if verified else "rejected"] += 1
+            if not verified:
+                continue
+            g = rec["grid"]
+            con.executemany(
+                "INSERT INTO paper_comparison_column VALUES (?,?,?,?)",
+                [(cid, i, c["role"], c["why"] or None) for i, c in enumerate(g["columns"])])
+            con.executemany(
+                "INSERT INTO paper_comparison_header VALUES (?,?,?,?,?,?)",
+                [(cid, h["row"], h.get("row_end", h["row"]), h["c0"], h["c1"], h["text"])
+                 for h in g["header"]])
+            con.executemany(
+                "INSERT INTO paper_comparison_row VALUES (?,?,?,?,?,?)",
+                [(cid, i, r["role"], r["label"], r["group"] or None, r["why"] or None)
+                 for i, r in enumerate(g["rows"])])
+            con.executemany(
+                "INSERT INTO paper_comparison_cell VALUES (?,?,?,?,?,?,?)",
+                [(cid, c["r"], c["c"], c["text"], int(c["bold"]), int(c["underlined"]),
+                  int(c["not_run"])) for c in g["cells"]])
+            con.executemany(
+                "INSERT INTO paper_comparison_result (comparison_id, row_index, col_index,"
+                " part_index, algorithm_id, algorithm_printed, variant_printed, is_self,"
+                " metric, level, dataset_id, dataset_version_id, subset_printed,"
+                " subset_canonical, subset_accession,"
+                " is_aggregate, value, stddev, basis, basis_cue, derived_from)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                [(cid, x["r"], x["c"], x["part"], x["algorithm_id"], x["printed"],
+                  x["variant"] or None, x["is_self"], x["metric"], x["level"],
+                  x.get("dataset_id"), x.get("dataset_version_id"),
+                  x["subset"] or None, x["subset_canonical"] or None,
+                  x["subset_accession"] or None, x["is_aggregate"], round(x["value"], 6),
+                  x["stddev"], x["basis"], x["basis_cue"] or None, x["derived"] or None)
+                 for x in g["results"]])
+            n["results"] += len(g["results"])
+            _rank, notes = emphasis(rec)
+            con.executemany(
+                "INSERT INTO paper_comparison_note VALUES (?,?,?,?)",
+                [(cid, i, "emphasis", t) for i, t in enumerate(notes)])
+            n["notes"] += len(notes)
+        con.execute("COMMIT")
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    finally:
+        con.close()
     print("  wrote " + ", ".join(f"{v} {k}" for k, v in n.items()))
 
 
