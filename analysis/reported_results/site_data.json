@@ -6,13 +6,13 @@
  "n_baseline_series": 1132,
  "n_testable": 249,
  "n_testable_cells": 2333,
- "n_repeat_series": 61,
- "n_repeat_cells": 590,
+ "n_repeat_series": 67,
+ "n_repeat_cells": 650,
  "by_class": [
   {
    "origin": "an earlier paper by other authors",
    "basis": "quoted",
-   "n": 4
+   "n": 8
   },
   {
    "origin": "an earlier paper by other authors",
@@ -38,6 +38,11 @@
    "origin": "an earlier paper sharing an author",
    "basis": "unclear",
    "n": 25
+  },
+  {
+   "origin": "the model's own paper",
+   "basis": "quoted",
+   "n": 2
   },
   {
    "origin": "the model's own paper",
@@ -884,6 +889,102 @@
    "origin": "an earlier paper sharing an author"
   },
   {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "AdaNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 32,
+   "source_table": "Table1",
+   "origin": "the model's own paper"
+  },
+  {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "AdaNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "peptide",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 32,
+   "source_table": "Table1",
+   "origin": "the model's own paper"
+  },
+  {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "DeepNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 102,
+   "source_table": "Table2",
+   "origin": "an earlier paper by other authors"
+  },
+  {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "DeepNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "peptide",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 102,
+   "source_table": "Table2",
+   "origin": "an earlier paper by other authors"
+  },
+  {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "PointNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 102,
+   "source_table": "Table2",
+   "origin": "an earlier paper by other authors"
+  },
+  {
+   "paper": 202,
+   "table": "Table2",
+   "review_id": "p202-pg7-t2",
+   "model": "PointNovo",
+   "variant": null,
+   "metric": "precision",
+   "level": "peptide",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_values": 10,
+   "n_shared": 9,
+   "basis": "quoted",
+   "source": 102,
+   "source_table": "Table2",
+   "origin": "an earlier paper by other authors"
+  },
+  {
    "paper": 254,
    "table": "Table3",
    "review_id": "p254-pg8-t3",
@@ -1038,12 +1139,12 @@
    "n": 14
   },
   {
-   "paper": 17,
-   "n": 10
+   "paper": 102,
+   "n": 12
   },
   {
-   "paper": 102,
-   "n": 8
+   "paper": 17,
+   "n": 10
   },
   {
    "paper": 20,
@@ -1055,7 +1156,7 @@
   },
   {
    "paper": 32,
-   "n": 1
+   "n": 3
   },
   {
    "paper": 9,
@@ -1073,9 +1174,9 @@
    "metric": "precision",
    "level": "amino acid",
    "data": "Nine-species benchmark (version not stated)",
-   "n_papers": 5,
-   "n_values": 10,
-   "n_distinct": 6,
+   "n_papers": 6,
+   "n_values": 11,
+   "n_distinct": 7,
    "lo": 0.494,
    "hi": 0.751,
    "bases": [
@@ -1114,6 +1215,23 @@
    "hi": 0.881,
    "bases": [
     "released",
+    "retrained",
+    "unclear"
+   ]
+  },
+  {
+   "model": "Casanovo",
+   "algorithm_id": 12,
+   "metric": "precision",
+   "level": "peptide",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 4,
+   "n_values": 6,
+   "n_distinct": 6,
+   "lo": 0.3197,
+   "hi": 0.55,
+   "bases": [
+    "quoted",
     "retrained",
     "unclear"
    ]
@@ -1200,23 +1318,6 @@
   {
    "model": "Casanovo",
    "algorithm_id": 12,
-   "metric": "precision",
-   "level": "peptide",
-   "data": "Nine-species benchmark (version not stated)",
-   "n_papers": 3,
-   "n_values": 5,
-   "n_distinct": 5,
-   "lo": 0.445,
-   "hi": 0.55,
-   "bases": [
-    "quoted",
-    "retrained",
-    "unclear"
-   ]
-  },
-  {
-   "model": "Casanovo",
-   "algorithm_id": 12,
    "metric": "recall",
    "level": "peptide",
    "data": "Nine-species benchmark, original (DeepNovo, 2017)",
@@ -1251,6 +1352,22 @@
   {
    "model": "DeepNovo",
    "algorithm_id": 58,
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 3,
+   "n_values": 3,
+   "n_distinct": 1,
+   "lo": 0.67,
+   "hi": 0.67,
+   "bases": [
+    "quoted",
+    "unclear"
+   ]
+  },
+  {
+   "model": "DeepNovo",
+   "algorithm_id": 58,
    "metric": "recall",
    "level": "peptide",
    "data": "Nine-species benchmark, original (DeepNovo, 2017)",
@@ -1275,6 +1392,22 @@
    "lo": 0.322,
    "hi": 0.322,
    "bases": [
+    "unclear"
+   ]
+  },
+  {
+   "model": "PointNovo",
+   "algorithm_id": 51,
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 3,
+   "n_values": 3,
+   "n_distinct": 1,
+   "lo": 0.69,
+   "hi": 0.69,
+   "bases": [
+    "quoted",
     "unclear"
    ]
   },
@@ -1328,6 +1461,60 @@
  ],
  "pairs": [
   {
+   "a": "Casanovo",
+   "b": "PointNovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 3,
+   "n_distinct": 2,
+   "flips": true,
+   "obs": [
+    {
+     "paper": 107,
+     "a": 0.67,
+     "b": 0.69,
+     "self": null
+    },
+    {
+     "paper": 434,
+     "a": 0.667,
+     "b": 0.687,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.7137,
+     "b": 0.6874,
+     "self": null
+    }
+   ]
+  },
+  {
+   "a": "AdaNovo",
+   "b": "Casanovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 2,
+   "n_distinct": 2,
+   "flips": true,
+   "obs": [
+    {
+     "paper": 434,
+     "a": 0.697,
+     "b": 0.667,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.6972,
+     "b": 0.7137,
+     "self": null
+    }
+   ]
+  },
+  {
    "a": "AdaNovo",
    "b": "π-PrimeNovo",
    "metric": "precision",
@@ -1347,6 +1534,30 @@
      "paper": 990,
      "a": 0.798,
      "b": 0.789,
+     "self": null
+    }
+   ]
+  },
+  {
+   "a": "Casanovo",
+   "b": "DeepNovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 2,
+   "n_distinct": 2,
+   "flips": true,
+   "obs": [
+    {
+     "paper": 434,
+     "a": 0.667,
+     "b": 0.673,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.7137,
+     "b": 0.6734,
      "self": null
     }
    ]
@@ -1846,6 +2057,36 @@
   {
    "a": "DeepNovo",
    "b": "PointNovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 3,
+   "n_distinct": 1,
+   "flips": false,
+   "obs": [
+    {
+     "paper": 107,
+     "a": 0.67,
+     "b": 0.69,
+     "self": null
+    },
+    {
+     "paper": 434,
+     "a": 0.673,
+     "b": 0.687,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.6734,
+     "b": 0.6874,
+     "self": null
+    }
+   ]
+  },
+  {
+   "a": "DeepNovo",
+   "b": "PointNovo",
    "metric": "recall",
    "level": "peptide",
    "data": "Nine-species benchmark, original (DeepNovo, 2017)",
@@ -1928,6 +2169,54 @@
    ]
   },
   {
+   "a": "AdaNovo",
+   "b": "DeepNovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 2,
+   "n_distinct": 1,
+   "flips": false,
+   "obs": [
+    {
+     "paper": 434,
+     "a": 0.697,
+     "b": 0.673,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.6972,
+     "b": 0.6734,
+     "self": null
+    }
+   ]
+  },
+  {
+   "a": "AdaNovo",
+   "b": "PointNovo",
+   "metric": "precision",
+   "level": "amino acid",
+   "data": "Nine-species benchmark (version not stated)",
+   "n_papers": 2,
+   "n_distinct": 1,
+   "flips": false,
+   "obs": [
+    {
+     "paper": 434,
+     "a": 0.697,
+     "b": 0.687,
+     "self": null
+    },
+    {
+     "paper": 202,
+     "a": 0.6972,
+     "b": 0.6874,
+     "self": null
+    }
+   ]
+  },
+  {
    "a": "Casanovo",
    "b": "ContraNovo",
    "metric": "recall",
@@ -1971,30 +2260,6 @@
      "paper": 434,
      "a": 0.448,
      "b": 0.376,
-     "self": null
-    }
-   ]
-  },
-  {
-   "a": "Casanovo",
-   "b": "PointNovo",
-   "metric": "precision",
-   "level": "amino acid",
-   "data": "Nine-species benchmark (version not stated)",
-   "n_papers": 2,
-   "n_distinct": 1,
-   "flips": false,
-   "obs": [
-    {
-     "paper": 107,
-     "a": 0.67,
-     "b": 0.69,
-     "self": null
-    },
-    {
-     "paper": 434,
-     "a": 0.667,
-     "b": 0.687,
      "self": null
     }
    ]
@@ -2235,30 +2500,6 @@
      "paper": 990,
      "a": 0.865,
      "b": 0.866,
-     "self": null
-    }
-   ]
-  },
-  {
-   "a": "DeepNovo",
-   "b": "PointNovo",
-   "metric": "precision",
-   "level": "amino acid",
-   "data": "Nine-species benchmark (version not stated)",
-   "n_papers": 2,
-   "n_distinct": 1,
-   "flips": false,
-   "obs": [
-    {
-     "paper": 107,
-     "a": 0.67,
-     "b": 0.69,
-     "self": null
-    },
-    {
-     "paper": 434,
-     "a": 0.673,
-     "b": 0.687,
      "self": null
     }
    ]
@@ -2669,6 +2910,13 @@
    "title": "π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
    "methods": "π-PrimeNovo",
    "slug": "pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint"
+  },
+  "202": {
+   "id": 202,
+   "date": "2026-06-10",
+   "title": "MemNovo: Look Back at the Spectrum for Balanced De Novo Peptide Sequencing from Mass Spectrometry",
+   "methods": "MemNovo",
+   "slug": "memnovo-look-back-at-the-spectrum-for-balanced-de-novo-peptide-sequencing-from"
   },
   "254": {
    "id": 254,

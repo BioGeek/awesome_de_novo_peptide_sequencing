@@ -80,8 +80,8 @@
   ]
  },
  "n_repeat_series": {
-  "value": 61,
-  "text": "61",
+  "value": 67,
+  "text": "67",
   "desc": "Testable baseline series that repeat a series an earlier, different work printed",
   "made_by": [
    "build_site_data.py"
@@ -101,8 +101,8 @@
   ]
  },
  "pct_repeat_series": {
-  "value": 24,
-  "text": "24%",
+  "value": 27,
+  "text": "27%",
   "desc": "Share of testable baseline series that repeat an earlier work",
   "made_by": [
    "build_site_data.py"
@@ -122,8 +122,8 @@
   ]
  },
  "n_repeat_cells": {
-  "value": 590,
-  "text": "590",
+  "value": 650,
+  "text": "650",
   "desc": "Numbers (cells) in those repeated series",
   "made_by": [
    "build_site_data.py"
@@ -159,8 +159,8 @@
   ]
  },
  "pct_repeat_cells": {
-  "value": 25,
-  "text": "25%",
+  "value": 28,
+  "text": "28%",
   "desc": "Share of the numbers in testable baseline series that repeat an earlier work",
   "made_by": [
    "build_site_data.py"
@@ -201,8 +201,8 @@
   ]
  },
  "n_rep_other_authors": {
-  "value": 13,
-  "text": "13",
+  "value": 17,
+  "text": "17",
   "desc": "Repeated series first printed by an earlier paper by other authors",
   "made_by": [
    "build_site_data.py"
@@ -222,8 +222,8 @@
   ]
  },
  "n_rep_own_paper": {
-  "value": 8,
-  "text": "8",
+  "value": 10,
+  "text": "10",
   "desc": "Repeated series first printed by the model's own paper",
   "made_by": [
    "build_site_data.py"
@@ -243,8 +243,8 @@
   ]
  },
  "n_rep_quoted": {
-  "value": 4,
-  "text": "4",
+  "value": 10,
+  "text": "10",
   "desc": "Repeated series the paper says it quoted",
   "made_by": [
    "build_site_data.py"
@@ -367,8 +367,8 @@
   "items_kind": "papers"
  },
  "n_top3_share": {
-  "value": 39,
-  "text": "39",
+  "value": 41,
+  "text": "41",
   "desc": "Repeated series that go back to the three most repeated papers",
   "made_by": [
    "build_site_data.py"
@@ -500,8 +500,8 @@
   ]
  },
  "n_single_measurement": {
-  "value": 6,
-  "text": "6",
+  "value": 8,
+  "text": "8",
   "desc": "Model, dataset and metric combinations printed by three or more papers that hold a single distinct value",
   "made_by": [
    "build_site_data.py"
@@ -516,8 +516,8 @@
   ]
  },
  "n_measurement_rows": {
-  "value": 16,
-  "text": "16",
+  "value": 18,
+  "text": "18",
   "desc": "Model, dataset and metric combinations printed by three or more papers",
   "made_by": [
    "build_site_data.py"
@@ -532,8 +532,8 @@
   ]
  },
  "n_pairs": {
-  "value": 40,
-  "text": "40",
+  "value": 44,
+  "text": "44",
   "desc": "Pairs of models that two or more works compare on the same data, metric and level",
   "made_by": [
    "build_site_data.py"
@@ -553,8 +553,8 @@
   ]
  },
  "n_pairs_one_measurement": {
-  "value": 24,
-  "text": "24",
+  "value": 25,
+  "text": "25",
   "desc": "Of those, pairs where every work prints the same two numbers",
   "made_by": [
    "build_site_data.py"
@@ -574,8 +574,8 @@
   ]
  },
  "n_flips": {
-  "value": 1,
-  "text": "1",
+  "value": 4,
+  "text": "4",
   "desc": "Pairs whose order differs between works",
   "made_by": [
    "build_site_data.py"

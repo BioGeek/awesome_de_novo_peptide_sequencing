@@ -3417,7 +3417,13 @@ VERSION_LEXICON: dict[str, list[tuple[re.Pattern, str]]] = {
     "Nine-species benchmark": [
         (re.compile(r"(?i)9-?species-?v2|nine-?species-?v2|revised (?:nine-species )?(?:benchmark|dataset)|"
                     r"multi-?species benchmark|re-?curated"), "revised (build not stated)"),
-        (re.compile(r"(?i)balanced"), "revised (balanced)"),
+        # 'balanced' ONLY AS THE NAME OF THE VARIANT. A bare 'balanced' matched
+        # prose that has nothing to do with it: MemNovo's running header ("for
+        # Balanced De Novo Peptide Sequencing"), PhysNovo's "balanced recall"
+        # and NovoBench's "imbalanced datasets", filing all three under the
+        # balanced build. Fixed 2026-11-26.
+        (re.compile(r"(?i)\bbalanced[\s_-]+(?:nine-?species|9-?species|variant|version|subset|build)\b|"
+                    r"\b(?:nine-?species|9-?species)[\s_-]+\(?balanced\b"), "revised (balanced)"),
         (re.compile(r"(?i)InstaNovo split|parquet split"), "InstaNovo split"),
         (re.compile(r"(?i)ProteoBench"), "ProteoBench selection"),
         (re.compile(r"(?i)9-?species-?v1|nine-?species-?v1|original (?:nine-species )?(?:benchmark|dataset)|"
