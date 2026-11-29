@@ -1685,6 +1685,13 @@ first_dl_year = Math.min(...pubs_t
 )
 n_preprints = pubs_t.filter(p => p.type === "preprint").length
 n_peer_reviewed = pubs_t.filter(p => p.type === "peer-reviewed").length
+// A preprint and its version of record are two rows, so both counts above
+// include the same work. This is the overlap: preprints whose later version
+// (peer-reviewed or ML conference) is also in the catalog. A preprint whose
+// later version is another preprint (bioRxiv to Research Square) is not one.
+pub_type_of = new Map(pubs_t.map(p => [+p.id, p.type]))
+n_preprints_published = pubs_t.filter(p => p.type === "preprint" && published_of.has(+p.id)
+  && pub_type_of.get(published_of.get(+p.id)) !== "preprint").length
 families = Array.from(new Set(algorithms_t.map(a => a.family).filter(Boolean)))
 
 // Classification breakdowns (kind / DL / acquisition).
@@ -1928,7 +1935,7 @@ breakdown_apply = {
   const others = d3.rollups(pubs_t.filter(p => p.type !== "peer-reviewed" && p.type !== "preprint"), v => v.length, p => p.type)
     .sort((a, b) => b[1] - a[1])
   const list = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]
-  return md`The catalog links **${n_papers}** papers, published from **${first_year}** to **${last_year}**, to **${n_models}** entries: ${list(kinds.map(([k, n]) => `**${n}** ${kind_noun[k]}`))}. They were written by **${n_authors}** authors across **${n_countries}** countries. Of the papers, **${n_peer_reviewed}** are peer-reviewed, **${n_preprints}** are preprints, and the other ${d3.sum(others, d => d[1])} are ${list(others.map(([t, n]) => `${n} ${noun(t, n)}`))}.`
+  return md`The catalog links **${n_papers}** papers, published from **${first_year}** to **${last_year}**, to **${n_models}** entries: ${list(kinds.map(([k, n]) => `**${n}** ${kind_noun[k]}`))}. They were written by **${n_authors}** authors across **${n_countries}** countries. Of the papers, **${n_peer_reviewed}** are peer-reviewed, **${n_preprints}** are preprints (**${n_preprints_published}** of them also listed in their peer-reviewed or conference version), and the other ${d3.sum(others, d => d[1])} are ${list(others.map(([t, n]) => `${n} ${noun(t, n)}`))}.`
 }
 ```
 
@@ -2075,7 +2082,7 @@ n_papers_filtered = pubs_filtered.length
   while (dl_years.has(wave - 1)) wave--
   const firsts = algorithms_t.filter(a => a.is_dl === true && a.kind === "algorithm" && a.first_pub
     && a.first_pub.getFullYear() === wave).sort((a, b) => a.first_pub - b.first_pub).map(a => a.model)
-  return md`The earliest paper tracked here appeared in **${first_year}**. A neural-network method first appears in **${first_dl_year}**, but the deep-learning wave starts in **${wave}**${firsts.length ? `, with ${firsts[0]}` : ""}, and every year since has added to it. Of all the papers, **${n_peer_reviewed}** are peer-reviewed and **${n_preprints}** are preprints.`
+  return md`The earliest paper tracked here appeared in **${first_year}**. A neural-network method first appears in **${first_dl_year}**, but the deep-learning wave starts in **${wave}**${firsts.length ? `, with ${firsts[0]}` : ""}, and every year since has added to it. Of all the papers, **${n_peer_reviewed}** are peer-reviewed and **${n_preprints}** are preprints, **${n_preprints_published}** of which also appear here in their peer-reviewed or conference version.`
 }
 ```
 
