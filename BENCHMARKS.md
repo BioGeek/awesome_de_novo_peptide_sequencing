@@ -28,10 +28,9 @@ are easy to misread, are in `docs/benchmarks.md` under **Public benchmarks** and
 | benchmark | results published as | blocker, as checked |
 |---|---|---|
 | **AbNovoBench** | leaderboard at abnovobench.com | The site's TLS certificate is **self-signed**: `curl` exits 35 and WebFetch refuses. The GitHub repo (`dumbgoos/AbNovoBench`) is 34 blobs of evaluation pipeline with no results file. A valid certificate, or a results file in the repo, would make this a two-hour job. |
-| **NovoBench** | Table 2 of the paper (the PDF committed to its repo is an earlier draft; see below) | 117 blobs, no CSV or JSON. And it answers a different question: see below. |
+| **NovoBench** | Table 2 of the PDF committed to its repo | 117 blobs, no CSV or JSON. And it answers a different question: see below. |
 | **NovoBoard** | — | `nh2tran/NovoBoard` carries no results files. |
 | **DLDN-Bench** | — | `ddz-icb/DLDN-Bench` has `create_result_csv.py`, a script that *produces* result CSVs, but no CSVs. |
-| **MSConsensus** | Table 8 of the NeurIPS 2026 paper, and a leaderboard at msconsensus-leaderboard.netlify.app | Checked 2026-11-26. The leaderboard's two rows (InstaNovo 1.2.2, Casanovo 5.1.2: AA precision, recall, F1) are compiled into its JavaScript bundle, whose file name is a build hash, so there is no stable address to poll; they equal Table 8 without its two AP columns. `chrisagrams/MSConsensus` holds a README, a data-loader notebook and the project files, no results. Unlike NovoBench it runs the released checkpoints, but on its own consensus holdout, which v1.0 splits by spectrum row. A results file in that repository would make it a small job. |
 | **Living proteomics benchmark** | Nature Methods Registered Report, March 2026 | **Already charted: its running implementation IS denovo_benchmarks** (`bittremieuxlab/denovo_benchmarks`), the first benchmark above. What is still missing is the peer-reviewed results paper, not the data. It is explicitly designed as a continuously updated resource, co-authored by 53 researchers spanning most of the groups whose tools it evaluates. |
 
 The bar for adding one is the same bar the two charted benchmarks clear: results
@@ -44,14 +43,10 @@ that can only be read by a human is a page to link to, not a source to chart.
 "nine-species".** This is the single most likely way to publish a wrong
 comparison in this field, so it is written down here.
 
-NovoBench **retrains every architecture itself but one**: batch size 32, 30
-epochs, on the nine-species split of 499,402 training spectra, keeping the
-checkpoint with the lowest validation loss. The one exception is InstaNovo: "We
-used the official pre-trained Instanovo model for testing on the Nine-species
-and HC-PT datasets, while the remaining models were trained from scratch on
-three datasets" (Section 7.1, in both the arXiv version and the NeurIPS 2024
-proceedings). denovo_benchmarks and ProteoBench run the checkpoint you would
-download for every tool.
+NovoBench **retrains every architecture itself**: batch size 32, 30 epochs, on
+the nine-species split of 499,402 training spectra, keeping the checkpoint with
+the lowest validation loss. It never evaluates released weights. denovo_benchmarks
+and ProteoBench both run the checkpoint you would download.
 
 The gap that produces is large and, crucially, runs in **both directions**:
 
@@ -61,25 +56,19 @@ The gap that produces is large and, crucially, runs in **both directions**:
 | π-HelixNovo | 0.517 | **0.595** |
 | AdaNovo | 0.505 | **0.589** |
 | DeepNovo | **0.428** | 0.346 |
-| InstaNovo | 0.532, the **released** checkpoint (0.164 retrained, in the repository's draft only) | not submitted; 0.853 median AP over 86 datasets in denovo_benchmarks |
+| InstaNovo | 0.164 | not submitted; 0.853 median AP over 86 datasets in denovo_benchmarks |
 
 DeepNovo scores *better* retrained, because its released weights are old. That
 two-way split is the tell: NovoBench measures an architecture's data efficiency
 at a small fixed budget, which flatters tools whose public checkpoints are weak
-and penalises tools whose checkpoints came from far more data.
+and penalises tools whose checkpoints came from far more data. Released
+InstaNovo was trained on **28 million labelled spectra** against NovoBench's
+499,402, a 56-fold difference, and the paper notes in passing that in their run
+it reached a lower training loss than Casanovo while generalising worse.
 
-**Which NovoBench you read decides InstaNovo's row.** The PDF committed to
-NovoBench's repository, `NovoBench_revised_version.pdf`, is an earlier draft in
-which InstaNovo was retrained like the rest: 0.164 peptide precision on
-nine-species, 0.057 on HC-PT, and a note that "InstaNovo have a lower training
-loss than CasaNovo". Released InstaNovo was trained on **28 million labelled
-spectra** against that run's 499,402, a 56-fold difference. The published
-versions dropped the retrained run and printed the released checkpoint instead:
-0.532 on nine-species, 0.572 on HC-PT, and no seven-species result. This file
-used to quote the draft's 0.164 as NovoBench's; it is a true statement about a
-model the draft trained, and about no version of the paper anyone cites. The
-catalog's comparison tables are read from the published versions, with
-InstaNovo's basis recorded as released and every other model's as retrained.
+So InstaNovo at 0.164 peptide precision is not a broken run. It is a true
+statement about a model NovoBench trained, and not a statement about the tool
+anyone downloads. Quoting it as the latter is the error.
 
 **That training split also overlaps ProteoBench's test set.** NovoBench's
 499,402 training spectra are the original 2017 deposit's yeast-held-out fold,
