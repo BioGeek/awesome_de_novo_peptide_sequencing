@@ -634,7 +634,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/andre-mateus.html</loc>
-    <lastmod>2026-04-06T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/danique-m-h-van-rijswijck.html</loc>
@@ -3522,7 +3522,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/dennis-svedberg.html</loc>
-    <lastmod>2026-04-06T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/rainer-haas.html</loc>
@@ -9354,7 +9354,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/umea-centre-for-microbial-research.html</loc>
-    <lastmod>2026-04-06T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/goethe-university.html</loc>
@@ -9554,7 +9554,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/umea-university.html</loc>
-    <lastmod>2026-04-06T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/university-of-british-columbia.html</loc>
@@ -15522,7 +15522,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/venues/bioinformatics.html</loc>
-    <lastmod>2026-10-15T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/venues/environmental-microbiome.html</loc>
@@ -21094,7 +21094,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/science-for-life-laboratory.html</loc>
-    <lastmod>2020-12-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/riken.html</loc>
@@ -31115,5 +31115,21 @@
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/</loc>
     <lastmod>2026-11-29T05:05:28.353Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/</loc>
+    <lastmod>2026-11-29T05:13:45.579Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/datasets/consistency-across-multi-omics-layers-in-a-drug-perturbed-gut-microbial.html</loc>
+    <lastmod>2022-12-13T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/the-laboratory-for-molecular-infection-medicine-sweden.html</loc>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry.html</loc>
+    <lastmod>2026-11-24T00:00:00.000Z</lastmod>
   </url>
 </urlset>
