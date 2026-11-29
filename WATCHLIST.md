@@ -223,6 +223,32 @@ publication `'uses'` link to the nine-species benchmark at its `InstaNovo split`
 version, and a sentence in `BENCHMARKS.md`, since it is the first record of
 general language models sequencing spectra directly.
 
+### casanovoutils (Noble lab evaluation toolkit)
+
+| | |
+|---|---|
+| Repo | <https://github.com/Noble-Lab/casanovoutils>, created 2026-01-20, no licence file |
+| Docs | <https://casanovoutils.readthedocs.io/en/latest/> |
+| Cited by | publication 1018 (Casanovo-tims), Methods, "General performance evaluation" |
+| Last checked | 2026-11-29 |
+
+"Utility tools for evaluating, visualizing, and manipulating peptide-spectrum
+match (PSM) data", for Casanovo, mzTab and MGF files. The Casanovo-tims paper
+scored itself and its four baselines with it: precision-coverage curves at the
+peptide and amino-acid level, sorted by score, with the area under the curve as
+the AP. A prediction counts as correct allowing I/L, K/Q and F with oxidised M
+as substitutions. No paper of its own and no Zenodo DOI: searched GitHub and the
+Casanovo documentation on 2026-11-29.
+
+When something citable describes it: `kind='adjacent'`, `is_deep_learning=0`,
+`acquisition_mode=NULL`, and a `'uses'` link from publication 1018. It also
+belongs on the site page *How de novo sequencing is scored*
+(`analysis/metrics/`), which compares each tool's evaluation code version by
+version. Its substitution pairs are the ones Casanovo's own mass-tolerance
+matching already accepts (K/Q differ by 0.036 Da, F and oxidised M by 0.033,
+inside its 0.1 Da), but whether its code matches Casanovo's elsewhere is
+unchecked.
+
 ## Considered, not added
 
 - **"Label-free amino acid identification for de novo protein sequencing via
