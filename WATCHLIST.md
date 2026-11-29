@@ -208,6 +208,37 @@ the paper rather than guessed, and a `'uses'` link from publication 985 to the
 new row. That link is the reason to record it here rather than leave it in
 FastaLake's reference list.
 
+### RawSci-Bench (general language models on the nine-species yeast holdout)
+
+| | |
+|---|---|
+| Title | "A benchmark of general language models on raw scientific records" |
+| Authors | Hanna Liu, Carl Ma, Kelvin Mo, Zihuai He, Luna Lyu, Le Cong, Vadim N. Gladyshev, Eric Sun, James Zou, Tony Wyss-Coray, Kejun Ying (corresponding, Stanford) |
+| Manuscript | <https://albert-ying.github.io/RawSci-Bench/RawSci-Bench_paper.pdf>, a PDF on the project site, no DOI or arXiv id |
+| Repo | <https://github.com/albert-ying/RawSci-Bench> (MIT), created 2026-11-27 |
+| Task | `w8-nine-species-yeast`, <https://albert-ying.github.io/RawSci-Bench/#task=w8-nine-species-yeast> |
+| Last checked | 2026-11-29 |
+
+54 specialist benchmarks from six fields, each re-posed as a prompt to seven
+general-purpose language models given only the raw record, no tools and no task
+training. One is *de novo* sequencing: 40 spectra sampled from the 111,312 of
+InstaNovo's nine-species test split (`InstaDeepAI/ms_ninespecies_benchmark`, the
+yeast holdout; the catalog's `InstaNovo split` version), scored as peptide recall
+at full coverage with I and L equal. Gemini 4 Neon sequenced 26 of 40 (0.65,
+interval 0.50-0.80); the other six scored 0.26 to 0.375 (Claude Fable 5.2 and
+Gemini 4 Hydrogen 0.375, GPT-6.2 Astra 0.325, Claude Opus 5.5 and GPT-6.2 Sol
+0.30, Gemini 3.8 Flash 0.26). With the spectrum withheld every model scored 0.
+The paper deliberately prints **no specialist list** for this task, saying the
+published evaluations "differed from the conversion in subjects, folds, inputs or
+targets", so it is not a ranking against InstaNovo or Casanovo, and 40 spectra
+leave a wide interval.
+
+Searched 2026-11-29 with nothing found: Crossref, arXiv and OpenAlex by title and
+by "RawSci-Bench". When a citable version appears: a `kind='benchmark'` row, a
+publication `'uses'` link to the nine-species benchmark at its `InstaNovo split`
+version, and a sentence in `BENCHMARKS.md`, since it is the first record of
+general language models sequencing spectra directly.
+
 ## Considered, not added
 
 - **"Label-free amino acid identification for de novo protein sequencing via
