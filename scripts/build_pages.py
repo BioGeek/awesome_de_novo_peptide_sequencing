@@ -1304,8 +1304,19 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
             L += comparison_table(site, c, K)
 
     def table_head(c: dict, level: str) -> list[str]:
-        head = (f"{level} {md_escape(c['table_label'])}"
-                + (f" ({md_escape(c['part'])})" if c["part"] else ""))
+        # level is a Markdown heading ("###"), or "h4" for a raw HTML heading.
+        # INSIDE <details> IT MUST BE RAW HTML. Pandoc wraps every Markdown
+        # heading in a <section> that runs to the next heading, and it does not
+        # see raw <details> tags, so a heading in one paper's <details> opened a
+        # section that closed inside the next one. The browser then ended each
+        # <details> straight after its <summary> and the tables spilled out below
+        # it: on Casanovo's page 25 of 26 papers' triangles collapsed nothing.
+        if level.startswith("h"):
+            head = (f'<{level} class="anchored">{html.escape(c["table_label"])}'
+                    + (f" ({html.escape(c['part'])})" if c["part"] else "") + f"</{level}>")
+        else:
+            head = (f"{level} {md_escape(c['table_label'])}"
+                    + (f" ({md_escape(c['part'])})" if c["part"] else ""))
         out = [head, "",
                f"{site.link('publications', c['publication_id'], c['title'], from_kind=K)}, "
                f"page {c['pdf_page']}: *{md_escape(c['caption'])}*", ""]
@@ -1355,7 +1366,7 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
                        + f" · {len(cs)} table{'s' if len(cs) != 1 else ''}")
             L += ["<details>", f"<summary>{summary}</summary>", ""]
             for c in cs:
-                L += table_head(c, "####")
+                L += table_head(c, "h4")
                 L += comparison_table(site, c, K)
             L += ["</details>", ""]
 
