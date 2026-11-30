@@ -2644,8 +2644,8 @@ def load(conn: sqlite3.Connection) -> dict:
         d["cited_by"][r["cited_id"]].append(
             (r["citing_id"], r["citing_title"], r["citing_date"], r["source"]))
 
-    # Nearest papers by abstract, from build_similar_papers.py (SPECTER2, run by
-    # hand, never in CI). A preprint and its version of record are one work
+    # Nearest papers by abstract, from build_similar_papers.py (SPECTER2, rebuilt
+    # by refresh-similar-papers.yml on every push that changes denovo.db). A preprint and its version of record are one work
     # there already, so a list never spends two lines on one paper.
     d["similar"] = defaultdict(list)
     for r in q("SELECT s.publication_id, s.similar_id, p.title, p.publication_date, p.journal "
