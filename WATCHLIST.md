@@ -481,6 +481,26 @@ unchecked.
   Francis, paywalled; checked from the abstract alone on 2026-11-26. Read the
   closing section before deciding.
 
+- **"Authentication of nine poultry species using high-performance liquid
+  chromatography–tandem mass spectrometry"** (`10.1016/j.foodcont.2020.107803`,
+  *Food Control* 122, April 2021; Häfner, Kalkhof and Jira, Max Rubner-Institut).
+  **Undecided rather than refused.** Publication 1019 runs its PEAKS Studio 10.0
+  "*de novo* peptide sequencing" "as described in" this paper, so it very likely
+  used PEAKS *de novo* sequencing to find its species markers. But that is the
+  later paper's description, and the abstract (OpenAlex has none) cannot settle
+  it. Elsevier, paywalled, and no copy could be reached on 2026-11-30, by script
+  or by the maintainer. If it qualifies: a food-authentication downstream application
+  that uses PEAKS, beside publications 1019 and 1020 from the same group.
+
+- **"A Rapid and Robust Targeted Proteomics Method for the Quantitation of
+  Cross-Contaminations and Adulterations with Meat in Vegan and Vegetarian Meat
+  Analogues"** (`10.1021/acs.jafc.4c12769`, *J. Agric. Food Chem.* 2025; Häfner,
+  Jira, Kranz, Haase, Bolumar and Brockmeyer). Out: a targeted MRM method that
+  quantifies four meat markers already found (DFNMPLTISR, DLEEATLQHEATAAALR,
+  IQLVEEELDR, LDEAEQLALK), with no *de novo* sequencing or PEAKS anywhere in the
+  full text, read 2026-11-30. Cited by publication 1019, which takes its meat
+  markers and its low-resolution sample preparation from it.
+
 ## Published elsewhere, already handled
 
 `build_versions.py` reports any tracked preprint whose bioRxiv `published` field
