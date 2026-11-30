@@ -841,6 +841,7 @@ algorithms	840	poecilotheria-regalis-venom-proteomics
 algorithms	841	fragr
 algorithms	842	casanovo-tims
 algorithms	843	animal-protein-markers-in-meat-analogues
+algorithms	844	bovine-offal-peptide-markers
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4727,6 +4728,7 @@ authors	4004	ilka-haase
 authors	4005	thomas-braunersreuther
 authors	4006	marjan-gull
 authors	4007	bertolt-kranz
+authors	4008	dagmar-a-bruggemann
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -6405,6 +6407,7 @@ institutions	1457	university-of-science-and-technology-of-china
 institutions	1459	bruker-belgium-nv
 institutions	1460	max-rubner-institut
 institutions	1462	university-of-stuttgart
+institutions	1464	university-of-bayreuth
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7487,6 +7490,7 @@ publications	1016	novotax-sample-specific-database-construction-for-prokaryotic-
 publications	1017	temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequencing-further
 publications	1018	instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof
 publications	1019	simultaneous-lc-ms-ms-detection-of-multiple-animal-protein-sources-in-vegan-and
+publications	1020	heat-stable-peptide-markers-for-bovine-heart-kidney-liver-lung-and-spleen-for
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

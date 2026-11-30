@@ -3891,6 +3891,7 @@ INSERT INTO author VALUES(4004,'Ilka Haase',NULL,NULL,NULL,NULL,'0000-0001-8527-
 INSERT INTO author VALUES(4005,'Thomas Braunersreuther',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4006,'Marjan Gull',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4007,'Bertolt Kranz',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(4008,'Dagmar A. Brüggemann',NULL,NULL,NULL,NULL,'0000-0002-2071-4604',NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -4524,6 +4525,7 @@ INSERT INTO city VALUES(582,'Lemont',8,41.6736399999999989,-88.0017299999999949,
 INSERT INTO city VALUES(583,'Querétaro',91,20.5880599999999986,-100.388059999999995,'geonames','geonames');
 INSERT INTO city VALUES(584,'Kontich',1,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(585,'Kulmbach',4,NULL,NULL,NULL,NULL);
+INSERT INTO city VALUES(586,'Bayreuth',4,NULL,NULL,NULL,NULL);
 CREATE TABLE affiliation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -5945,6 +5947,8 @@ INSERT INTO affiliation VALUES(1459,'Bruker Belgium nv.','Research and Developme
 INSERT INTO affiliation VALUES(1460,'Max Rubner-Institut','National Reference Centre for Authentic Food',4,585,'https://ror.org/045gmmg53','Max Rubner-Institut',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1461,'Max Rubner-Institut','Institute for Foods of Animal Origin',4,585,'https://ror.org/045gmmg53','Max Rubner-Institut',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1462,'University of Stuttgart','Department of Food Chemistry and Bioanalytics, Institute for Biochemistry',4,115,'https://ror.org/04vnq7t77','University of Stuttgart',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1463,'Max Rubner-Institut','Department of Safety and Quality of Meat',4,585,'https://ror.org/045gmmg53','Max Rubner-Institut',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1464,'University of Bayreuth','Bioanalytical Sciences and Food Analysis',4,586,'https://ror.org/0234wmv40','University of Bayreuth',NULL,NULL,NULL);
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11477,6 +11481,10 @@ INSERT INTO author_affiliation VALUES(4004,1460);
 INSERT INTO author_affiliation VALUES(4005,1461);
 INSERT INTO author_affiliation VALUES(4006,1460);
 INSERT INTO author_affiliation VALUES(4007,1460);
+INSERT INTO author_affiliation VALUES(4005,1463);
+INSERT INTO author_affiliation VALUES(4008,1463);
+INSERT INTO author_affiliation VALUES(3114,1464);
+INSERT INTO author_affiliation VALUES(4002,1463);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12322,6 +12330,7 @@ INSERT INTO algorithm VALUES(840,'Poecilotheria regalis venom proteomics',NULL,N
 INSERT INTO algorithm VALUES(841,'FragR',NULL,NULL,NULL,'Training-free rescoring of beam-search candidates that adds fragment evidence computed from the raw peaks (intensity-weighted fragment coverage and b/y-ion ladders) to the model''s score, paired with a raised decoding temperature; tested on Casanovo, InstaNovo and ContraNovo.','post-processor',0,'DDA','Fragment-based Rescoring',NULL);
 INSERT INTO algorithm VALUES(842,'Casanovo-tims',NULL,NULL,'Transformer (AR)','Casanovo trained on timsTOF ddaPASEF spectra: 6.8 million PSMs from 3,030 runs in 23 PRIDE projects, 14 species, five proteases and HLA class I and II immunopeptidomics, with up to 500 peaks per spectrum and unmodified and cysteinylated cysteine in its vocabulary. Released as the timstof model of Casanovo v5.2.2.','algorithm',1,'DDA','Casanovotims, tims-Casanovo, Casanovo timsTOF model',NULL);
 INSERT INTO algorithm VALUES(843,'Animal protein markers in meat analogues',NULL,NULL,NULL,'Marker peptides found by PEAKS de novo sequencing and database search of LC-HR-MS/MS data, then measured by scheduled MRM, to detect meat, blood plasma, collagen, milk and egg in vegan and vegetarian meat analogues down to 0.1% (w/w); candidate markers proposed for bovine offal.','downstream-application',0,'DDA',NULL,'food-authentication');
+INSERT INTO algorithm VALUES(844,'Bovine offal peptide markers',NULL,NULL,NULL,'Heat-stable tryptic marker peptides for bovine heart, kidney, liver, lung and spleen in minced beef: QToF data run through PEAKS de novo sequencing and Bos taurus database search, 54 de novo-only sequences kept as fallback candidates, then checked by EPI scans and scheduled MRM on a QTrap; 17 new markers and 5 confirmed from the literature.','downstream-application',0,'DDA',NULL,'food-authentication');
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13351,6 +13360,7 @@ INSERT INTO publication VALUES(1016,'NovoTax: sample-specific database construct
 INSERT INTO publication VALUES(1017,'Temperature Scaling as a Free Lunch for De Novo Peptide Sequencing: Further Gains from Training-Free Candidate Rescoring','2026-11-28','10.64898/2026.11.23.768748','Cold Spring Harbor Laboratory','De novo peptide sequencing infers peptide sequences directly from tandem mass spectra without relying on a reference database, enabling the identification of peptides absent from reference collections. Autoregressive models commonly decode with beam search and return the candidate with the highest model score. We first show that decoding temperature constitutes a free lunch for this pipeline: raising the decoding temperature alone improves top-1 peptide recall of Casanovo, InstaNovo, and ContraNovo by 0.5-1.0 percentage points without retraining, changes to model weights, or additional decoding passes. Temperature affects both the sequences admitted to the beam-search candidate pool and the final candidate scores, although the former effect depends on the implementation. Under the T=1.0 baseline ranking defined here, the proportion of spectra whose candidate pools contain the correct peptide exceeds top-1 peptide recall by 9-12 percentage points, revealing additional ranking headroom. To exploit this headroom, we then introduce FragR (Fragment-based Rescoring), a training-free method that combines model scores with fragment evidence computed directly from raw spectral peaks: intensity-weighted fragment coverage and b/y-ion ladder evidence. On the nine-species V1 dataset (approximately 1.53 million monoisotopic spectra), combining an elevated decoding temperature with FragR improves peptide recall over the T=1.0 baseline by 1.24-1.49 percentage points across the three models. The combined approach also improves recall on the nine-species V2 dataset (232,738 spectra), which includes isotope-shifted precursors. Asynchronous CPU rescoring overlaps with GPU decoding, so the additional FragR step adds little end-to-end inference overhead.','https://www.biorxiv.org/content/10.64898/2026.11.23.768748v1','bioRxiv','preprint',NULL,'biorxiv');
 INSERT INTO publication VALUES(1018,'Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra','2026-11-28','10.64898/2026.11.19.767847','Cold Spring Harbor Laboratory','Deep learning has substantially advanced de novo peptide sequencing, yet most models have been developed using Orbitrap mass spectra, limiting their ability to recover peptide sequence information from other mass spectrometry platforms. Here, we demonstrate how instrument-specific learning can overcome this limitation by introducing Casanovotims, a transformer-based model trained on nearly seven million peptide-spectrum matches from trapped ion mobility-time-of-flight (timsTOF) mass spectrometry data. On a held-out timsTOF benchmark, Casanovotims substantially outperforms existing Orbitrap-trained de novo sequencing methods, achieving over fourfold higher peptide prediction coverage at 90% precision and more than eightfold higher coverage at 95% precision compared with the strongest baseline. Importantly, these gains extend beyond benchmark performance to challenging biological applications. In immunopeptidomics, high-confidence Casanovotims predictions increase the number of unique peptides recovered from an HLA class I pulldown by 15% over database search alone, including 280 non-canonical candidates absent from the reference proteome. In gut metaproteomics, Casanovotims adds 16% more peptides confirmed in a 13.8-million-cluster microbial catalogue and proposes further plausible sequences that are not included in the catalogue. Together, these findings demonstrate that instrument-specific learning can recover peptide sequence information missed by existing de novo sequencing models, expanding opportunities for peptide discovery in complex biological samples where reference-based detection remains incomplete.','https://www.biorxiv.org/content/10.64898/2026.11.19.767847v1','bioRxiv','preprint',NULL,'biorxiv');
 INSERT INTO publication VALUES(1019,'Simultaneous LC-MS/MS detection of multiple animal protein sources in vegan and vegetarian meat analogues','2026-11-27','10.1016/j.fochx.2026.104881','Elsevier BV','Vegan and vegetarian meat analogues may be contaminated or adulterated with animal-derived proteins. Therefore, an LC-MS/MS method was developed for the simultaneous detection of meat, blood plasma, collagen, milk, and egg to ensure product authenticity. Two marker peptides each were identified for the detection of porcine and bovine blood plasma (including milk); chicken and turkey blood plasma; porcine, bovine, and fish collagen; as well as the differentiation between bovine blood plasma and milk. Together with two marker peptides each for meat, porcine blood plasma, milk, and egg sourced from the scientific literature, they were incorporated into a rapid and robust analytical method optimized for authenticity testing of meat analogues, attaining lowest investigated spiking levels of 0.1% (w/w) for each animal protein source. The final method is promising for routine analysis pending full validation. Candidate marker peptides are proposed for the detection of offal and potentially other animal tissues.','https://doi.org/10.1016/j.fochx.2026.104881','Food Chemistry: X','peer-reviewed',NULL,'openalex');
+INSERT INTO publication VALUES(1020,'Heat-stable peptide markers for bovine heart, kidney, liver, lung, and spleen for authenticity testing of minced beef products','2025-10-01','10.1016/j.foodchem.2025.144383','Elsevier BV','Due to the high market value of beef, the beef supply chain is susceptible to economically motivated food fraud. Focusing on the particular risk of offal as an adulterant, a bottom-up proteomics approach was used to identify tryptic, heat-stable peptide markers for the detection, identification, and differentiation of bovine offal in minced beef products. The workflow, which included extensive selectivity testing to rule out cross-selectivities with meat of six other meat-producing animal species (chicken, goat, horse, pig, sheep, turkey) as well as 25 other food ingredients, resulted in the discovery of 17 new peptide markers and the confirmation of five additional peptide markers from the literature: heart (6), kidney (1), kidney/liver (2), liver (3), lung (6), spleen/lung (2), spleen (2). All evaluated peptide markers were heat-stable and detectable in a highly processed model beef matrix, confirming their suitability for use in the development of analytical methods for food authenticity testing.','https://doi.org/10.1016/j.foodchem.2025.144383','Food Chemistry','peer-reviewed',NULL,'openalex');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19869,6 +19879,10 @@ INSERT INTO publication_author VALUES(1019,4004,4);
 INSERT INTO publication_author VALUES(1019,4005,5);
 INSERT INTO publication_author VALUES(1019,4006,6);
 INSERT INTO publication_author VALUES(1019,4007,7);
+INSERT INTO publication_author VALUES(1020,4005,1);
+INSERT INTO publication_author VALUES(1020,4008,2);
+INSERT INTO publication_author VALUES(1020,3114,3);
+INSERT INTO publication_author VALUES(1020,4002,4);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -28193,6 +28207,10 @@ INSERT INTO publication_author_affiliation VALUES(1019,4004,1460,0,'openalex');
 INSERT INTO publication_author_affiliation VALUES(1019,4005,1461,0,'openalex');
 INSERT INTO publication_author_affiliation VALUES(1019,4006,1460,0,'openalex');
 INSERT INTO publication_author_affiliation VALUES(1019,4007,1460,0,'openalex');
+INSERT INTO publication_author_affiliation VALUES(1020,4005,1463,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1020,4008,1463,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1020,3114,1464,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1020,4002,1463,0,'pdf');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29525,6 +29543,8 @@ INSERT INTO publication_algorithm VALUES(1018,2,'uses');
 INSERT INTO publication_algorithm VALUES(1018,20,'uses');
 INSERT INTO publication_algorithm VALUES(1019,843,'describes');
 INSERT INTO publication_algorithm VALUES(1019,62,'uses');
+INSERT INTO publication_algorithm VALUES(1020,844,'describes');
+INSERT INTO publication_algorithm VALUES(1020,62,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -78126,11 +78146,11 @@ INSERT INTO paper_comparison_note VALUES(411,3,'emphasis','column amino acid pre
 INSERT INTO paper_comparison_note VALUES(411,4,'emphasis','column amino acid recall: the original table bolded InstaNovo (0.8923), Casanovo (0.6195).');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
-INSERT INTO sqlite_sequence VALUES('city',585);
-INSERT INTO sqlite_sequence VALUES('affiliation',1462);
-INSERT INTO sqlite_sequence VALUES('author',4007);
-INSERT INTO sqlite_sequence VALUES('algorithm',843);
-INSERT INTO sqlite_sequence VALUES('publication',1019);
+INSERT INTO sqlite_sequence VALUES('city',586);
+INSERT INTO sqlite_sequence VALUES('affiliation',1464);
+INSERT INTO sqlite_sequence VALUES('author',4008);
+INSERT INTO sqlite_sequence VALUES('algorithm',844);
+INSERT INTO sqlite_sequence VALUES('publication',1020);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''
