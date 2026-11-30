@@ -264,6 +264,23 @@ def main():
             for pid, r in result.items():
                 for rank, (sid, sim) in enumerate(r["similar"], 1):
                     w.writerow([pid, rank, sid, f"{sim:.3f}", int(r["title_only"])])
+    new_rows = sorted((pid, sid, rank, sim) for pid, r in result.items()
+                      for rank, (sid, sim) in enumerate(r["similar"], 1))
+    if args.write:
+        # WRITE NOTHING WHEN NOTHING CHANGED. Deleting and reinserting the same
+        # rows still rewrites the file's pages, so denovo.db came out
+        # byte-different with an identical dump, and commit-refreshed-db, which
+        # compares files, committed it and triggered a publish for nothing:
+        # the workflow's first run did exactly that (b03edef16).
+        try:
+            with sqlite3.connect(f"file:{args.db}?mode=ro", uri=True) as ro:
+                old_rows = sorted(ro.execute(
+                    "SELECT publication_id, similar_id, rank, similarity FROM publication_similar"))
+        except sqlite3.OperationalError:
+            old_rows = None
+        if old_rows == new_rows:
+            print("no list changed; publication_similar left as it is", file=sys.stderr)
+            args.write = False
     if args.write:
         con = sqlite3.connect(args.db, autocommit=True)
         con.execute("PRAGMA foreign_keys = ON")
