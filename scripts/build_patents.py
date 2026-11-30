@@ -203,6 +203,10 @@ REJECTED: dict[str, str] = {
     "US20260279487A1": "Tesorai, a continuation-in-part of US12334189B2 (own family 101296002): clusters spectrum "
                        "embeddings that differ between two samples and matches them to molecule embeddings; the "
                        "claims never say de novo, the description names it only as one optional fallback",
+    "US12725680B2": "Florida International University (Saeed, Tariq; family 100903804, with US20260245663A1): "
+                    "predicts a peptide's length, missed cleavages and modification status from its spectrum "
+                    "'without any prior deduction or database search', with confidence estimates; no claim "
+                    "sequences, and the description says de novo only in a citation of DeepNovo",
     # Screened by title from the first full search, 2026-10-27.
     "DE10112002A1": "a designed protein domain for purification, not sequencing",
     "WO2003098219A1": "an ELISA for peptide-MHC binding",
