@@ -38964,7 +38964,7 @@ INSERT INTO dataset_version VALUES(130,107,'as deposited',NULL,NULL,NULL,NULL,NU
 INSERT INTO dataset_version VALUES(131,108,'as deposited',NULL,NULL,NULL,NULL,NULL,'2021-06-15',NULL,NULL,NULL);
 INSERT INTO dataset_version VALUES(132,109,'as deposited',NULL,NULL,NULL,NULL,NULL,'2022-07-03',NULL,NULL,NULL);
 INSERT INTO dataset_version VALUES(134,111,'as deposited',NULL,NULL,NULL,NULL,NULL,'2022-05-14',211,NULL,NULL);
-INSERT INTO dataset_version VALUES(135,112,'as deposited',NULL,NULL,NULL,NULL,NULL,'2026-04-17',NULL,NULL,NULL);
+INSERT INTO dataset_version VALUES(135,112,'as deposited',NULL,NULL,NULL,NULL,NULL,'2026-04-17',200,NULL,NULL);
 INSERT INTO dataset_version VALUES(136,113,'as deposited',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO dataset_version VALUES(137,114,'as deposited',NULL,NULL,NULL,NULL,NULL,'2026-03-11',125,NULL,NULL);
 INSERT INTO dataset_version VALUES(139,116,'as deposited',NULL,NULL,NULL,NULL,NULL,'2025-06-22',14,NULL,NULL);
@@ -40772,6 +40772,10 @@ INSERT INTO dataset_address VALUES(1374,577,'PRIDE','PXD063170','https://www.ebi
 INSERT INTO dataset_address VALUES(1375,577,'MassIVE','MSV000091456','https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000091456','PXD040740, Homo sapiens, HLA class I and II',1);
 INSERT INTO dataset_address VALUES(1376,577,'iProX','IPX0003578000','https://www.iprox.cn/page/project.html?id=IPX0003578000','PXD077178, Homo sapiens',1);
 INSERT INTO dataset_address VALUES(1377,578,'iProX','IPX0011920000','https://www.iprox.cn/page/project.html?id=IPX0011920000','PXD063844',0);
+INSERT INTO dataset_address VALUES(1378,135,'PRIDE','PXD006882','https://www.ebi.ac.uk/pride/archive/projects/PXD006882','PXD006882_benchmark_dataset.mgf',1);
+INSERT INTO dataset_address VALUES(1379,135,'PRIDE','PXD012824','https://www.ebi.ac.uk/pride/archive/projects/PXD012824','PXD012824_benchmark_dataset.mgf',1);
+INSERT INTO dataset_address VALUES(1380,135,'PRIDE','PXD043200','https://www.ebi.ac.uk/pride/archive/projects/PXD043200','PXD043200_benchmark_dataset.mgf',1);
+INSERT INTO dataset_address VALUES(1381,135,'PRIDE','PXD043425','https://www.ebi.ac.uk/pride/archive/projects/PXD043425','PXD043425_benchmark_dataset.mgf',1);
 CREATE TABLE publication_dataset (
     id                 INTEGER PRIMARY KEY,
     publication_id     INTEGER NOT NULL REFERENCES publication(id),
@@ -41042,7 +41046,7 @@ INSERT INTO publication_dataset VALUES(514,200,196,219,'uses');
 INSERT INTO publication_dataset VALUES(515,200,298,321,'uses');
 INSERT INTO publication_dataset VALUES(516,200,197,220,'uses');
 INSERT INTO publication_dataset VALUES(517,200,269,292,'uses');
-INSERT INTO publication_dataset VALUES(518,200,112,135,'uses');
+INSERT INTO publication_dataset VALUES(518,200,112,135,'introduces');
 INSERT INTO publication_dataset VALUES(519,199,217,240,'uses');
 INSERT INTO publication_dataset VALUES(522,50,119,142,'introduces');
 INSERT INTO publication_dataset VALUES(523,348,131,154,'uses');
