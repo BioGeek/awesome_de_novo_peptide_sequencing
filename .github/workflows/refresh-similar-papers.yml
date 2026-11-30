@@ -1,0 +1,86 @@
+name: Refresh similar papers
+
+# Rebuilds publication_similar, each paper's nearest catalogued papers by
+# SPECTER2 embedding of title and abstract (scripts/build_similar_papers.py),
+# whenever a push changes denovo.db: a new paper, or an edited title or
+# abstract, changes its own neighbours and can enter everyone else's lists.
+#
+# The embeddings are cached between runs (actions/cache, keyed on the model),
+# so a run embeds only new or edited papers: seconds of CPU, after a few
+# minutes installing torch. A cache miss embeds the whole catalog, about ten
+# minutes on a runner's CPU. torch is installed here and NOT made a project
+# dependency, so no other workflow pays for it.
+#
+# Pushes made with GITHUB_TOKEN start no workflows, so this job's own commit,
+# and the other refresh jobs' commits, do not set it off again.
+
+on:
+  push:
+    branches: [main]
+    paths: ['denovo.db']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions:  write   # trigger publish.yml after a successful commit
+
+concurrency:
+  group: refresh-similar-papers
+  cancel-in-progress: true   # two quick pushes: only the newest database matters
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Sync Python environment, plus CPU torch and adapters
+        run: |
+          uv sync --frozen
+          uv pip install --torch-backend cpu torch adapters
+
+      # Two caches. The model weights (~440 MB) never change, so they are saved
+      # once under a fixed key. The embeddings (a few MB) gain the new papers on
+      # every run, so they are saved under the run id and restored from the
+      # newest; entries are keyed by model and exact text inside the file, so a
+      # stale file costs only re-embedding, never a wrong vector.
+      - name: Restore the model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-specter2-v1
+
+      - name: Restore the embeddings
+        uses: actions/cache@v4
+        with:
+          path: .cache/embeddings
+          key: similar-papers-embeddings-${{ github.run_id }}
+          restore-keys: similar-papers-embeddings-
+
+      - name: Rebuild publication_similar
+        run: |
+          uv run --no-sync python scripts/build_similar_papers.py --write
+          sqlite3 denovo.db .dump > denovo.sql
+
+      - name: Commit if any list changed
+        id: commit
+        uses: ./.github/actions/commit-refreshed-db
+        with:
+          table: publication_similar
+          message: Refresh similar papers
+          workflow-file: refresh-similar-papers.yml
+          no-changes-message: No paper's neighbours changed, nothing to commit.
+
+      - name: Trigger site rebuild
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run publish.yml --ref main
