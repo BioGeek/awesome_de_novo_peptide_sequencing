@@ -840,6 +840,7 @@ algorithms	839	msconsensus
 algorithms	840	poecilotheria-regalis-venom-proteomics
 algorithms	841	fragr
 algorithms	842	casanovo-tims
+algorithms	843	animal-protein-markers-in-meat-analogues
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4719,6 +4720,13 @@ authors	3997	michael-dammann
 authors	3998	bhavya-krishnan
 authors	3999	sander-willems
 authors	4000	fabian-j-theis
+authors	4001	lukas-hafner
+authors	4002	wolfgang-jira
+authors	4003	jens-brockmeyer
+authors	4004	ilka-haase
+authors	4005	thomas-braunersreuther
+authors	4006	marjan-gull
+authors	4007	bertolt-kranz
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -6395,6 +6403,8 @@ institutions	1453	universidad-nacional-autonoma-de-mexico
 institutions	1454	the-laboratory-for-molecular-infection-medicine-sweden
 institutions	1457	university-of-science-and-technology-of-china
 institutions	1459	bruker-belgium-nv
+institutions	1460	max-rubner-institut
+institutions	1462	university-of-stuttgart
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7476,6 +7486,7 @@ publications	1015	unveiling-the-proteomic-complexity-of-poecilotheria-regalis-ve
 publications	1016	novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry
 publications	1017	temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequencing-further
 publications	1018	instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof
+publications	1019	simultaneous-lc-ms-ms-detection-of-multiple-animal-protein-sources-in-vegan-and
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics
