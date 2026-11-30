@@ -1102,6 +1102,31 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
     # Hunt Lab Guide's worked examples are what a reader of that page wants.
     L += supplement_lines(ctx["supplements"])
 
+    # WHERE THE METHOD COMES FROM, FIRST: the papers that describe it and the
+    # authors taken from them. They used to come after the code, data,
+    # benchmarks and every comparison table, which on Casanovo's page meant
+    # after 26 papers' worth of tables. Two lists, never one: a paper that
+    # introduced this method and a paper that ran it on a snake venom are not
+    # the same claim, and PEAKS's list of 21 was 18 of the latter.
+    def paper_lines(rows: list[tuple]) -> None:
+        for pub_id, title, date, journal, ptype, _role in rows:
+            line = f"- {site.link('publications', pub_id, title, from_kind=K)}"
+            meta = [m for m in (str(date)[:4] if date else None, journal, ptype) if m]
+            if meta:
+                line += f" ({md_escape(', '.join(meta))})"
+            L.append(line)
+        L.append("")
+
+    if ctx["described"]:
+        n = len(ctx["described"])
+        L += [f"## Paper{'s' if n != 1 else ''} describing it"
+              + (f" ({n})" if n > 1 else ""), ""]
+        paper_lines(ctx["described"])
+    if ctx["authors"]:
+        L += [f"## Authors ({len(ctx['authors'])})", "",
+              ", ".join(site.link("authors", a_id, name, from_kind=K)
+                        for a_id, name in ctx["authors"]), ""]
+
     if ctx["repos"]:
         L += ["## Code", ""]
         for url in ctx["repos"]:
@@ -1370,37 +1395,17 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
                 L += comparison_table(site, c, K)
             L += ["</details>", ""]
 
-    # Two sections, never one: a paper that introduced this method and a paper
-    # that ran it on a snake venom are not the same claim, and PEAKS's list of
-    # 21 was 18 of the latter.
-    def paper_lines(rows: list[tuple]) -> None:
-        for pub_id, title, date, journal, ptype, _role in rows:
-            line = f"- {site.link('publications', pub_id, title, from_kind=K)}"
-            meta = [m for m in (str(date)[:4] if date else None, journal, ptype) if m]
-            if meta:
-                line += f" ({md_escape(', '.join(meta))})"
-            L.append(line)
-        L.append("")
-
-    if ctx["described"]:
-        n = len(ctx["described"])
-        L += [f"## Paper{'s' if n != 1 else ''} describing it"
-              + (f" ({n})" if n > 1 else ""), ""]
-        paper_lines(ctx["described"])
+    # The papers using it come last: a long list (PEAKS has over a hundred
+    # applications) and a different claim from the papers that describe it.
     if ctx["used"]:
         n = len(ctx["used"])
         L += [f"## Paper{'s' if n != 1 else ''} using it"
               + (f" ({n})" if n > 1 else ""), "",
               ("Applications and evaluations that ran this method. They are not "
-               "counted among its authors below." if n != 1 else
+               "counted among its authors above." if n != 1 else
                "An application or evaluation that ran this method. It is not "
-               "counted among its authors below."), ""]
+               "counted among its authors above."), ""]
         paper_lines(ctx["used"])
-
-    if ctx["authors"]:
-        L += [f"## Authors ({len(ctx['authors'])})", "",
-              ", ".join(site.link("authors", a_id, name, from_kind=K)
-                        for a_id, name in ctx["authors"]), ""]
 
     # Only claim a chart the entry actually appears on. The architectures
     # swim-lane bands by algorithm_family and drops family-less rows; the code
