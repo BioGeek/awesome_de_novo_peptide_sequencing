@@ -213,3 +213,16 @@ $web-font-path: false;
 .navbar .nav-link {
   white-space: nowrap;
 }
+
+// Quarto pins "Back to top" 50px above the viewport's bottom edge, centred,
+// which put it on top of the footer's credit line once a reader reached the
+// end of a page. The button drops to 1rem, and the footer keeps a band of
+// empty space at its foot tall enough for the button (about 2.2rem high), so
+// at full scroll the button sits in that band and the text stays clear of it
+// at every width, the phone width included, where the text spans the page.
+#quarto-back-to-top {
+  bottom: 1rem;
+}
+.nav-footer {
+  padding-bottom: 4rem;
+}
