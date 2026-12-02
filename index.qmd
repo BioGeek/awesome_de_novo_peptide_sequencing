@@ -8130,11 +8130,13 @@ lazy_chart("repo_bars", () => {
     repo_bar_tooltip.style.left = `${Math.max(pad, left)}px`
     repo_bar_tooltip.style.top  = `${Math.max(pad, top)}px`
   }
-  const sorted = top.slice().sort((a, b) => (b[repo_metric] ?? 0) - (a[repo_metric] ?? 0))
   // Plot labels barX marks with aria-label='bar' (className was silently
-  // ignored). Selector scoped to this chart's DOM.
-  chart.querySelectorAll('g[aria-label="bar"] rect').forEach((rect, i) => {
-    const d = sorted[i]
+  // ignored). Each bar finds its own repository through the index Plot binds
+  // to it (__data__), not by DOM position against a sorted copy: that assumed
+  // Plot draws the bars in sorted order, and `sort: {y: "x"}` orders the axis,
+  // not the drawing.
+  chart.querySelectorAll('g[aria-label="bar"] rect').forEach(rect => {
+    const d = top[rect.__data__]
     if (!d) return
     rect.style.cursor = "pointer"
     rect.setAttribute("aria-label",
@@ -8237,31 +8239,19 @@ lazy_chart("repo_scatter", () => {
     repo_dot_tooltip.style.left = `${Math.max(pad, left)}px`
     repo_dot_tooltip.style.top  = `${Math.max(pad, top)}px`
   }
-  // Plot re-sorts dot marks by DESCENDING RADIUS whenever r is a channel, so
-  // that small dots draw on top of large ones and stay clickable. DOM order is
-  // therefore NOT the order of `points`, and binding tooltips by DOM index
-  // attributed every repo's stats to some other repo's dot. Replicate the draw
-  // order instead (both Array.prototype.sort and Plot's sort are stable, so
-  // equal-radius ties keep input order).
-  const r_of = d => 4 + Math.sqrt((d.open_issues ?? 0) + (d.open_prs ?? 0))
-  const draw_order = points.slice().sort((a, b) => r_of(b) - r_of(a))
-
-  // Selector scoped to this Plot chart; aria-label='dot' is the marker Plot
-  // uses for dot marks (className mark option was silently ignored).
+  // EACH DOT FINDS ITS OWN REPOSITORY. Plot binds every element it draws to
+  // that datum's index in the mark's data (the element's __data__), whatever
+  // order it draws them in and whichever it drops. Binding by DOM position
+  // instead broke twice: Plot re-sorts dots by descending radius when r is a
+  // channel, which attributed every repo's stats to another repo's dot; and a
+  // repository with 0 stars cannot sit on the log y axis, so Plot drops it,
+  // the dot count no longer matched, and the fail-closed check that guarded the
+  // positional match switched off every tooltip on the chart (2026-12-02: 96
+  // dots, 8 zero-star repositories dropped, 0 tooltips).
+  // aria-label='dot' is the marker Plot uses for dot marks.
   const dots = Array.from(chart.querySelectorAll('g[aria-label="dot"] circle'))
-
-  // Fail closed. The rendered radii are the r CHANNEL passed through Plot's r
-  // scale, so they can't be compared numerically against r_of(); what we can
-  // check is the assumption itself — that Plot emitted the dots in descending
-  // radius order and that the counts line up. If either stops holding, skip
-  // the tooltips entirely rather than confidently labelling dots with the
-  // wrong repository.
-  const dom_r = dots.map(c => +c.getAttribute("r"))
-  const order_holds = dom_r.length === draw_order.length
-    && dom_r.every((v, i) => i === 0 || dom_r[i - 1] >= v - 1e-9)
-
-  if (order_holds) dots.forEach((circle, i) => {
-    const d = draw_order[i]
+  dots.forEach(circle => {
+    const d = points[circle.__data__]
     if (!d) return
     // Pull the actual fill Plot picked for this dot — matches the legend swatch.
     const family_swatch = circle.getAttribute("fill") ?? "#4C72B0"
