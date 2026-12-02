@@ -59476,7 +59476,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/YanFuGroup/DiNovo',7,1
 INSERT INTO repository_metrics VALUES('https://github.com/alifare/PepGo/tree/main',1,0,0,0,0,0,'2026-11-26T17:21:34Z','2026-11-27T15:40:56','v1.1.0');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo',32,3,1,7,0,1,'2026-09-20T04:34:25Z','2026-09-20T10:09:56',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/gagneurlab/Modanovo',4,1,2,1,0,0,'2025-12-04T11:10:34Z','2026-10-20T10:29:30','v1.0.0');
-INSERT INTO repository_metrics VALUES('https://github.com/biocc/SP-MEGD_Fusion',4,1,0,0,0,0,'2026-02-10T08:43:17Z','2026-09-09T10:11:46',NULL);
+INSERT INTO repository_metrics VALUES('https://github.com/biocc/SP-MEGD_Fusion',4,1,0,0,0,0,'2026-12-01T15:04:07Z','2026-12-02T00:31:49',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo',32,3,1,7,0,1,'2026-09-20T04:34:25Z','2026-09-20T10:09:56',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/hearthewind/dianovo',6,2,1,0,0,0,'2025-11-12T22:57:57Z','2026-10-12T13:37:53',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/ThatMatin/TransNovo',1,0,0,0,0,2,'2024-07-19T08:52:58Z','2026-05-26T12:42:18',NULL);
@@ -59571,7 +59571,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/SoSongzhi/ScopeNovo',2
 INSERT INTO repository_metrics VALUES('https://github.com/Biocomputing-Research-Group/Transformer-DIA/tree/master',2,1,0,0,0,0,'2025-09-20T20:57:39Z','2026-10-26T11:37:56',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/sadatebrahimi/DiffNovo-DIA',0,0,0,0,0,0,'2025-09-20T20:47:00Z','2026-10-26T11:37:56',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/gagneurlab/PepPr',1,0,0,0,0,14,'2026-09-24T07:58:43Z','2026-11-27T15:40:56',NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/volpato30/NovoCRF-release',0,0,0,0,0,0,'2026-11-30T13:53:16Z','2026-11-30T17:31:37',NULL);
+INSERT INTO repository_metrics VALUES('https://github.com/volpato30/NovoCRF-release',0,0,0,0,0,0,'2026-11-30T19:20:37Z','2026-12-02T00:31:49','v0.1.0');
 INSERT INTO repository_metrics VALUES('https://github.com/grandOrgan/Seminovo',2,0,0,0,0,0,'2026-07-27T08:59:16Z','2026-11-19T14:45:24',NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanovo-tmtpro',0,0,0,0,0,0,'2026-11-24T01:07:56Z','2026-11-26T15:52:34',NULL);
 CREATE TABLE paper_comparison (
