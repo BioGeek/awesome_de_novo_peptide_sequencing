@@ -280,8 +280,41 @@ def externalize_ojs() -> None:
     print(f"postrender: index.html {HOME.stat().st_size // 1024} KB, OJS moved out ({sizes})")
 
 
+# THE FOOTER'S "LAST UPDATED". _quarto.yml puts an empty span in every page's
+# footer; this fills it on each page Quarto has just written. A generated page
+# gets the day its source last changed, from the dates render_scope.py keeps in
+# its manifest; the home page, which re-renders on every run, gets the build
+# date. A page the publish did not re-render was restored from gh-pages with
+# its span already filled, so it is left byte-identical.
+EMPTY_DATE = re.compile(r'<span class="page-updated">\s*</span>')
+MANIFEST = ROOT / "_site" / ".render-manifest"
+
+
+def stamp_page_dates() -> None:
+    import datetime
+    fmt = lambda d: f'<span class="page-updated">, last updated on {d.strftime("%-d %B %Y").replace(" 0", " ")}</span>'
+    try:
+        changed = json.loads(MANIFEST.read_text(encoding="utf-8")).get("changed", {})
+    except (OSError, ValueError):
+        changed = {}
+    n = 0
+    targets = [(ROOT / "_site" / (p[:-len(".qmd")] + ".html"), datetime.date.fromisoformat(d))
+               for p, d in sorted(changed.items())]
+    targets.append((HOME, datetime.datetime.now(datetime.timezone.utc).date()))
+    for path, day in targets:
+        if not path.exists():
+            continue
+        page = path.read_text(encoding="utf-8")
+        filled, k = EMPTY_DATE.subn(fmt(day), page, count=1)
+        if k:
+            path.write_text(filled, encoding="utf-8")
+            n += 1
+    print(f"postrender: stamped 'last updated' into {n} page(s)")
+
+
 def main() -> int:
     strip_hidden_source()
+    stamp_page_dates()
     defer_head_scripts()
     externalize_ojs()
     add_entity_search()

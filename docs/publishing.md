@@ -94,6 +94,31 @@ deliberate -- `slugs.py --check` fails the commit on one -- so 17 minutes is the
 right price. Before the manifest this happened by accident, because any change
 to the single key meant a full render anyway.
 
+## The footer's "last updated" is the page's own date
+
+Every page has the same footer (`page-footer` in `_quarto.yml`): who made the
+catalog, its CC BY 4.0 licence, and the Zenodo DOI to cite. Its "last updated
+on" is the day **that page's content** last changed, not the build date. A build
+date would change all of the generated pages on every run, the daily metrics
+refresh included, which is a full render every day and IndexNow told that
+thousands of unchanged pages had changed.
+
+So the date travels with the render manifest. `render_scope.py --record` keeps,
+beside each page's source hash, the day that hash last changed: an unchanged
+page keeps its date, a changed or new one gets the day of the publish. The
+footer holds an empty `<span class="page-updated">`, and `postrender.py` fills
+it on each page Quarto has just written. A page the publish did not re-render
+comes back from gh-pages with its span already filled and stays byte-identical.
+A full render, forced by a Quarto upgrade or a `_quarto.yml` edit, re-renders
+every page and moves no date, because a full render empties `_site` and the
+previous manifest is copied out of it first (`.render-manifest.prev`). The home
+page, which re-renders on every run, takes the build date.
+
+The tracking started on 2026-12-02, so every page's first date is that day: the
+day the footer itself was added. Checked locally by backdating one page in the
+manifest and re-rendering it unchanged, which kept the old date, while a page
+whose hash had changed took the new one.
+
 ## Structured data on the generated pages
 
 Every generated page type but two carries a schema.org block from

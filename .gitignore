@@ -59,6 +59,7 @@ denovo.db.before-rebase
 
 # IndexNow submission list, written by render_scope.py in CI
 .indexnow-urls
+.render-manifest.prev
 
 # Written by index.qmd on every render, served as data files by the site
 /data/

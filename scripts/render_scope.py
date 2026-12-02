@@ -66,13 +66,24 @@ from what it actually produced.
 Anything not in that list cannot change a rendered page, which is the property
 that makes skipping safe. If in doubt, force a full render: the fast paths are
 only ever optimisations of a result the slow path would reach anyway.
+
+THE MANIFEST ALSO DATES EVERY PAGE. Beside each page's hash it keeps the day
+that hash last changed, which postrender.py writes into the page's footer as
+"last updated on". A page whose source is unchanged keeps its date; a changed
+or new page gets the day of the publish. So the date says when the page's
+content last changed, never when it was last rendered: a full render forced by
+a Quarto upgrade re-renders everything and moves no date. Because a full render
+empties _site, manifest included, the previous manifest is copied OUT of _site
+before anything renders (PREV) and record() reads that copy.
 """
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -83,6 +94,9 @@ SITE = HERE / "_site"
 # Lives inside _site on purpose: gh-pages carries it to the next run, which is
 # the same trick that makes the restore step a free and always-exact cache.
 MANIFEST = SITE / ".render-manifest"
+# The previous publish's manifest, copied here before rendering so a full
+# render, which empties _site, cannot take the pages' dates with it.
+PREV = HERE / ".render-manifest.prev"
 # The list the workflow feeds to `quarto render`, one path per line.
 FILES = SITE / ".render-files"
 LEGACY_KEY = SITE / ".render-key"
@@ -168,13 +182,26 @@ def record() -> int:
     """
     SITE.mkdir(parents=True, exist_ok=True)
     pages = page_hashes()
-    MANIFEST.write_text(json.dumps({"global": global_key(), "pages": pages},
+    old_pages, old_changed = {}, {}
+    for src in (PREV, MANIFEST):
+        try:
+            old = json.loads(src.read_text(encoding="utf-8"))
+            old_pages, old_changed = old["pages"], old.get("changed", {})
+            break
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    changed = {p: (old_changed[p] if old_pages.get(p) == h and p in old_changed else today)
+               for p, h in pages.items()}
+    MANIFEST.write_text(json.dumps({"global": global_key(), "pages": pages, "changed": changed},
                                    indent=0, sort_keys=True), encoding="utf-8")
+    PREV.unlink(missing_ok=True)
+    moved = sum(1 for p in pages if changed[p] == today)
     FILES.unlink(missing_ok=True)
     # Superseded by the manifest; drop it so a mirroring publish stops carrying
     # it and the next run cannot read a stale key.
     LEGACY_KEY.unlink(missing_ok=True)
-    print(f"recorded {MANIFEST.name}: {len(pages)} pages")
+    print(f"recorded {MANIFEST.name}: {len(pages)} pages, {moved} dated {today}")
     return 0
 
 
@@ -221,6 +248,10 @@ def main() -> int:
     if "--record" in sys.argv or "--write-key" in sys.argv:
         return record()
 
+    # Keep the previous manifest where a full render cannot delete it, for
+    # record() to carry each unchanged page's date over.
+    if MANIFEST.exists():
+        shutil.copyfile(MANIFEST, PREV)
     pages = page_hashes()
     indexnow_urls(pages)
 

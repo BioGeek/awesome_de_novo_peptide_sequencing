@@ -9397,18 +9397,5 @@ Machine-readable metadata is in [`CITATION.cff`](https://github.com/BioGeek/awes
 This page is a comprehensive map of *de novo* peptide sequencing covering algorithms, post-processors, downstream applications and adjacent tools, deep-learning and classical alike. Source data and code: [GitHub](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing), rebuilt automatically on every push to `main`.
 :::
 
-```{ojs}
-//| echo: false
-md`<div class="last-updated">Last updated on ${build_date}.</div>`
-```
-
-```{=html}
-<style>
-.last-updated {
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
-  color: #6a737d;
-  text-align: center;
-}
-</style>
-```
+<!-- The build date is in the footer now (_quarto.yml page-footer, filled by
+     scripts/postrender.py), where every page carries its own date. -->

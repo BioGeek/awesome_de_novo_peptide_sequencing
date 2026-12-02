@@ -50,6 +50,16 @@ website:
       - icon: github
         href: https://github.com/BioGeek/awesome_de_novo_peptide_sequencing
         aria-label: "Source on GitHub"
+  # The same footer on every page. The empty span is filled after rendering
+  # by scripts/postrender.py with the date that page's CONTENT last changed,
+  # tracked in render_scope.py's manifest, not the build date: a build date
+  # here would change every page on every run and force a full render daily.
+  page-footer:
+    center: |
+      Created by [Jeroen Van Goey](https://jeroen.vangoey.be/)<span class="page-updated"></span>.
+      Licensed [CC BY 4.0](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE).
+      If you use this catalog, please cite: Van Goey, J. *Awesome De Novo Peptide Sequencing.* Zenodo.
+      [doi:10.5281/zenodo.20825736](https://doi.org/10.5281/zenodo.20825736)
 
 format:
   html:
