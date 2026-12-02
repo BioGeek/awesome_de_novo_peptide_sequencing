@@ -57,11 +57,37 @@ runs:
         git config user.name  'github-actions[bot]'
         git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
+        # THE DOCUMENTED COUNTS FOLLOW THE DATA. CLAUDE.md, docs/ and some
+        # scripts quote counts that check_counts.py keeps in step with
+        # denovo.db, and a refresh can move one (the monthly citation refresh
+        # moves the publication_citation total). Committing only the database
+        # left those stale until the next human commit, and the first human
+        # push after a refresh could fail check-counts.yml for a number it
+        # never touched (run 46847552677). So the counts are fixed here and
+        # the files check_counts.py changed are committed with the database.
+        # Its problems that --fix cannot repair are logged, never fatal: the
+        # refreshed data is still worth committing, and CI reports them.
+        fix_counts () {
+          local before after
+          before="$(git diff --name-only | sort)"
+          python3 scripts/check_counts.py --fix --quiet \
+            || echo "::warning::check_counts.py reported a problem --fix cannot repair; see check-counts.yml"
+          after="$(git diff --name-only | sort)"
+          comm -13 <(printf '%s\n' "$before") <(printf '%s\n' "$after") | grep -v '^$' > /tmp/count_files || true
+          if [[ -s /tmp/count_files ]]; then
+            echo "Documented counts refreshed in: $(tr '\n' ' ' < /tmp/count_files)"
+          fi
+        }
+
         commit_all () {
           git add denovo.db denovo.sql
+          if [[ -s /tmp/count_files ]]; then
+            xargs -r git add -- < /tmp/count_files
+          fi
           git commit -m "$MESSAGE" -m "Built by .github/workflows/$WORKFLOW_FILE"
         }
 
+        fix_counts
         commit_all
 
         for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
@@ -115,6 +141,9 @@ runs:
             exit 0
           fi
 
+          # The reset discarded the count fixes made against our old base;
+          # make them again against what main holds now.
+          fix_counts
           commit_all
           sleep $(( attempt * 3 ))
         done

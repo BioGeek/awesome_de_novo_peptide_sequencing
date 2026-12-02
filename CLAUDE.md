@@ -226,6 +226,14 @@ parent, and replays them in the declared order. `refresh-benchmarks` owns nine,
 across its two builders.
 A new refresh workflow still needs tables nobody else writes.
 
+**The action also keeps the documented counts current.** Before committing it
+runs `check_counts.py --fix` and commits the files that changed along with the
+database, and again after a race recovery, since the hard reset discards them.
+Without this a refresh that moves a counted table (the monthly citation refresh
+moves the `publication_citation` total) left the number stale until the next
+human commit, which could then fail `check-counts.yml` for a count it never
+touched. A problem `--fix` cannot repair is logged as a warning, never fatal.
+
 **`.dump <table>` carries neither indexes nor triggers**, and this step drops
 the table, so the action captures their DDL from `sqlite_master` and replays it
 after the rows. Without that, a push race on `refresh-citation-graph` silently
