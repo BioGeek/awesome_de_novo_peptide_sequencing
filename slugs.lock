@@ -842,6 +842,7 @@ algorithms	841	fragr
 algorithms	842	casanovo-tims
 algorithms	843	animal-protein-markers-in-meat-analogues
 algorithms	844	bovine-offal-peptide-markers
+algorithms	845	deep-learning-de-novo-sequencing-review-shen-2026
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4729,6 +4730,9 @@ authors	4005	thomas-braunersreuther
 authors	4006	marjan-gull
 authors	4007	bertolt-kranz
 authors	4008	dagmar-a-bruggemann
+authors	4009	yifei-shen
+authors	4010	lucija-vujevic
+authors	4011	karla-kospic
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -6408,6 +6412,8 @@ institutions	1459	bruker-belgium-nv
 institutions	1460	max-rubner-institut
 institutions	1462	university-of-stuttgart
 institutions	1464	university-of-bayreuth
+institutions	1465	institute-of-mathematical-problems-of-biology
+institutions	1466	institute-of-theoretical-and-experimental-biophysics
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7491,6 +7497,9 @@ publications	1017	temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequen
 publications	1018	instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof
 publications	1019	simultaneous-lc-ms-ms-detection-of-multiple-animal-protein-sources-in-vegan-and
 publications	1020	heat-stable-peptide-markers-for-bovine-heart-kidney-liver-lung-and-spleen-for
+publications	1021	deep-learning-for-de-novo-peptide-sequencing-decoding-paradigms-evidence
+publications	1022	an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision
+publications	1023	directed-peptide-fragmentation-enables-de-novo-sequencing-for-biotypization-of
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics
@@ -7815,3 +7824,5 @@ venues	1002	proceedings-of-the-10th-ismas-symposium
 venues	1006	computers-in-biology-and-medicine
 venues	1012	biochemical-journal
 venues	1014	neurips-2026
+venues	1021	computers-and-artificial-intelligence
+venues	1023	20th-central-and-eastern-european-proteomic-conference-ceepc-2026-book-of

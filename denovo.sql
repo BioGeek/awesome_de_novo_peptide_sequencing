@@ -3892,6 +3892,9 @@ INSERT INTO author VALUES(4005,'Thomas Braunersreuther',NULL,NULL,NULL,NULL,NULL
 INSERT INTO author VALUES(4006,'Marjan Gull',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4007,'Bertolt Kranz',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4008,'Dagmar A. Brüggemann',NULL,NULL,NULL,NULL,'0000-0002-2071-4604',NULL);
+INSERT INTO author VALUES(4009,'Yifei Shen',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(4010,'Lucija Vujević',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(4011,'Karla Košpić',NULL,NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -4526,6 +4529,7 @@ INSERT INTO city VALUES(583,'Querétaro',91,20.5880599999999986,-100.38805999999
 INSERT INTO city VALUES(584,'Kontich',1,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(585,'Kulmbach',4,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(586,'Bayreuth',4,NULL,NULL,NULL,NULL);
+INSERT INTO city VALUES(587,'Pushchino',12,54.8337300000000027,37.6113799999999969,'ror','ror');
 CREATE TABLE affiliation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -5949,6 +5953,8 @@ INSERT INTO affiliation VALUES(1461,'Max Rubner-Institut','Institute for Foods o
 INSERT INTO affiliation VALUES(1462,'University of Stuttgart','Department of Food Chemistry and Bioanalytics, Institute for Biochemistry',4,115,'https://ror.org/04vnq7t77','University of Stuttgart',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1463,'Max Rubner-Institut','Department of Safety and Quality of Meat',4,585,'https://ror.org/045gmmg53','Max Rubner-Institut',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1464,'University of Bayreuth','Bioanalytical Sciences and Food Analysis',4,586,'https://ror.org/0234wmv40','University of Bayreuth',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1465,'Institute of Mathematical Problems of Biology',NULL,12,587,'https://ror.org/04xtpdj18','Institute of Mathematical Problems of Biology','manual',NULL,'manual');
+INSERT INTO affiliation VALUES(1466,'Institute of Theoretical and Experimental Biophysics',NULL,12,587,'https://ror.org/008ebms37','Institute of Theoretical and Experimental Biophysics','manual',NULL,'manual');
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11485,6 +11491,12 @@ INSERT INTO author_affiliation VALUES(4005,1463);
 INSERT INTO author_affiliation VALUES(4008,1463);
 INSERT INTO author_affiliation VALUES(3114,1464);
 INSERT INTO author_affiliation VALUES(4002,1463);
+INSERT INTO author_affiliation VALUES(4009,1425);
+INSERT INTO author_affiliation VALUES(172,1465);
+INSERT INTO author_affiliation VALUES(172,1466);
+INSERT INTO author_affiliation VALUES(173,1466);
+INSERT INTO author_affiliation VALUES(4010,449);
+INSERT INTO author_affiliation VALUES(4011,1399);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12331,6 +12343,7 @@ INSERT INTO algorithm VALUES(841,'FragR',NULL,NULL,NULL,'Training-free rescoring
 INSERT INTO algorithm VALUES(842,'Casanovo-tims',NULL,NULL,'Transformer (AR)','Casanovo trained on timsTOF ddaPASEF spectra: 6.8 million PSMs from 3,030 runs in 23 PRIDE projects, 14 species, five proteases and HLA class I and II immunopeptidomics, with up to 500 peaks per spectrum and unmodified and cysteinylated cysteine in its vocabulary. Released as the timstof model of Casanovo v5.2.2.','algorithm',1,'DDA','Casanovotims, tims-Casanovo, Casanovo timsTOF model',NULL);
 INSERT INTO algorithm VALUES(843,'Animal protein markers in meat analogues',NULL,NULL,NULL,'Marker peptides found by PEAKS de novo sequencing and database search of LC-HR-MS/MS data, then measured by scheduled MRM, to detect meat, blood plasma, collagen, milk and egg in vegan and vegetarian meat analogues down to 0.1% (w/w); candidate markers proposed for bovine offal.','downstream-application',0,'DDA',NULL,'food-authentication');
 INSERT INTO algorithm VALUES(844,'Bovine offal peptide markers',NULL,NULL,NULL,'Heat-stable tryptic marker peptides for bovine heart, kidney, liver, lung and spleen in minced beef: QToF data run through PEAKS de novo sequencing and Bos taurus database search, 54 de novo-only sequences kept as fallback candidates, then checked by EPI scans and scheduled MRM on a QTrap; 17 new markers and 5 confirmed from the literature.','downstream-application',0,'DDA',NULL,'food-authentication');
+INSERT INTO algorithm VALUES(845,'Deep learning de novo sequencing review (Shen 2026)',NULL,NULL,NULL,'Reviews deep-learning de novo peptide sequencing from DeepNovo on, organising models by encoder, inference, decoder, training strategy and constraint embedding, with attention to PTM-aware inference.','review',1,'DDA',NULL,NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13361,6 +13374,9 @@ INSERT INTO publication VALUES(1017,'Temperature Scaling as a Free Lunch for De 
 INSERT INTO publication VALUES(1018,'Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra','2026-11-28','10.64898/2026.11.19.767847','Cold Spring Harbor Laboratory','Deep learning has substantially advanced de novo peptide sequencing, yet most models have been developed using Orbitrap mass spectra, limiting their ability to recover peptide sequence information from other mass spectrometry platforms. Here, we demonstrate how instrument-specific learning can overcome this limitation by introducing Casanovotims, a transformer-based model trained on nearly seven million peptide-spectrum matches from trapped ion mobility-time-of-flight (timsTOF) mass spectrometry data. On a held-out timsTOF benchmark, Casanovotims substantially outperforms existing Orbitrap-trained de novo sequencing methods, achieving over fourfold higher peptide prediction coverage at 90% precision and more than eightfold higher coverage at 95% precision compared with the strongest baseline. Importantly, these gains extend beyond benchmark performance to challenging biological applications. In immunopeptidomics, high-confidence Casanovotims predictions increase the number of unique peptides recovered from an HLA class I pulldown by 15% over database search alone, including 280 non-canonical candidates absent from the reference proteome. In gut metaproteomics, Casanovotims adds 16% more peptides confirmed in a 13.8-million-cluster microbial catalogue and proposes further plausible sequences that are not included in the catalogue. Together, these findings demonstrate that instrument-specific learning can recover peptide sequence information missed by existing de novo sequencing models, expanding opportunities for peptide discovery in complex biological samples where reference-based detection remains incomplete.','https://www.biorxiv.org/content/10.64898/2026.11.19.767847v1','bioRxiv','preprint',NULL,'biorxiv','2026-11-29');
 INSERT INTO publication VALUES(1019,'Simultaneous LC-MS/MS detection of multiple animal protein sources in vegan and vegetarian meat analogues','2026-11-27','10.1016/j.fochx.2026.104881','Elsevier BV','Vegan and vegetarian meat analogues may be contaminated or adulterated with animal-derived proteins. Therefore, an LC-MS/MS method was developed for the simultaneous detection of meat, blood plasma, collagen, milk, and egg to ensure product authenticity. Two marker peptides each were identified for the detection of porcine and bovine blood plasma (including milk); chicken and turkey blood plasma; porcine, bovine, and fish collagen; as well as the differentiation between bovine blood plasma and milk. Together with two marker peptides each for meat, porcine blood plasma, milk, and egg sourced from the scientific literature, they were incorporated into a rapid and robust analytical method optimized for authenticity testing of meat analogues, attaining lowest investigated spiking levels of 0.1% (w/w) for each animal protein source. The final method is promising for routine analysis pending full validation. Candidate marker peptides are proposed for the detection of offal and potentially other animal tissues.','https://doi.org/10.1016/j.fochx.2026.104881','Food Chemistry: X','peer-reviewed',NULL,'openalex','2026-11-30');
 INSERT INTO publication VALUES(1020,'Heat-stable peptide markers for bovine heart, kidney, liver, lung, and spleen for authenticity testing of minced beef products','2025-10-01','10.1016/j.foodchem.2025.144383','Elsevier BV','Due to the high market value of beef, the beef supply chain is susceptible to economically motivated food fraud. Focusing on the particular risk of offal as an adulterant, a bottom-up proteomics approach was used to identify tryptic, heat-stable peptide markers for the detection, identification, and differentiation of bovine offal in minced beef products. The workflow, which included extensive selectivity testing to rule out cross-selectivities with meat of six other meat-producing animal species (chicken, goat, horse, pig, sheep, turkey) as well as 25 other food ingredients, resulted in the discovery of 17 new peptide markers and the confirmation of five additional peptide markers from the literature: heart (6), kidney (1), kidney/liver (2), liver (3), lung (6), spleen/lung (2), spleen (2). All evaluated peptide markers were heat-stable and detectable in a highly processed model beef matrix, confirming their suitability for use in the development of analytical methods for food authenticity testing.','https://doi.org/10.1016/j.foodchem.2025.144383','Food Chemistry','peer-reviewed',NULL,'openalex','2026-11-30');
+INSERT INTO publication VALUES(1021,'Deep Learning for De Novo Peptide Sequencing: Decoding Paradigms, Evidence Utilization, and PTM-Aware Inference','2026-12-03','10.70267/cai.v3n7.7582','Zeus Press','De novo peptide sequencing is a core technology in proteomics that infers peptide sequences directly from tandem mass spectrometry (MS/MS) spectra, and plays an indispensable role in a broad spectrum of contexts, ranging from new protein discovery and post-translational modification characterization to large-scale proteomics profiling. In 2017, DeepNovo pioneered the application of deep learning in this field. In 2022, Casanovo established the Transformer architecture, after which the field entered a period of rapid technological iteration, giving rise to diverse decoding paradigms including non-autoregressive, semi-autoregressive, graph-guided and other. With the proliferation of models in the field, most existing studies focus on technical innovations of individual models, lacking a systematic review of the technological evolution trajectory. To address this gap, this review provides a standardized and modular systematization to define advancement tendency of deep learning models, and delineate five distinct dimensions: (1) encoder module, (2) inference module (3) decoder module, (4) training strategy module, (5) constraint embedding module. Subsequently, this review will dissect deep learning models across there dimensions, providing a clear direction for future development.','https://doi.org/10.70267/cai.v3n7.7582','Computers and Artificial Intelligence','peer-reviewed',NULL,'openalex','2026-12-07');
+INSERT INTO publication VALUES(1022,'An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing','2026-11-28','10.17537/icmbb26.54','IMPB RAS - Branch of KIAM RAS','An ablation study of the architecture of the developed non-autoregressive PowerNovo2 model revealed that its high performance is due to the integrated action of all key architectural components, including the knapsack algorithm, the assumption of a normal latent space distribution, and controlled latent noise regularization. Removing or modifying any of these components of the developed model architecture results in a significant decrease in prediction accuracy, confirming their synergistic role in ensuring stable and accurate peptide sequencing. PowerNovo2 combines generative flow and variational inference, addressing the limitations of autoregressive models and enabling efficient parallel decoding. The model demonstrates particularly high accuracy on rare, long peptides and low-resolution spectra, making it a promising tool for complex proteomic tasks. The open-source availability of PowerNovo2 with pre-trained weights facilitates the widespread adoption of generative flow models in proteomics and stimulates the further development of neural network solutions for peptide sequencing.','https://doi.org/10.17537/icmbb26.54','Proceedings of the International Conference "Mathematical Biology and Bioinformatics"','peer-reviewed',NULL,'pdf','2026-12-07');
+INSERT INTO publication VALUES(1023,'Directed peptide fragmentation enables de novo sequencing for biotypization of complex proteomes','2026-06-15',NULL,NULL,'De novo peptide sequencing is a powerful method for protein identification that does not rely on sequence databases, allowing the analysis of novel proteins, sequence variations, and organisms not represented in existing proteome databases. However, its wider use is constrained by incomplete and ambiguous fragment ion series produced during tandem mass spectrometry, which reduces sequence readout and confidence in peptide assignment. These limitations are especially significant for biotypization tasks, such as species identification in mixed or processed samples. To overcome this, we developed a peptide derivatization strategy based on N-terminal modification with 4-formylbenzene-1,3-disulfonic acid (4-FBDA), enabling chemically activated fragmentation and improving performance in both positive and negative electrospray ionization modes. The derivatization protocol was optimized on a set of 13 proteins covering a broad molecular weight range and structural complexity, and evaluated using data-independent acquisition (DIA) mass spectrometry. This approach enhanced the formation of complementary b- and y-ion series, significantly increased fragment ion yield, and improved spectral clarity and sequence interpretability in derivatized peptides compared to non-derivatized counterparts, resulting in a marked increase in merged sequence coverage (positive and negative ion modes) from 86.6% to 96.4% on average. To assess its applicability to complex systems, the method was applied at the proteome level across multiple species, enabling the generation of high-quality tandem mass spectra suitable for de novo sequencing. Finally, the approach was extended to the analysis of mixed proteomes in processed meat samples. Enhanced fragmentation and extended peptide sequence readouts support the differentiation of species-specific peptide signatures, enabling biotypization in complex food matrices and providing a robust method for protein identification in complex biological systems.','https://www.croris.hr/crosbi/publikacija/resolve/croris/953353','20th Central and Eastern European Proteomic Conference (CEEPC 2026), Book of Abstracts','abstract',NULL,'pdf','2026-12-07');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19883,6 +19899,19 @@ INSERT INTO publication_author VALUES(1020,4005,1);
 INSERT INTO publication_author VALUES(1020,4008,2);
 INSERT INTO publication_author VALUES(1020,3114,3);
 INSERT INTO publication_author VALUES(1020,4002,4);
+INSERT INTO publication_author VALUES(1021,4009,1);
+INSERT INTO publication_author VALUES(1022,170,1);
+INSERT INTO publication_author VALUES(1022,171,2);
+INSERT INTO publication_author VALUES(1022,172,3);
+INSERT INTO publication_author VALUES(1022,173,4);
+INSERT INTO publication_author VALUES(1022,174,5);
+INSERT INTO publication_author VALUES(1022,177,6);
+INSERT INTO publication_author VALUES(1023,841,1);
+INSERT INTO publication_author VALUES(1023,842,2);
+INSERT INTO publication_author VALUES(1023,4010,3);
+INSERT INTO publication_author VALUES(1023,4011,4);
+INSERT INTO publication_author VALUES(1023,1870,5);
+INSERT INTO publication_author VALUES(1023,845,6);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -28215,6 +28244,22 @@ INSERT INTO publication_author_affiliation VALUES(1020,4005,1463,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1020,4008,1463,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1020,3114,1464,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1020,4002,1463,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1021,4009,1425,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,170,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,171,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,172,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,172,1465,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,172,1466,2,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,173,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,173,1466,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,174,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1022,177,76,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,841,449,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,842,449,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,4010,449,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,4011,1399,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,1870,449,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1023,845,449,0,'pdf');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29549,6 +29594,9 @@ INSERT INTO publication_algorithm VALUES(1019,843,'describes');
 INSERT INTO publication_algorithm VALUES(1019,62,'uses');
 INSERT INTO publication_algorithm VALUES(1020,844,'describes');
 INSERT INTO publication_algorithm VALUES(1020,62,'uses');
+INSERT INTO publication_algorithm VALUES(1021,845,'describes');
+INSERT INTO publication_algorithm VALUES(1022,100,'describes');
+INSERT INTO publication_algorithm VALUES(1023,201,'describes');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -79451,11 +79499,11 @@ INSERT INTO algorithm_usage VALUES(841,'not available',NULL,NULL,NULL,NULL,'unkn
 INSERT INTO algorithm_usage VALUES(842,'open source','Apache-2.0','command line, desktop GUI','Bruker .d, mzML, mzXML, mgf','Linux, Windows, macOS','optional','released','This is Casanovo 5.2+ run with its timsTOF model (selected with the `timstof` model selector); .d input support is documented only in the changelog, not in the getting-started page.','[{"field": "licence", "quote": "GitHub licence: Apache-2.0 (LICENSE file)", "url": "https://github.com/Noble-Lab/casanovo"}, {"field": "interface", "quote": "casanovo sequence spectra.mgf", "url": "https://casanovo.readthedocs.io/en/latest/getting_started.html"}, {"field": "interface", "quote": "CasanovoGUI provides a cross-platform desktop application for Casanovo.", "url": "https://github.com/Noble-Lab/casanovo/blob/main/docs/getting_started_gui.md"}, {"field": "input_formats", "quote": "[5.2.0] ... Support timsTOF files (as .d folders) as spectra input files.", "url": "https://github.com/Noble-Lab/casanovo/blob/main/CHANGELOG.md"}, {"field": "input_formats", "quote": "Casanovo can predict peptide sequences for MS/MS spectra in mzML, mzXML, and MGF files.", "url": "https://github.com/Noble-Lab/casanovo/blob/main/docs/getting_started.md"}, {"field": "platforms", "quote": "Check out the Windows, MacOS, and Linux installation instructions.", "url": "https://github.com/Noble-Lab/casanovo/blob/main/docs/getting_started.md"}, {"field": "gpu", "quote": "We recommend a Linux system with a dedicated GPU to achieve optimal runtime performance.", "url": "https://github.com/Noble-Lab/casanovo/blob/main/docs/getting_started.md"}, {"field": "weights", "quote": "v5.2.0 assets: casanovo_orbitrap_v5-2-0.ckpt, casanovo_timstof_v5-2-0.ckpt; v5.2.2: casanovo_timstof_v5-2-2.ckpt", "url": "https://github.com/Noble-Lab/casanovo/releases"}]','2026-12-07');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
-INSERT INTO sqlite_sequence VALUES('city',586);
-INSERT INTO sqlite_sequence VALUES('affiliation',1464);
-INSERT INTO sqlite_sequence VALUES('author',4008);
-INSERT INTO sqlite_sequence VALUES('algorithm',844);
-INSERT INTO sqlite_sequence VALUES('publication',1020);
+INSERT INTO sqlite_sequence VALUES('city',587);
+INSERT INTO sqlite_sequence VALUES('affiliation',1466);
+INSERT INTO sqlite_sequence VALUES('author',4011);
+INSERT INTO sqlite_sequence VALUES('algorithm',845);
+INSERT INTO sqlite_sequence VALUES('publication',1023);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''

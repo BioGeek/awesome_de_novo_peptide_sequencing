@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 127,
-  "text": "127",
+  "value": 128,
+  "text": "128",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -474,6 +474,10 @@
    {
     "label": "PowerNovo2 (2026): PowerNovo2: A generative flow-based approach to non-autoregressive de novo peptide sequencing",
     "href": "../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html"
+   },
+   {
+    "label": "PowerNovo2 (2026): An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing",
+    "href": "../publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html"
    },
    {
     "label": "Prime-DiffNovo (2026): Prime-DiffNovo: Accurate Peptide De Novo Sequencing via Non-autoregressive Generation and Diffusion Refinement",
@@ -1018,8 +1022,8 @@
   "items_kind": "papers"
  },
  "n_unread": {
-  "value": 9,
-  "text": "9",
+  "value": 10,
+  "text": "10",
   "desc": "Papers not read for this page: no full text in the library, or added since it was last read",
   "made_by": [
    "papers.jsonl"
@@ -1068,6 +1072,10 @@
    {
     "label": "Casanovo, Casanovo-tims (2026): Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra",
     "href": "../publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html"
+   },
+   {
+    "label": "PowerNovo2 (2026): An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing",
+    "href": "../publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html"
    }
   ],
   "items_kind": "papers"
