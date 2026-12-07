@@ -1,0 +1,70 @@
+name: Check outside links
+
+# Checks every link that leaves the site (papers, DOIs, repositories, dataset
+# deposits, checkpoints, supplements, patents) with
+# scripts/check_external_links.py. check-links.yml guards the links between
+# the site's own pages; this guards the rest.
+#
+# A link is reported only after failing two weekly runs in a row, so a host
+# down for an afternoon never is. The state is the link_check table, which
+# this workflow alone writes, committed like the refresh workflows' tables.
+# The report is kept in ONE issue, labelled "broken links": updated while
+# links fail, closed when none do. Publishers that refuse scripts (403) are
+# counted as unverified, never as failing.
+#
+# Wednesday 10:17 UTC: clear of the other refreshes (daily 06:00, Sunday 06:30,
+# Monday 09:00, the 1st at 07:00), and off the full hour, when GitHub drops
+# scheduled runs under load. No site rebuild: nothing on the site reads it.
+
+on:
+  schedule:
+    - cron: '17 10 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues:   write   # keep the "broken links" issue current
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Check every outside link
+        env:
+          # Named in the User-Agent so a site owner can reach us; see scripts/contact.py.
+          DENOVO_CONTACT: ${{ secrets.DENOVO_CONTACT }}
+        run: |
+          python3 scripts/check_external_links.py --write --summary "$RUNNER_TEMP/links.md"
+          cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
+          sqlite3 denovo.db .dump > denovo.sql
+
+      - name: Commit if the failing set changed
+        uses: ./.github/actions/commit-refreshed-db
+        with:
+          table: link_check
+          message: Weekly check of outside links
+          workflow-file: check-external-links.yml
+          no-changes-message: The same links fail as last week, nothing to commit.
+
+      - name: Update the broken-links issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create "broken links" --color B60205 \
+            --description "Outside links that failed two weekly checks in a row" 2>/dev/null || true
+          num=$(gh issue list --label "broken links" --state open --json number --jq '.[0].number // empty')
+          if grep -q "in a row:" "$RUNNER_TEMP/links.md"; then
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file "$RUNNER_TEMP/links.md"
+            else
+              gh issue create --title "Outside links failing" --label "broken links" \
+                --body-file "$RUNNER_TEMP/links.md"
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Every link that was failing answers again: $(head -1 "$RUNNER_TEMP/links.md")"
+          fi

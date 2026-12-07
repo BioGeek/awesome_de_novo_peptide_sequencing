@@ -1,7 +1,7 @@
 # Scripts
 
 Everything that builds, refreshes, mines or checks the catalog. This folder
-holds **39 scripts**; every one has an entry below, under a heading that is its
+holds **40 scripts**; every one has an entry below, under a heading that is its
 filename, and `check_counts.py` fails the commit when the two drift apart:
 **0 scripts** lack an entry below, and **0 entries** name a script that does not
 exist.
@@ -220,6 +220,16 @@ CI. It also counts this folder against this file.
 ### `check_chart_overlap.py`
 Renders nothing itself: drives the rendered `_site` in headless Chrome and
 fails on any colliding or clipped chart label.
+
+### `check_external_links.py`
+*CI, weekly.* Checks every link that leaves the site (paper URLs and DOIs,
+repositories, dataset deposits, checkpoints, supplements, patents, websites)
+and keeps the ones that failed in `link_check`, which it alone writes. A link
+is reported only after failing two weekly runs in a row, in one issue labelled
+"broken links" (`check-external-links.yml`). DOIs, handles and PRIDE projects
+are asked their APIs, since their pages answer 200 for anything; a 401, 403 or
+429 (publishers refusing scripts) or a certificate error counts as unverified,
+never as failed.
 
 ### `check_links.py`
 Resolves every internal `.html` link in `index.qmd` and the generated pages to
