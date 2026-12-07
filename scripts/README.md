@@ -1,7 +1,7 @@
 # Scripts
 
 Everything that builds, refreshes, mines or checks the catalog. This folder
-holds **37 scripts**; every one has an entry below, under a heading that is its
+holds **38 scripts**; every one has an entry below, under a heading that is its
 filename, and `check_counts.py` fails the commit when the two drift apart:
 **0 scripts** lack an entry below, and **0 entries** name a script that does not
 exist.
@@ -191,6 +191,14 @@ IndexNow key file.
 Submits the pages a publish changed to IndexNow (Bing and the other
 participating engines), from the `.indexnow-urls` list `render_scope.py` writes.
 Runs in `publish.yml` after the gh-pages push; never fails the publish.
+
+### `build_og_card.py`
+*Local.* Renders the site-wide social-media card, `images/og-card-v1.jpg`,
+the picture a shared link shows on LinkedIn, Slack, Bluesky, Mastodon and X:
+the title, the hero's four counts rounded down ("1,000+ papers") and papers per
+year, laid out in HTML and screenshotted by headless Chrome. Run by hand when
+the card should change, with `uv run --with pillow`; bump the `-vN` when the
+picture changes. See "The social-media card" in `docs/publishing.md`.
 
 ## Checks
 

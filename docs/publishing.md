@@ -119,6 +119,28 @@ day the footer itself was added. Checked locally by backdating one page in the
 manifest and re-rendering it unchanged, which kept the old date, while a page
 whose hash had changed took the new one.
 
+## The social-media card
+
+Every page names one picture as its `og:image`, the card LinkedIn, Slack,
+Bluesky, Mastodon and X show beside a shared link: `images/og-card-v1.jpg`,
+made from `denovo.db` by `scripts/build_og_card.py` and run by hand, never in
+CI. Before it, a shared link showed text only.
+
+- **The tags are in the `include-in-header` block of `_quarto.yml`**, as an
+  absolute URL, beside the `og:title` and `og:description` that Quarto rewrites
+  per page. Quarto's own `open-graph` option was tried first and dropped: it
+  resolved `image:` against each page's folder (`pages/algorithms/images/...`)
+  and emitted a second `og:title` carrying the site title's Markdown asterisks.
+- **The file is listed under `project.resources`**, since no page links it and
+  Quarto copies only what is linked. A partial publish keeps it because the
+  workflow restores `_site` from gh-pages before rendering.
+- **The counts are floors** ("1,000+ papers", "3,800+ authors"), so the card
+  stays true for months as the catalog grows. Platforms cache a card that long.
+- **Change the picture, change the name.** LinkedIn caches a card by its URL,
+  so a new picture under an old filename keeps showing the old one for weeks.
+  Bump the `-vN` in the script's `OUT`, under `resources`, and in the
+  `og:image` tag, then delete the old file.
+
 ## Structured data on the generated pages
 
 Every generated page type but two carries a schema.org block from

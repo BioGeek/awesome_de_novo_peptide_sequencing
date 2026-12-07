@@ -22,7 +22,7 @@ A curated knowledge base covering the *de novo* peptide sequencing field: algori
 CLAUDE.md holds what every change needs. Everything specific to one area is in `docs/`, and a section named elsewhere ("see **Patents**", "'Checkpoints' in CLAUDE.md") is in the file listed here:
 
 - [`docs/benchmarks.md`](docs/benchmarks.md): **Public benchmarks**; **The critical-difference diagram**; **ProteoBench**; **Performance in release order**; **Benchmark numbers on the method pages**
-- [`docs/publishing.md`](docs/publishing.md): **The publish renders what changed, not everything**; **Structured data on the generated pages**; **IndexNow: telling Bing what changed**; **URLs are a lock file**
+- [`docs/publishing.md`](docs/publishing.md): **The publish renders what changed, not everything**; **The footer's "last updated" is the page's own date**; **The social-media card**; **Structured data on the generated pages**; **IndexNow: telling Bing what changed**; **URLs are a lock file**
 - [`docs/data-entry.md`](docs/data-entry.md): **Publication dates**; **Preprint versions**; **Abstracts**; **Affiliations, and why the ROR matters**
 - [`docs/pdf-library.md`](docs/pdf-library.md): **The local PDF library**
 - [`docs/literature-feeds.md`](docs/literature-feeds.md): **The OpenAlex key, and the Space that watches the literature**; **BioGeek/denovo-radar**; **Citation graph**; **Finding papers the catalog is missing**; **Finding code the catalog is missing**; **Mining the DNPS-DR feed**
