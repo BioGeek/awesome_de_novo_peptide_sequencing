@@ -35,7 +35,7 @@ The repository tracks the *de novo* peptide sequencing field broadly. Every cata
 
 ## Contributing
 
-**Easiest:** [open an issue](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new) with a link to the paper (DOI, arXiv, bioRxiv, OpenReview, …) and I'll wire it into the database for you. Corrections: wrong author lists, missing affiliations, mis-classified `kind` / `is_deep_learning` / `acquisition_mode`, broken links, you name it, are equally welcome via issue.
+**Easiest:** [suggest a paper](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=suggest-paper.yml) with a link to it (DOI, arXiv, bioRxiv, OpenReview, …) and I'll wire it into the database for you. Corrections (wrong author lists, missing affiliations, mis-classified `kind` / `is_deep_learning` / `acquisition_mode`, broken links, you name it) are equally welcome: [report an error](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=report-error.yml). Anything else can go in a [blank issue](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new).
 
 ### Advanced: edit the database directly
 

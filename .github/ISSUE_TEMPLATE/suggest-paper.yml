@@ -1,0 +1,45 @@
+name: Suggest a paper
+description: A paper, preprint, thesis or tool that belongs in the catalog.
+title: "Add: "
+labels: ["paper suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A link is all that is needed: the authors, affiliations and
+        abstract are filled in from the paper. Check the
+        [catalog](https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/#every-paper)
+        first; a tool with code but no paper yet goes on the
+        [watchlist](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/WATCHLIST.md).
+  - type: input
+    id: link
+    attributes:
+      label: Link to the paper
+      description: A DOI, or an arXiv, bioRxiv, medRxiv, OpenReview or publisher link.
+      placeholder: https://doi.org/10.1038/...
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: What does it do?
+      options:
+        - Introduces a de novo sequencing method or post-processor
+        - Applies de novo sequencing to a biological question
+        - Benchmark, dataset or evaluation
+        - Review or perspective
+        - Code with no paper yet (for the watchlist)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code repository
+      description: If the paper has code or released model weights.
+      placeholder: https://github.com/...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Methods it compares against or builds on, a later version, why it matters.

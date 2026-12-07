@@ -1,0 +1,34 @@
+name: Report an error
+description: Something on the site is wrong, missing or out of date.
+title: "Fix: "
+labels: ["data correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wrong authors or affiliations, a misclassified method, a paper linked
+        to the wrong method, a broken link: all welcome. A source for the
+        correct value makes it quick to fix.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page with the error.
+      placeholder: https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should be
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where the correct value can be checked, such as the paper, an ORCID record or the repository.

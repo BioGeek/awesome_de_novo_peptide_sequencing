@@ -9482,7 +9482,7 @@ lazy_chart("authors_table", () => {
 
 ## Contributing {#contributing}
 
-**Easiest path:** [**open a GitHub issue**](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new) with a link to the paper (DOI / arXiv / bioRxiv / OpenReview / …) and I'll wire it into the database. Corrections are equally welcome: wrong author lists, missing affiliations, mis-classified *kind* / *DL* / *acquisition*, broken hyperlinks, anything that looks off.
+**Easiest path:** [**suggest a paper**](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=suggest-paper.yml) with a link to it (DOI / arXiv / bioRxiv / OpenReview / …) and I'll wire it into the database. Corrections are equally welcome: wrong author lists, missing affiliations, mis-classified *kind* / *DL* / *acquisition*, broken hyperlinks, anything that looks off. [**Report an error**](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=report-error.yml) with the page it is on.
 
 ### Advanced: edit the database directly
 
