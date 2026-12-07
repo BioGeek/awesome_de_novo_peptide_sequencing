@@ -1,7 +1,7 @@
 # Scripts
 
 Everything that builds, refreshes, mines or checks the catalog. This folder
-holds **38 scripts**; every one has an entry below, under a heading that is its
+holds **39 scripts**; every one has an entry below, under a heading that is its
 filename, and `check_counts.py` fails the commit when the two drift apart:
 **0 scripts** lack an entry below, and **0 entries** name a script that does not
 exist.
@@ -186,6 +186,12 @@ Post-render fixes Quarto cannot express itself, run by `publish.yml` as its own
 step after the render: the home page's sitemap entry, one search record per
 generated page, the hidden OJS source stripped from the home page, and the
 IndexNow key file.
+
+### `feed.py`
+Writes `_site/feed.xml`, an Atom feed of the 50 papers most recently added,
+dated by `publication.added_on` and linked to their pages. Called from
+`postrender.py` on every publish; deterministic, so a publish that adds no
+paper leaves the file unchanged. `--stdout` prints it.
 
 ### `indexnow.py`
 Submits the pages a publish changed to IndexNow (Bing and the other

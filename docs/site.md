@@ -24,6 +24,18 @@ that section opens on its table.
 The prose above the list reads its count back out of the array, so shortening it
 again cannot leave the text claiming ten.
 
+**The Atom feed does store a date: `publication.added_on`**, the day a paper
+entered the catalog. `scripts/feed.py` writes the 50 most recent to
+`_site/feed.xml` on every publish, and the list's prose links it. The column
+was backfilled on 2026-12-07 from git history, reading every denovo.db on
+main's first-parent line and taking the first commit that holds each id (a
+reused id would take its latest reappearance; none was). The dates rise
+with the ids, with no inversions, which is what checked the method. The
+trigger `publication_added_on_default` fills it with the day of insertion
+for every paper since, so an insert needs to do nothing. The list here still
+orders by id: the two orders agree, and the id is what the table's **#**
+column shows.
+
 Two things to keep straight. The date shown beside each entry is the PAPER's
 publication date, not when it was catalogued, and the list says so, because
 several additions each month are older work that surfaced in a

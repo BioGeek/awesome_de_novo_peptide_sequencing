@@ -323,6 +323,10 @@ def main() -> int:
     # otherwise carry it from one publish to the next.
     import indexnow
     indexnow.write_key()
+    # The Atom feed of recently added papers, rewritten every run for the same
+    # reason. Deterministic, so a publish that adds no paper changes nothing.
+    import feed
+    print(f"postrender: feed.xml with {feed.write_feed()} papers")
     # A sitemap is normally always there, since even a single-file render
     # merges into it. The one way to be here without one is a first build with
     # no gh-pages branch to restore from, which is not an error.

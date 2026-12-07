@@ -17,6 +17,10 @@ format:
       # than replacing it (verified: og:title and og:description survive).
       - text: |
           <link rel="canonical" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/">
+      # Lets a feed reader find the Atom feed of new papers from the homepage
+      # URL alone. scripts/feed.py writes it, called from postrender.py.
+      - text: |
+          <link rel="alternate" type="application/atom+xml" title="Papers added to the catalog" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml">
       # Space held for the two cells above the scope banner, which OJS draws
       # only once their data has loaded. Empty until then, they let the banner
       # and all the prose below it jump down by ~500 px, the page's whole
@@ -9032,7 +9036,8 @@ lazy_chart("lifecycle_bars", () => {
 md`The ${recent_pubs.length} papers added to the catalog most recently, newest
 first. The date is when each paper was published, not when it was added. To
 see further back, sort [the full table](#every-paper) by its **#** column,
-which numbers the papers in the order they were added.`
+which numbers the papers in the order they were added. To hear about new papers
+as they arrive, subscribe to the [Atom feed](feed.xml) in any feed reader.`
 ```
 
 ```{ojs}
