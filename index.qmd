@@ -459,6 +459,33 @@ repo_metrics = pd.read_sql(
     conn,
 )
 
+# What it takes to RUN each method: availability, interface, the formats it
+# reads, platforms, GPU, weights, read from each tool's own documentation into
+# algorithm_usage (see "Running a method" in docs/data-entry.md). Joined to the
+# primary repository's archived flag and last push, and to the checkpoint
+# table, which outranks the documented weights field: a checkpoint row is a
+# file someone downloaded. Small, so it goes inline, not into a data file.
+tool_usage = pd.read_sql(
+    """
+    SELECT alg.id, alg.name AS model, alg.kind, alg.acquisition_mode AS acquisition,
+           u.availability, u.licence, u.interface, u.input_formats, u.platforms,
+           u.gpu, u.notes,
+           CASE WHEN EXISTS (SELECT 1 FROM checkpoint c WHERE c.algorithm_id = alg.id)
+                THEN 'released' ELSE u.weights END AS weights,
+           rm.archived, rm.last_pushed
+    FROM algorithm_usage u
+    JOIN algorithm alg ON alg.id = u.algorithm_id
+    LEFT JOIN algorithm_repository ar
+           ON ar.algorithm_id = alg.id
+          AND ar.sort_order = (SELECT MIN(sort_order) FROM algorithm_repository
+                                WHERE algorithm_id = alg.id)
+    LEFT JOIN repository_metrics rm ON rm.url = ar.url
+    GROUP BY alg.id
+    ORDER BY alg.name COLLATE NOCASE
+    """,
+    conn,
+)
+
 
 # ---------------------------------------------------------------------------
 # Public benchmarks. Written by build_benchmarks.py from
@@ -900,6 +927,7 @@ _data = dict(
     journal_impact=journal_impact,
     publication_impact=publication_impact,
     repo_metrics=repo_metrics,
+    tool_usage=tool_usage,
     benchmark_results=benchmark_results,
     benchmark_curves=benchmark_curves,
     benchmark_datasets=benchmark_datasets,
@@ -8337,6 +8365,95 @@ lazy_chart("repo_table", () => {
     <div class="chart-scroll">${table}</div>
   </div>`
 })
+```
+
+### Which tools can you run? {#run-a-tool}
+
+```{ojs}
+//| echo: false
+md`What it takes to run each method that has code or a download, read from the
+tool's own README, documentation or vendor page: whether you may use it, how you
+use it, which spectrum files it reads, and whether trained weights come with it.
+${tool_usage_t.length} methods are covered; a blank cell means the tool's
+documentation does not say. "Open source" means an OSI licence; code without a
+licence file is "source available", since without one every right is reserved.
+Each method's page lists the same facts with their sources.`
+```
+
+```{ojs}
+//| echo: false
+tool_usage_t = transpose(tool_usage).map(d => ({
+  ...d,
+  interface: d.interface ?? "",
+  // "other: " marks a format outside the fixed list; the reader needs only the name.
+  input_formats: (d.input_formats ?? "").replaceAll("other: ", ""),
+  platforms: d.platforms ?? "", archived: d.archived === 1,
+}))
+tool_formats = ["mgf", "mzML", "mzXML", "Thermo raw", "Bruker .d", "ms2", "parquet/ipc", "HDF5"]
+tool_availability = ["open source", "source available", "free for academic use",
+                     "free binary", "web service", "commercial", "not available"]
+```
+
+```{ojs}
+//| echo: false
+viewof tool_avail = Inputs.checkbox(tool_availability, {
+  label: "Availability", value: tool_availability.filter(a => a !== "not available")
+})
+```
+
+```{ojs}
+//| echo: false
+viewof tool_reads = Inputs.select(["any format", ...tool_formats], {label: "Reads"})
+```
+
+```{ojs}
+//| echo: false
+viewof tool_needs = Inputs.checkbox(
+  ["weights released", "graphical interface", "not archived"], {label: "Only"})
+```
+
+```{ojs}
+//| echo: false
+tool_rows = tool_usage_t.filter(d =>
+  tool_avail.includes(d.availability)
+  && (tool_reads === "any format" || d.input_formats.split(", ").includes(tool_reads))
+  && (!tool_needs.includes("weights released") || d.weights === "released")
+  && (!tool_needs.includes("graphical interface") || /GUI|web service/.test(d.interface))
+  && (!tool_needs.includes("not archived") || !d.archived))
+```
+
+```{ojs}
+//| echo: false
+{
+  const table = Inputs.table(tool_rows, {
+    columns: ["model", "availability", "interface", "input_formats", "platforms",
+              "gpu", "weights", "last_pushed"],
+    header: {model: "Method", availability: "Availability", interface: "Interface",
+             input_formats: "Reads", platforms: "Runs on", gpu: "GPU",
+             weights: "Weights", last_pushed: "Last push"},
+    format: {
+      model: m => page_link("algorithms", m, m),
+      availability: (a, i, data) => {
+        // An SPDX-style id fits the column; a described licence ("custom
+        // non-commercial ...") is left to the method page, which has room.
+        const lic = data[i].licence
+        return lic && /^[\w.+-]+$/.test(lic) ? `${a} (${lic})` : a
+      },
+      gpu: v => v === "unknown" ? "" : v,
+      weights: v => v === "unknown" || v === "n/a" ? "" : v,
+      last_pushed: (v, i, data) => {
+        const day = v instanceof Date ? v.toISOString().slice(0, 10)
+                  : v ? String(v).slice(0, 10) : ""
+        return data[i].archived ? `${day} (archived)` : day
+      },
+    },
+    sort: "model", rows: 20,
+    width: {model: 140, availability: 190, interface: 170, input_formats: 190,
+            platforms: 130, gpu: 80, weights: 90, last_pushed: 130},
+  })
+  return html`<p class="recent-meta">${tool_rows.length} of ${tool_usage_t.length} methods match.</p>
+    <div class="chart-scroll">${table}</div>`
+}
 ```
 
 ## Patents

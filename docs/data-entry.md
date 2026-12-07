@@ -231,3 +231,52 @@ entities where this catalog records them as departments of a parent (Novo
 Nordisk Foundation under DTU, Science for Life Laboratory under KTH, Academy of
 Mathematics and Systems Science under CAS). Those are correct refusals, not
 failures.
+
+## Running a method
+
+`algorithm_usage` holds what it takes to RUN a method, one row per method
+that has code or a download: whether you may use it (`availability`, with the
+`licence`), how (`interface`), which spectrum files it reads
+(`input_formats`), where (`platforms`), whether it needs a GPU, and whether
+trained weights come with it. It feeds the **Running it** section of the
+method page and the homepage's **Which tools can you run?** table.
+
+**Every value is read from the tool's own pages**: its README, its
+documentation site, or the vendor's product page, never from the paper or
+from memory. `evidence` keeps the URL and a short verbatim quote for each
+field, and the page links those URLs. A field the documentation does not
+state stays `unknown` or empty, and the page leaves it out, so a short table
+is a thinly documented tool rather than a gap to fill by guessing.
+
+The 88 rows of 2026-12-07 cover every algorithm and post-processor with a
+repository (79) and nine without one that can still be run or bought, or
+could once (PEAKS, Novor, pNovo and others). They were read by four agents in
+parallel, each told that a wrong fact is worse than `unknown`, then
+spot-checked. Notes written to the
+curator ("the listed repo returns 404") were rewritten for readers.
+
+The vocabulary, enforced by CHECK constraints where it is closed:
+
+- **`availability`**: `open source` means an OSI licence. Code with no licence
+  file is `source available`, because without a licence every right is
+  reserved, as is code under a non-commercial licence (DeepNovo, NovoRank).
+  `free binary` is a closed download that costs nothing (pNovo 3), `free for
+  academic use` a closed one with that restriction (NovoCRF), `web service`
+  usable only through a site (Novor's novor.cloud), `not available` a method
+  whose code or download no longer exists (π-xNovo, CausalNovo, DiPS).
+- **Two licences, one tool**: InstaNovo's code is Apache-2.0 and its
+  checkpoints CC BY-NC-SA 4.0. The availability and `licence` follow the
+  code; the note says the rest.
+- **README and licence file disagree** (PepNet, PostNovo, DiNovo say "free for
+  academic use" beside an LGPL or GPL file): the licence file is what
+  binds, so they are `open source`, with the conflict in the note.
+- **`input_formats`** lists what a user can hand the tool for PREDICTION,
+  from a fixed list (mgf, mzML, mzXML, Thermo raw, Bruker .d, ms2,
+  parquet/ipc, HDF5), plus `other: ...` for the rest; the pages drop the
+  `other: ` prefix.
+- **`weights`** is outranked by the `checkpoint` table: a checkpoint row is a
+  file someone downloaded, so the page and the table say `released` whatever
+  the documentation claims.
+
+Re-check a row when its repository's README changes materially or a new
+release adds a format; update `checked_on` with it.

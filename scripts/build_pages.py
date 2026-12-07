@@ -283,6 +283,50 @@ def join_sentences(parts: list[str]) -> str:
     return out
 
 
+def usage_lines(u: dict, has_checkpoint: bool) -> list[str]:
+    """The 'Running it' section of a method page, from algorithm_usage.
+
+    Every value was read from the tool's own README, documentation or vendor
+    page, and the section links those pages. A field the documentation does
+    not state is left out rather than guessed, so a short table means a thinly
+    documented tool. A checkpoint row outranks the documented weights field:
+    it is a file someone actually downloaded.
+    """
+    weights = "released" if has_checkpoint else u.get("weights")
+    avail = u["availability"] + (f" ({u['licence']})" if u.get("licence") else "")
+    rows = [("Availability", avail),
+            ("Interface", u.get("interface")),
+            # "other: " is how the table marks a format outside the fixed
+            # list; the reader needs only the format.
+            ("Reads", (u.get("input_formats") or "").replace("other: ", "") or None),
+            ("Runs on", u.get("platforms")),
+            ("GPU", None if u.get("gpu") in (None, "unknown") else u["gpu"]),
+            ("Trained weights", None if weights in (None, "unknown", "n/a") else weights)]
+    L = ["## Running it", "", "| | |", "|---|---|"]
+    L += [f"| {k} | {md_escape(str(v))} |" for k, v in rows if v]
+    L.append("")
+    if u.get("notes"):
+        L += [md_escape(u["notes"]), ""]
+    seen, links = set(), []
+    for e in json.loads(u.get("evidence") or "[]"):
+        url = e.get("url") or ""
+        if url.startswith("http") and url not in seen:
+            seen.add(url)
+            # A GitHub page is named by its repository and file, since five
+            # links all reading "github.com" say nothing; anything else by host.
+            parts = url.split("/")
+            host = re.sub(r"^www\.", "", parts[2])
+            tail = re.sub(r"\.(html?|md|pdf)$", "", next((x for x in reversed(parts[3:]) if x), ""))
+            label = f"{host} ({tail})" if tail else host
+            if host == "github.com" and len(parts) >= 5:
+                label = "/".join(parts[3:5]) + (f" ({parts[-1]})" if len(parts) > 7 and parts[-1] else "")
+            links.append(f"[{md_escape(label)}]({url})")
+    src = ", ".join(links[:5])
+    L += [f"As the tool's own documentation states it, read on {u['checked_on']}"
+          + (f": {src}." if src else "."), ""]
+    return L
+
+
 QUIET_DAYS = 730  # a repository with no push for two years is called quiet
 
 
@@ -1171,6 +1215,8 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
               ", ".join(site.link("authors", a_id, name, from_kind=K)
                         for a_id, name in ctx["authors"]), ""]
 
+    if ctx.get("usage"):
+        L += usage_lines(ctx["usage"], bool(ctx["checkpoints"]))
     if ctx["repos"]:
         L += ["## Code", ""]
         for url in ctx["repos"]:
@@ -2366,6 +2412,11 @@ def load(conn: sqlite3.Connection) -> dict:
                 (r["organisation"] or "assignee not given", r["citing_number"], r["sector"],
                  r["inst_key"], r["priority_date"], r["title"], r["self_citation"]))
 
+    # What it takes to run a method, read from its own documentation; see
+    # usage_lines(). evidence is a JSON list of {field, url, quote}.
+    d["usage"] = {r["algorithm_id"]: dict(r) for r in q(
+        "SELECT * FROM algorithm_usage ORDER BY algorithm_id")}
+
     d["repos"] = defaultdict(list)
     for r in q("SELECT algorithm_id, url FROM algorithm_repository "
                "ORDER BY algorithm_id, sort_order, url"):
@@ -3112,6 +3163,7 @@ def main() -> int:
                 "authors": authors,
                 "has_metrics": any(u in d["metric_urls"] for u in repos),
                 "repo_facts": {u: d["repo_facts"][u] for u in repos if u in d["repo_facts"]},
+                "usage": d["usage"].get(gid),
                 "has_prolific_author": any(a in d["prolific"] for a, _n in authors),
                 "bench": d["bench"].get(gid),
                 "proteobench": d["proteobench"].get(gid),
