@@ -118,6 +118,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
      comment.) -->
 <meta property="og:title" content="Awesome De Novo Peptide Sequencing">
 <meta property="og:description" content="A comprehensive, interactive map of the de novo peptide sequencing field: algorithms, post-processors, downstream applications, and adjacent tools, deep-learning and classical alike.">
+<!-- The picture a shared link shows on LinkedIn, Slack, Bluesky,
+     Mastodon and X: one card for every page, made from denovo.db by
+     scripts/build_og_card.py. An absolute URL, written here rather
+     than through Quarto's open-graph option: that option resolved
+     the path against each page's folder and added a second
+     og:title carrying the site title's Markdown asterisks. Bump
+     the -vN (here, under resources, and in the script) when the
+     picture changes: LinkedIn caches a card by its URL for weeks. -->
+<meta property="og:image" content="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/images/og-card-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Awesome De Novo Peptide Sequencing: an interactive map of the field, with its counts of papers, entries, authors and datasets and a chart of papers per year since 1959.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/">
 <style>
 body.nav-fixed { padding-top: 62px; }
@@ -250,7 +263,7 @@ body.nav-fixed { padding-top: 62px; }
 <div id="ojs-define" class="cell" data-execution_count="2">
 </div>
 <div id="crawler-metadata" class="cell" data-execution_count="3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "creator": [{"@type": "Person", "affiliation": {"@type": "Organization", "name": "InstaDeep"}, "name": "Jeroen Van Goey", "sameAs": "https://orcid.org/0000-0003-4480-5567"}], "dateModified": "2026-12-06", "description": "A comprehensive, curated, and interactive map of the de novo peptide sequencing field: algorithms, post-processors, downstream applications, and adjacent tools, covering both deep-learning and classical approaches. Includes a SQLite database of papers, models, authors, affiliations, and venues, alongside a Quarto-based interactive website with Observable JS visualisations tracking publication impact, journal metrics, and GitHub activity across the field. Currently 1019 papers, 840 methods, 518 datasets and 3887 authors, 1959 to 2026.", "distribution": [{"@type": "DataDownload", "contentUrl": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/raw/main/denovo.db", "encodingFormat": "application/vnd.sqlite3"}, {"@type": "DataDownload", "contentUrl": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/raw/main/denovo.sql", "encodingFormat": "application/sql"}], "identifier": "https://doi.org/10.5281/zenodo.20825736", "isAccessibleForFree": true, "keywords": ["de novo peptide sequencing", "proteomics", "mass spectrometry", "tandem mass spectrometry", "MS/MS", "bioinformatics", "deep learning", "awesome list", "literature database", "curated resource"], "license": "https://creativecommons.org/licenses/by/4.0/", "name": "Awesome De Novo Peptide Sequencing", "sameAs": ["https://github.com/BioGeek/awesome_de_novo_peptide_sequencing", "https://doi.org/10.5281/zenodo.20825736"], "temporalCoverage": "1959/2026", "url": "https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "creator": [{"@type": "Person", "affiliation": {"@type": "Organization", "name": "InstaDeep"}, "name": "Jeroen Van Goey", "sameAs": "https://orcid.org/0000-0003-4480-5567"}], "dateModified": "2026-12-07", "description": "A comprehensive, curated, and interactive map of the de novo peptide sequencing field: algorithms, post-processors, downstream applications, and adjacent tools, covering both deep-learning and classical approaches. Includes a SQLite database of papers, models, authors, affiliations, and venues, alongside a Quarto-based interactive website with Observable JS visualisations tracking publication impact, journal metrics, and GitHub activity across the field. Currently 1019 papers, 840 methods, 518 datasets and 3887 authors, 1959 to 2026.", "distribution": [{"@type": "DataDownload", "contentUrl": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/raw/main/denovo.db", "encodingFormat": "application/vnd.sqlite3"}, {"@type": "DataDownload", "contentUrl": "https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/raw/main/denovo.sql", "encodingFormat": "application/sql"}], "identifier": "https://doi.org/10.5281/zenodo.20825736", "isAccessibleForFree": true, "keywords": ["de novo peptide sequencing", "proteomics", "mass spectrometry", "tandem mass spectrometry", "MS/MS", "bioinformatics", "deep learning", "awesome list", "literature database", "curated resource"], "license": "https://creativecommons.org/licenses/by/4.0/", "name": "Awesome De Novo Peptide Sequencing", "sameAs": ["https://github.com/BioGeek/awesome_de_novo_peptide_sequencing", "https://doi.org/10.5281/zenodo.20825736"], "temporalCoverage": "1959/2026", "url": "https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"}</script>
 <noscript><p>This catalog holds 1019 papers, 840 methods, 518 datasets and 3887 authors, 1959 to 2026. The charts and tables on this page need JavaScript; the same data is in the <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing">GitHub repository</a> as a SQLite database, and every paper, method, author and dataset has its own page.</p></noscript>
 </div>
 <div class="cell">
@@ -2899,7 +2912,7 @@ window._ojs.paths.runtimeToDoc = "../..";
 window._ojs.paths.runtimeToRoot = "../..";
 window._ojs.paths.docToRoot = "";
 window._ojs.selfContained = false;
-await Promise.all([["ojs-module-contents", "ojs-module-contents.1d9ac5ac9162.json"], ["ojs-define", "ojs-define.9dd6b9ec7009.json"]].map(async ([type, file]) => {
+await Promise.all([["ojs-module-contents", "ojs-module-contents.1d9ac5ac9162.json"], ["ojs-define", "ojs-define.7c4257b09389.json"]].map(async ([type, file]) => {
   for (const text of await (await fetch("ojs/" + file)).json()) {
     const el = document.createElement("script"); el.type = type; el.text = text;
     document.body.append(el);
@@ -3314,7 +3327,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 6 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
