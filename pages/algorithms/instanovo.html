@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/instanovo","description":"Knapsack beam search","name":"InstaNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2023-08-30","identifier":"https://doi.org/10.1101/2023.08.30.555055","name":"De novo peptide sequencing with InstaNovo: Accurate, database-free peptide identification for large scale proteomics experiments","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-with-instanovo-accurate-database-free-peptide.html"},{"@type":"ScholarlyArticle","datePublished":"2025-04-01","identifier":"https://doi.org/10.1038/s42256-025-01019-5","name":"InstaNovo enables diffusion-powered de novo peptide sequencing in large-scale proteomics experiments","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-enables-diffusion-powered-de-novo-peptide-sequencing-in-large-scale.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/instanovo","description":"Knapsack beam search","license":"https://spdx.org/licenses/Apache-2.0.html","name":"InstaNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2023-08-30","identifier":"https://doi.org/10.1101/2023.08.30.555055","name":"De novo peptide sequencing with InstaNovo: Accurate, database-free peptide identification for large scale proteomics experiments","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-with-instanovo-accurate-database-free-peptide.html"},{"@type":"ScholarlyArticle","datePublished":"2025-04-01","identifier":"https://doi.org/10.1038/s42256-025-01019-5","name":"InstaNovo enables diffusion-powered de novo peptide sequencing in large-scale proteomics experiments","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-enables-diffusion-powered-de-novo-peptide-sequencing-in-large-scale.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo.html"}</script>
 <p>Knapsack beam search</p>
 <table class="caption-top table">
 <tbody>
@@ -225,10 +225,43 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-19">Authors (19)</h2>
 <p><a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a>, <a href="../authors/oliver-morell.html">Oliver Morell</a>, <a href="../authors/amandla-mabona.html">Amandla Mabona</a>, <a href="../authors/jakob-berg-jespersen.html">Jakob Berg Jespersen</a>, <a href="../authors/wesley-williams.html">Wesley Williams</a>, <a href="../authors/sam-p-b-van-beljouw.html">Sam P. B. van Beljouw</a>, <a href="../authors/marcin-j-skwark.html">Marcin J. Skwark</a>, <a href="../authors/andreas-hougaard-laustsen.html">Andreas Hougaard Laustsen</a>, <a href="../authors/stan-j-j-brouns.html">Stan J. J. Brouns</a>, <a href="../authors/anne-ljungars.html">Anne Ljungars</a>, <a href="../authors/erwin-m-schoof.html">Erwin M. Schoof</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/ulrich-auf-dem-keller.html">Ulrich auf dem Keller</a>, <a href="../authors/karim-beguir.html">Karim Beguir</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/esperanza-rivera-de-torre.html">Esperanza Rivera-de-Torre</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API, web service</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf, mzML, mzXML, parquet/ipc, csv</td>
+</tr>
+<tr class="even">
+<td>Runs on</td>
+<td>Linux, Windows, macOS</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>optional</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Code is Apache-2.0 but the released checkpoints are CC BY-NC-SA 4.0 (non-commercial); the web service is a Hugging Face Space (InstaDeepAI/InstaNovo).</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/instadeepai/instanovo">instadeepai/instanovo</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/tutorials/getting_started.md">instadeepai/instanovo (getting_started.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/notebooks/getting_started_with_instanovo.ipynb">instadeepai/instanovo (getting_started_with_instanovo.ipynb)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/explanation/spectrum_data_frame.md">instadeepai/instanovo (spectrum_data_frame.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/development/setup.md">instadeepai/instanovo (setup.md)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/instadeepai/instanovo" class="uri">https://github.com/instadeepai/instanovo</a></li>
+<li><a href="https://github.com/instadeepai/instanovo" class="uri">https://github.com/instadeepai/instanovo</a> · licence Apache-2.0 · latest release <code>1.2.2</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -13146,7 +13179,7 @@ Peptide AUC
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

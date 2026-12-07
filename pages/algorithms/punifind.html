@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/pFindStudio/pUniFind","description":"Multimodal pre-trained transformer for mass spectra that unifies peptide-spectrum scoring and zero-shot de novo sequencing in a single model. Trained on >100M open-search-derived spectra; reports +60% PSMs over prior de novo methods with 1,300+ modifications supported, and a DL-based QC step that recovers 38.5% additional peptides.","name":"pUniFind","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-06-30","identifier":"https://doi.org/10.48550/arXiv.2507.00087","name":"pUniFind: a unified large pre-trained deep learning model pushing the limit of mass spectra interpretation","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/punifind-a-unified-large-pre-trained-deep-learning-model-pushing-the-limit-of.html"},{"@type":"ScholarlyArticle","datePublished":"2026-05-25","identifier":"https://doi.org/10.1038/s42256-026-01234-8","name":"A large-scale unified deep learning model for peptide mass spectrum interpretation trained on multimodal data","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/a-large-scale-unified-deep-learning-model-for-peptide-mass-spectrum.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/punifind.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/pFindStudio/pUniFind","description":"Multimodal pre-trained transformer for mass spectra that unifies peptide-spectrum scoring and zero-shot de novo sequencing in a single model. Trained on >100M open-search-derived spectra; reports +60% PSMs over prior de novo methods with 1,300+ modifications supported, and a DL-based QC step that recovers 38.5% additional peptides.","license":"https://spdx.org/licenses/Apache-2.0.html","name":"pUniFind","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-06-30","identifier":"https://doi.org/10.48550/arXiv.2507.00087","name":"pUniFind: a unified large pre-trained deep learning model pushing the limit of mass spectra interpretation","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/punifind-a-unified-large-pre-trained-deep-learning-model-pushing-the-limit-of.html"},{"@type":"ScholarlyArticle","datePublished":"2026-05-25","identifier":"https://doi.org/10.1038/s42256-026-01234-8","name":"A large-scale unified deep learning model for peptide mass spectrum interpretation trained on multimodal data","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/a-large-scale-unified-deep-learning-model-for-peptide-mass-spectrum.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/punifind.html"}</script>
 <p>Multimodal pre-trained transformer for mass spectra that unifies peptide-spectrum scoring and zero-shot de novo sequencing in a single model. Trained on &gt;100M open-search-derived spectra; reports +60% PSMs over prior de novo methods with 1,300+ modifications supported, and a DL-based QC step that recovers 38.5% additional peptides.</p>
 <table class="caption-top table">
 <tbody>
@@ -225,10 +225,43 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-15">Authors (15)</h2>
 <p><a href="../authors/jiale-zhao.html">Jiale Zhao</a>, <a href="../authors/pengzhi-mao.html">Pengzhi Mao</a>, <a href="../authors/kaifei-wang.html">Kaifei Wang</a>, <a href="../authors/yiming-li.html">Yiming Li</a>, <a href="../authors/yaping-peng.html">Yaping Peng</a>, <a href="../authors/ranfei-chen.html">Ranfei Chen</a>, <a href="../authors/shuqi-lu.html">Shuqi Lu</a>, <a href="../authors/xiaohong-ji.html">Xiaohong Ji</a>, <a href="../authors/jiaxiang-ding.html">Jiaxiang Ding</a>, <a href="../authors/xin-zhang.html">Xin Zhang</a>, <a href="../authors/yucheng-liao.html">Yucheng Liao</a>, <a href="../authors/weinan-e.html">Weinan E</a>, <a href="../authors/weijie-zhang.html">Weijie Zhang</a>, <a href="../authors/han-wen.html">Han Wen</a>, <a href="../authors/hao-chi.html">Hao Chi</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, desktop GUI, web service</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf</td>
+</tr>
+<tr class="even">
+<td>Runs on</td>
+<td>Linux, Windows</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>required</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Expects pFind-generated MGFs (raw/.d converted by pFind; MSConvert MGFs need the shipped mgf_processor.py); Linux CLI is labelled a preview, users without a GPU are pointed to the paid Bohrium web app; a separate checkpoint handles timsTOF data.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/pFindStudio/pUniFind/blob/main/LICENSE">pFindStudio/pUniFind (LICENSE)</a>, <a href="https://github.com/pFindStudio/pUniFind/blob/main/User_guide.md">pFindStudio/pUniFind (User_guide.md)</a>, <a href="https://github.com/pFindStudio/pUniFind">pFindStudio/pUniFind</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/pFindStudio/pUniFind" class="uri">https://github.com/pFindStudio/pUniFind</a></li>
+<li><a href="https://github.com/pFindStudio/pUniFind" class="uri">https://github.com/pFindStudio/pUniFind</a> · licence Apache-2.0 · latest release <code>pUniFind_v0.2</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -696,7 +729,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

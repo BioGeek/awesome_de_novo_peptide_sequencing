@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/Noble-Lab/casanovo-tl","description":"Foundation model for tandem-MS proteomics: pre-trained the Casanovo spectrum encoder on 30M labelled spectra from MassIVE-KB, then reused the encoder off-the-shelf for downstream tasks (de novo sequencing, spectrum quality, chimericity, phosphorylation, glycosylation prediction). Successor in spirit to Casanovo v1/v2/v5. The peer-reviewed version (MCP 2026) names the framework CasanovoTL.","name":"Casanovo Foundation","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-05-16","identifier":"https://doi.org/10.48550/arXiv.2505.10848","name":"Foundation model for mass spectrometry proteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/foundation-model-for-mass-spectrometry-proteomics.html"},{"@type":"ScholarlyArticle","datePublished":"2026-10-01","identifier":"https://doi.org/10.1016/j.mcpro.2026.101673","name":"Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/casanovo-foundation.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/Noble-Lab/casanovo-tl","description":"Foundation model for tandem-MS proteomics: pre-trained the Casanovo spectrum encoder on 30M labelled spectra from MassIVE-KB, then reused the encoder off-the-shelf for downstream tasks (de novo sequencing, spectrum quality, chimericity, phosphorylation, glycosylation prediction). Successor in spirit to Casanovo v1/v2/v5. The peer-reviewed version (MCP 2026) names the framework CasanovoTL.","license":"https://spdx.org/licenses/Apache-2.0.html","name":"Casanovo Foundation","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-05-16","identifier":"https://doi.org/10.48550/arXiv.2505.10848","name":"Foundation model for mass spectrometry proteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/foundation-model-for-mass-spectrometry-proteomics.html"},{"@type":"ScholarlyArticle","datePublished":"2026-10-01","identifier":"https://doi.org/10.1016/j.mcpro.2026.101673","name":"Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/casanovo-foundation.html"}</script>
 <p>Foundation model for tandem-MS proteomics: pre-trained the Casanovo spectrum encoder on 30M labelled spectra from MassIVE-KB, then reused the encoder off-the-shelf for downstream tasks (de novo sequencing, spectrum quality, chimericity, phosphorylation, glycosylation prediction). Successor in spirit to Casanovo v1/v2/v5. The peer-reviewed version (MCP 2026) names the framework CasanovoTL.</p>
 <table class="caption-top table">
 <tbody>
@@ -229,10 +229,39 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-8">Authors (8)</h2>
 <p><a href="../authors/justin-sanders.html">Justin Sanders</a>, <a href="../authors/melih-yilmaz.html">Melih Yilmaz</a>, <a href="../authors/jacob-h-russell.html">Jacob H. Russell</a>, <a href="../authors/wout-bittremieux.html">Wout Bittremieux</a>, <a href="../authors/william-e-fondrie.html">William E. Fondrie</a>, <a href="../authors/nicholas-m-riley.html">Nicholas M. Riley</a>, <a href="../authors/sewoong-oh.html">Sewoong Oh</a>, <a href="../authors/william-stafford-noble.html">William Stafford Noble</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf</td>
+</tr>
+<tr class="even">
+<td>GPU</td>
+<td>optional</td>
+</tr>
+<tr class="odd">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>A forked Casanovo used to produce spectrum embeddings for downstream tasks rather than a de novo sequencing release; checkpoints are on Google Drive.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/Noble-Lab/casanovo-tl">Noble-Lab/casanovo-tl</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/Noble-Lab/casanovo-tl" class="uri">https://github.com/Noble-Lab/casanovo-tl</a></li>
+<li><a href="https://github.com/Noble-Lab/casanovo-tl" class="uri">https://github.com/Noble-Lab/casanovo-tl</a> · licence Apache-2.0</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -712,7 +741,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

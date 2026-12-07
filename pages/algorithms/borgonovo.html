@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/statisticalbiotechnology/borgonovo","description":"Reference-free protein sequencer: multi-protease digestion tiles a protein with overlapping peptides, and the redundant de novo reads are assembled into a per-residue consensus by substitution-tolerant alignment and per-column voting. Re-decoding each spectrum under a prior from its consensus position raises amino-acid accuracy. Wraps Casanovo by default but is backend-agnostic.","name":"borgonovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-08-13","identifier":"https://doi.org/10.64898/2026.08.13.744110","name":"Reference-free protein sequencing by consensus assembly of redundant de novo peptide reads","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/reference-free-protein-sequencing-by-consensus-assembly-of-redundant-de-novo.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/borgonovo.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/statisticalbiotechnology/borgonovo","description":"Reference-free protein sequencer: multi-protease digestion tiles a protein with overlapping peptides, and the redundant de novo reads are assembled into a per-residue consensus by substitution-tolerant alignment and per-column voting. Re-decoding each spectrum under a prior from its consensus position raises amino-acid accuracy. Wraps Casanovo by default but is backend-agnostic.","license":"https://spdx.org/licenses/Apache-2.0.html","name":"borgonovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-08-13","identifier":"https://doi.org/10.64898/2026.08.13.744110","name":"Reference-free protein sequencing by consensus assembly of redundant de novo peptide reads","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/reference-free-protein-sequencing-by-consensus-assembly-of-redundant-de-novo.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/borgonovo.html"}</script>
 <p>Reference-free protein sequencer: multi-protease digestion tiles a protein with overlapping peptides, and the redundant de novo reads are assembled into a per-residue consensus by substitution-tolerant alignment and per-column voting. Re-decoding each spectrum under a prior from its consensus position raises amino-acid accuracy. Wraps Casanovo by default but is backend-agnostic.</p>
 <table class="caption-top table">
 <tbody>
@@ -224,10 +224,35 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-6">Authors (6)</h2>
 <p><a href="../authors/alfred-nilsson.html">Alfred Nilsson</a>, <a href="../authors/emil-sporre.html">Emil Sporre</a>, <a href="../authors/douwe-schulte.html">Douwe Schulte</a>, <a href="../authors/joost-snijder.html">Joost Snijder</a>, <a href="../authors/fredrik-edfors.html">Fredrik Edfors</a>, <a href="../authors/lukas-kall.html">Lukas Käll</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mzML, mzXML, mgf</td>
+</tr>
+<tr class="even">
+<td>GPU</td>
+<td>required</td>
+</tr>
+</tbody>
+</table>
+<p>Builds on Casanovo (must be importable) and uses any Casanovo checkpoint rather than its own weights; the assembly stage is CPU-only, but the manuscript’s primary Pairwise Attention backend is not public.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/statisticalbiotechnology/borgonovo">statisticalbiotechnology/borgonovo</a>, <a href="https://github.com/statisticalbiotechnology/borgonovo/blob/main/borgonovo/cli.py">statisticalbiotechnology/borgonovo (cli.py)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/statisticalbiotechnology/borgonovo" class="uri">https://github.com/statisticalbiotechnology/borgonovo</a></li>
+<li><a href="https://github.com/statisticalbiotechnology/borgonovo" class="uri">https://github.com/statisticalbiotechnology/borgonovo</a> · licence Apache-2.0 · latest release <code>panel30-configs-frozen</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -663,7 +688,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

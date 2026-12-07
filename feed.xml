@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Awesome De Novo Peptide Sequencing: papers added</title>
+  <subtitle>Papers newly added to the catalog of the de novo peptide sequencing field, newest first.</subtitle>
+  <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"/>
+  <updated>2026-12-07T00:00:00Z</updated>
+  <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
+  <rights>CC BY 4.0</rights>
+  <entry>
+    <title>Directed peptide fragmentation enables de novo sequencing for biotypization of complex proteomes</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/directed-peptide-fragmentation-enables-de-novo-sequencing-for-biotypization-of.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/directed-peptide-fragmentation-enables-de-novo-sequencing-for-biotypization-of.html</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <author><name>Renata Biba, Mihaela Pravica, Lucija Vujević et al.</name></author>
+    <category term="Processed meat species markers"/>
+    <summary>20th Central and Eastern European Proteomic Conference (CEEPC 2026), Book of Abstracts, 2026-06-15, abstract. Describes Processed meat species markers. De novo peptide sequencing is a powerful method for protein identification that does not rely on sequence databases, allowing the analysis of novel proteins, sequence variations, and organisms not represented in existing proteome databases. However, its wider use is constrained by incomplete and ambiguous fragment ion series produced during tandem mass spectrometry, which reduces sequence readout and confidence in peptide assignment. These limitations are especially significant for biotypization tasks, such as species identification in mixed or processed samples. To overcome this, we…</summary>
+  </entry>
+  <entry>
+    <title>An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <author><name>Denis V. Petrovskiy, Kirill S. Nikolsky, Liudmila I. Kulikova et al.</name></author>
+    <category term="PowerNovo2"/>
+    <summary>Proceedings of the International Conference "Mathematical Biology and Bioinformatics", 2026-11-28, peer-reviewed. Describes PowerNovo2. An ablation study of the architecture of the developed non-autoregressive PowerNovo2 model revealed that its high performance is due to the integrated action of all key architectural components, including the knapsack algorithm, the assumption of a normal latent space distribution, and controlled latent noise regularization. Removing or modifying any of these components of the developed model architecture results in a significant decrease in prediction accuracy, confirming their synergistic role in ensuring stable and accurate peptide sequencing. PowerNovo2 combines generative flow and…</summary>
+  </entry>
+  <entry>
+    <title>Deep Learning for De Novo Peptide Sequencing: Decoding Paradigms, Evidence Utilization, and PTM-Aware Inference</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/deep-learning-for-de-novo-peptide-sequencing-decoding-paradigms-evidence.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/deep-learning-for-de-novo-peptide-sequencing-decoding-paradigms-evidence.html</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <author><name>Yifei Shen</name></author>
+    <category term="Deep learning de novo sequencing review (Shen 2026)"/>
+    <summary>Computers and Artificial Intelligence, 2026-12-03, peer-reviewed. Describes Deep learning de novo sequencing review (Shen 2026). De novo peptide sequencing is a core technology in proteomics that infers peptide sequences directly from tandem mass spectrometry (MS/MS) spectra, and plays an indispensable role in a broad spectrum of contexts, ranging from new protein discovery and post-translational modification characterization to large-scale proteomics profiling. In 2017, DeepNovo pioneered the application of deep learning in this field. In 2022, Casanovo established the Transformer architecture, after which the field entered a period of rapid technological iteration, giving rise to diverse decoding paradigms including…</summary>
+  </entry>
+  <entry>
+    <title>Heat-stable peptide markers for bovine heart, kidney, liver, lung, and spleen for authenticity testing of minced beef products</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/heat-stable-peptide-markers-for-bovine-heart-kidney-liver-lung-and-spleen-for.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/heat-stable-peptide-markers-for-bovine-heart-kidney-liver-lung-and-spleen-for.html</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>Thomas Braunersreuther, Dagmar A. Brüggemann, Andreas Römpp et al.</name></author>
+    <category term="Bovine offal peptide markers"/>
+    <category term="PEAKS"/>
+    <summary>Food Chemistry, 2025-10-01, peer-reviewed. Describes Bovine offal peptide markers. Uses PEAKS. Due to the high market value of beef, the beef supply chain is susceptible to economically motivated food fraud. Focusing on the particular risk of offal as an adulterant, a bottom-up proteomics approach was used to identify tryptic, heat-stable peptide markers for the detection, identification, and differentiation of bovine offal in minced beef products. The workflow, which included extensive selectivity testing to rule out cross-selectivities with meat of six other meat-producing animal species (chicken, goat, horse, pig, sheep, turkey) as well as 25 other food ingredients, resulted in the…</summary>
+  </entry>
+  <entry>
+    <title>Simultaneous LC-MS/MS detection of multiple animal protein sources in vegan and vegetarian meat analogues</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/simultaneous-lc-ms-ms-detection-of-multiple-animal-protein-sources-in-vegan-and.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/simultaneous-lc-ms-ms-detection-of-multiple-animal-protein-sources-in-vegan-and.html</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>Lukas Häfner, Wolfgang Jira, Jens Brockmeyer et al.</name></author>
+    <category term="Animal protein markers in meat analogues"/>
+    <category term="PEAKS"/>
+    <summary>Food Chemistry: X, 2026-11-27, peer-reviewed. Describes Animal protein markers in meat analogues. Uses PEAKS. Vegan and vegetarian meat analogues may be contaminated or adulterated with animal-derived proteins. Therefore, an LC-MS/MS method was developed for the simultaneous detection of meat, blood plasma, collagen, milk, and egg to ensure product authenticity. Two marker peptides each were identified for the detection of porcine and bovine blood plasma (including milk); chicken and turkey blood plasma; porcine, bovine, and fish collagen; as well as the differentiation between bovine blood plasma and milk. Together with two marker peptides each for meat, porcine blood plasma, milk, and egg sourced…</summary>
+  </entry>
+  <entry>
+    <title>Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html</id>
+    <published>2026-11-29T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <author><name>Michael Dammann, Bhavya Krishnan, Sander Willems et al.</name></author>
+    <category term="Casanovo"/>
+    <category term="Casanovo-tims"/>
+    <category term="InstaNovo"/>
+    <category term="InstaNovo+"/>
+    <category term="π-PrimeNovo"/>
+    <summary>bioRxiv, 2026-11-28, preprint. Describes Casanovo, Casanovo-tims. Uses InstaNovo, InstaNovo+, π-PrimeNovo. Deep learning has substantially advanced de novo peptide sequencing, yet most models have been developed using Orbitrap mass spectra, limiting their ability to recover peptide sequence information from other mass spectrometry platforms. Here, we demonstrate how instrument-specific learning can overcome this limitation by introducing Casanovotims, a transformer-based model trained on nearly seven million peptide-spectrum matches from trapped ion mobility-time-of-flight (timsTOF) mass spectrometry data. On a held-out timsTOF benchmark, Casanovotims substantially outperforms existing…</summary>
+  </entry>
+  <entry>
+    <title>Temperature Scaling as a Free Lunch for De Novo Peptide Sequencing: Further Gains from Training-Free Candidate Rescoring</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequencing-further.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/temperature-scaling-as-a-free-lunch-for-de-novo-peptide-sequencing-further.html</id>
+    <published>2026-11-29T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <author><name>Peng Xiong, Yining Wang, Ruidi Zhang et al.</name></author>
+    <category term="FragR"/>
+    <category term="Casanovo"/>
+    <category term="ContraNovo"/>
+    <category term="InstaNovo"/>
+    <summary>bioRxiv, 2026-11-28, preprint. Describes FragR. Uses Casanovo, ContraNovo, InstaNovo. De novo peptide sequencing infers peptide sequences directly from tandem mass spectra without relying on a reference database, enabling the identification of peptides absent from reference collections. Autoregressive models commonly decode with beam search and return the candidate with the highest model score. We first show that decoding temperature constitutes a free lunch for this pipeline: raising the decoding temperature alone improves top-1 peptide recall of Casanovo, InstaNovo, and ContraNovo by 0.5-1.0 percentage points without retraining, changes to model weights, or additional…</summary>
+  </entry>
+  <entry>
+    <title>NovoTax: sample-specific database construction for prokaryotic mass spectrometry-based proteomics</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/novotax-sample-specific-database-construction-for-prokaryotic-mass-spectrometry.html</id>
+    <published>2026-11-29T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <author><name>Dennis Svedberg, André Mateus</name></author>
+    <category term="NovoTax"/>
+    <category term="Cascadia"/>
+    <category term="XuanjiNovo"/>
+    <summary>Bioinformatics, 2026-11-24, peer-reviewed. Describes NovoTax. Uses Cascadia, XuanjiNovo. Summary Traditional mass spectrometry-based proteomics typically requires prior knowledge of sample composition to match spectra to peptides. Here, we introduce a pipeline (NovoTax) to identify well matching prokaryotic proteomes directly from bottom-up proteomics data. The approach combines peptide sequencing tools with an optimized implementation of peptide searching against an extensive proteome database. On a benchmark dataset of species isolates, we identified the reported species and strain neighborhood in the majority of cases and showed that in discordant cases NovoTax databases…</summary>
+  </entry>
+  <entry>
+    <title>Unveiling the proteomic complexity of Poecilotheria regalis venom</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/unveiling-the-proteomic-complexity-of-poecilotheria-regalis-venom.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/unveiling-the-proteomic-complexity-of-poecilotheria-regalis-venom.html</id>
+    <published>2026-11-26T00:00:00Z</published>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <author><name>Michell García-García, Lorena Hernández-Orihuela, Antonio Romo-Mancillas et al.</name></author>
+    <category term="Poecilotheria regalis venom proteomics"/>
+    <summary>Toxicon, 2026-11-01, peer-reviewed. Describes Poecilotheria regalis venom proteomics. Tarantula bites are usually considered low risk, but Poecilotheria envenomation can cause more severe clinical effects, and there is currently no specific treatment or antivenom available. In Mexico, a 31-year-old male bitten by P. regalis was treated with Aracmyn Plus®, a monovalent anti-Latrodectus mactans fabotherapeutic, resolving most symptoms except muscle cramps and suggesting possible cross-immunoreactivity. Subsequent studies showed that Aracmyn Plus® and Alacramyn® (polyvalent anti-Centruroides fabotherapeutic) recognize high-molecular-weight components of P. regalis venom and…</summary>
+  </entry>
+  <entry>
+    <title>MSConsensus: A Hundred-Million-Scale, Batch-Effect–Suppressed Dataset and Benchmark for Proteomics Machine Learning</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/msconsensus-a-hundred-million-scale-batch-effect-suppressed-dataset-and.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/msconsensus-a-hundred-million-scale-batch-effect-suppressed-dataset-and.html</id>
+    <published>2026-11-26T00:00:00Z</published>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <author><name>Christopher Grams, Yu Gao, Chang Liu et al.</name></author>
+    <category term="MSConsensus"/>
+    <category term="Casanovo"/>
+    <category term="InstaNovo"/>
+    <category term="MS2PIP"/>
+    <category term="Prosit"/>
+    <summary>NeurIPS 2026, 2026-12-06, ML conference. Describes MSConsensus. Uses Casanovo, InstaNovo, MS2PIP, Prosit. Computational proteomics has been growing rapidly in recent years, and the rapid growth of machine learning, especially of data size, brings new challenges: (i) noisy mass-spectrometry (MS) data with per-instrument batch effects, (ii) slow data loading from XML-based and text-based file formats, and (iii) a fragmented and inconsistent evaluation landscape that complicates cross-study comparisons. Here we try to address some aspects of these challenges with MSConsensus, a hundred-million-scale, multi-task dataset and benchmark distilled from more than 1 petabyte of publicly available mass…</summary>
+  </entry>
+  <entry>
+    <title>Mass-spectrometric determination of the amino acid sequences in peptides isolated from protein silk fibroin of Bombyx mori</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/mass-spectrometric-determination-of-the-amino-acid-sequences-in-peptides.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/mass-spectrometric-determination-of-the-amino-acid-sequences-in-peptides.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Alexander J. Geddes, G. N. Graham, Howard R. Morris et al.</name></author>
+    <category term="Mass spectrometric sequencing of permethylated peptides (Morris, 1969)"/>
+    <summary>Biochemical Journal, 1969-10-01, peer-reviewed. Describes Mass spectrometric sequencing of permethylated peptides (Morris, 1969).</summary>
+  </entry>
+  <entry>
+    <title>Some problems associated with the amino acid-sequence analysis of proteins by mass spectrometry</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/some-problems-associated-with-the-amino-acid-sequence-analysis-of-proteins-by.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/some-problems-associated-with-the-amino-acid-sequence-analysis-of-proteins-by.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Howard R. Morris, Alexander J. Geddes, G. N. Graham</name></author>
+    <category term="Mass spectrometric sequencing of permethylated peptides (Morris, 1969)"/>
+    <summary>Biochemical Journal, 1969-03-01, abstract. Describes Mass spectrometric sequencing of permethylated peptides (Morris, 1969).</summary>
+  </entry>
+  <entry>
+    <title>Computer Interpretation of High Resolution Mass Spectra</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/computer-interpretation-of-high-resolution-mass-spectra.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/computer-interpretation-of-high-resolution-mass-spectra.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>M. Barber, P. Powers, M. J. Wallington et al.</name></author>
+    <category term="Computer interpretation of high-resolution mass spectra (Barber, 1966)"/>
+    <summary>Nature, 1966-11-19, peer-reviewed. Describes Computer interpretation of high-resolution mass spectra (Barber, 1966).</summary>
+  </entry>
+  <entry>
+    <title>Automatic amino-acid-sequence determination in peptides</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/automatic-amino-acid-sequence-determination-in-peptides.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/automatic-amino-acid-sequence-determination-in-peptides.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Martin Senn, Fred W. McLafferty</name></author>
+    <category term="Automatic peptide sequencing (Senn and McLafferty, 1966)"/>
+    <summary>Biochemical and Biophysical Research Communications, 1966-05-01, peer-reviewed. Describes Automatic peptide sequencing (Senn and McLafferty, 1966).</summary>
+  </entry>
+  <entry>
+    <title>Determination of the Amino Acid Sequence in Oligopeptides by Computer Interpretation of Their High-Resolution Mass Spectra</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/determination-of-the-amino-acid-sequence-in-oligopeptides-by-computer.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/determination-of-the-amino-acid-sequence-in-oligopeptides-by-computer.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Klaus Biemann, C. Cone, B. R. Webster et al.</name></author>
+    <category term="Computer-aided peptide sequencing (Biemann, 1966)"/>
+    <summary>Journal of the American Chemical Society, 1966-12-01, peer-reviewed. Describes Computer-aided peptide sequencing (Biemann, 1966).</summary>
+  </entry>
+  <entry>
+    <title>Computer-Aided Interpretation of High-Resolution Mass Spectra. II. Amino Acid Sequence of Peptides</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/computer-aided-interpretation-of-high-resolution-mass-spectra-ii-amino-acid.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/computer-aided-interpretation-of-high-resolution-mass-spectra-ii-amino-acid.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Klaus Biemann, C. Cone, B. R. Webster</name></author>
+    <category term="Computer-aided peptide sequencing (Biemann, 1966)"/>
+    <summary>Journal of the American Chemical Society, 1966-06-01, peer-reviewed. Describes Computer-aided peptide sequencing (Biemann, 1966).</summary>
+  </entry>
+  <entry>
+    <title>Application of Mass Spectrometry to Structure Problems. I. Amino Acid Sequence in Peptides</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/application-of-mass-spectrometry-to-structure-problems-i-amino-acid-sequence-in.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/application-of-mass-spectrometry-to-structure-problems-i-amino-acid-sequence-in.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Klaus Biemann, F. Gapp, Josef Seibl</name></author>
+    <category term="Mass spectrometric peptide sequencing (Biemann, 1959)"/>
+    <summary>Journal of the American Chemical Society, 1959-05-01, peer-reviewed. Describes Mass spectrometric peptide sequencing (Biemann, 1959).</summary>
+  </entry>
+  <entry>
+    <title>MASSPEC: A computer program for complete sequence analysis of large proteins from mass spectrometry data of a single sample</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/masspec-a-computer-program-for-complete-sequence-analysis-of-large-proteins.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/masspec-a-computer-program-for-complete-sequence-analysis-of-large-proteins.html</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <author><name>Margaret O. Dayhoff, Richard V. Eck</name></author>
+    <category term="MASSPEC"/>
+    <summary>Computers in Biology and Medicine, 1970-08-01, peer-reviewed. Describes MASSPEC. A new method is suggested here for determining the amino acid sequence of proteins from the mass spectrum of a single solution. A computer simulation of the reconstruction of the sequence from ideal mass-spectrometer data is presented. The method requires first the random fragmentation of a protein, as by partial acid hydrolysis. Volatile derivatives of the fragments, still mixed together, must next be made. The mass measurements are performed on the mixture of volatile derivatives. All the required chemical treatments would be simple and of such nature that the whole analysis, beginning with…</summary>
+  </entry>
+  <entry>
+    <title>EncNovo: De Novo Peptide Sequencing With an Encoder-Only Architectures</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/encnovo-de-novo-peptide-sequencing-with-an-encoder-only-architectures.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/encnovo-de-novo-peptide-sequencing-with-an-encoder-only-architectures.html</id>
+    <published>2026-11-22T00:00:00Z</published>
+    <updated>2026-11-22T00:00:00Z</updated>
+    <author><name>Xinglong Zhu, Zejiang Chen, Zihao Huang et al.</name></author>
+    <category term="EncNovo"/>
+    <summary>Rapid Communications in Mass Spectrometry, 2026-11-16, peer-reviewed. Describes EncNovo. Rationale De novo peptide sequencing enables interpretation of tandem mass spectrometry (MS/MS) data without relying on sequence databases and is valuable for analyzing proteins from unknown species. However, existing Transformer-based approaches may not fully exploit interactions among precursor information, spectral features, and sequence prediction tokens, potentially limiting sequencing performance. Methods We developed EncNovo, a nonautoregressive de novo peptide sequencing model based on a BERT-inspired encoder-only Transformer architecture. Precursor attributes, spectral peaks, and…</summary>
+  </entry>
+  <entry>
+    <title>SemiNovo: Learning Beyond Search-Identified Spectra for De Novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/seminovo-learning-beyond-search-identified-spectra-for-de-novo-peptide.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/seminovo-learning-beyond-search-identified-spectra-for-de-novo-peptide.html</id>
+    <published>2026-11-18T00:00:00Z</published>
+    <updated>2026-11-18T00:00:00Z</updated>
+    <author><name>Pan Liu, Dongxin Lyu, Yusen Tan et al.</name></author>
+    <category term="SemiNovo"/>
+    <summary>arXiv, 2026-11-16, preprint. Describes SemiNovo. Sensitive peptide identification is fundamental to protein characterization and novel protein discovery, for which de novo peptide sequencing (DNPS) from tandem mass spectra provides an important database-independent approach. Although deep learning has substantially advanced de novo sequencing, existing models are predominantly trained on high-confidence peptide-spectrum matches obtained through database search. This search-conditioned supervision excludes a large fraction of unidentified spectra, creating a distribution mismatch between the selectively labeled training data and the complete…</summary>
+  </entry>
+  <entry>
+    <title>Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/casanovo-tmt-deep-learning-based-de-novo-sequencing-of-tmtpro-labeled-peptides.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/casanovo-tmt-deep-learning-based-de-novo-sequencing-of-tmtpro-labeled-peptides.html</id>
+    <published>2026-11-18T00:00:00Z</published>
+    <updated>2026-11-18T00:00:00Z</updated>
+    <author><name>Han Byeol Kim, Kwang-eun Kim</name></author>
+    <category term="Casanovo-TMT"/>
+    <summary>bioRxiv, 2026-11-17, preprint. Describes Casanovo-TMT. De novo peptide sequencing reads peptides directly from tandem mass spectra, but none of the released deep learning models can sequence peptides labeled with isobaric tags such as TMTpro, which are widely used for multiplexed quantitative proteomics. We extended the residue vocabulary of Casanovo with TMTpro tags and phosphorylation, fine-tuned it on 21 million spectra from our laboratory, most of them TMTpro-labeled, and re-ranked the candidates in the beam by their agreement with the measured precursor mass. The resulting model, Casanovo-TMT, predicted the exact peptidoform for 84.7% of the…</summary>
+  </entry>
+  <entry>
+    <title>‘De novo’ sequencing by mass spectrometry and confirmation by chemical synthesis</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-by-mass-spectrometry-and-confirmation-by-chemical-synthesis.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-by-mass-spectrometry-and-confirmation-by-chemical-synthesis.html</id>
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <author><name>Konkallu Hanumae Gowd, Sudarslal Sadasivan Nair, Jayaseelan B. Franklin et al.</name></author>
+    <category term="Conus araneosus chi-conotoxin Ar1312"/>
+    <summary>Proceedings of the 10th ISMAS Symposium, 2006-09-01, peer-reviewed. Describes Conus araneosus chi-conotoxin Ar1312. ‘De novo’ peptide sequencing of natural peptides using mass spectrometry is becoming increasingly accessible. The peptide sequence is deduced from the mass spectrum through an iterative process by recognizing fragment ions corresponding to the b and y-series. The mass difference between the adjacent ions in each series gives the cleavage mass of the amino acid residue that is lost, leading to the sequence of peptide. Ambiguity in sequencing arise from the presence of isobaric residue masses (leucine, isoleucine, hydroxyproline, lysine and glutamine) and also from presence of residue pairs…</summary>
+  </entry>
+  <entry>
+    <title>A novel 13 residue acyclic peptide from the marine snail, Conus monile, targets potassium channels</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/a-novel-13-residue-acyclic-peptide-from-the-marine-snail-conus-monile-targets.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/a-novel-13-residue-acyclic-peptide-from-the-marine-snail-conus-monile-targets.html</id>
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <author><name>Sudarslal Sadasivan Nair, Govindaswamy Singaravadivelan, Palanisamy Ramasamy et al.</name></author>
+    <category term="Conus monile acyclic peptide Mo1659"/>
+    <summary>Biochemical and Biophysical Research Communications, 2004-05-01, peer-reviewed. Describes Conus monile acyclic peptide Mo1659. A novel 13-residue peptide Mo1659 has been isolated from the venom of a vermivorous cone snail, Conus monile. HPLC fractions of the venom extract yielded an intense UV absorbing fraction with a mass of 1659Da. De novo sequencing using both matrix assisted laser desorption and ionization and electrospray MS/MS methods together with analysis of proteolytic fragments successfully yielded the amino acid sequence, FHGGSWYRFPWGY-NH(2). This was further confirmed by comparison with the chemically synthesized peptide and by conventional Edman sequencing. Mo1659 has an unusual sequence with a…</summary>
+  </entry>
+  <entry>
+    <title>π-SPECFormer: A Mass Spectrometry-based Foundation Model for Decoding the Dark Proteome</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-specformer-a-mass-spectrometry-based-foundation-model-for-decoding-the-dark.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-specformer-a-mass-spectrometry-based-foundation-model-for-decoding-the-dark.html</id>
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <author><name>Tianze Ling, Tao Liu, Fan Xu et al.</name></author>
+    <category term="π-SPECFormer"/>
+    <summary>bioRxiv, 2026-11-09, preprint. Describes π-SPECFormer. In mass-spectrometry-based proteomics, a substantial proportion of acquired spectra remain unidentified, concealing a vast reservoir of biological variations commonly termed the "dark proteome", potentially obscuring sequence mutations, non-canonical peptides and post-translational modifications. Existing deep-learning methods largely rely on supervised training with peptide-spectrum matches (PSMs), limiting their ability to learn from the much larger pool of unannotated spectra. Here we introduce π-SPECFormer, a mass-spectrometry foundation model pre-trained on 291 million spectra through a…</summary>
+  </entry>
+  <entry>
+    <title>CasanovoGUI: A Cross-Platform Desktop Application for Deep Learning-Based De Novo Peptide Sequencing with Casanovo</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/casanovogui-a-cross-platform-desktop-application-for-deep-learning-based-de.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/casanovogui-a-cross-platform-desktop-application-for-deep-learning-based-de.html</id>
+    <published>2026-11-07T00:00:00Z</published>
+    <updated>2026-11-07T00:00:00Z</updated>
+    <author><name>Bo Wen, Kai Li, Michael Riffle et al.</name></author>
+    <category term="CasanovoGUI"/>
+    <category term="Casanovo"/>
+    <summary>Journal of Proteome Research, 2026-11-06, peer-reviewed. Describes CasanovoGUI. Uses Casanovo. De novo peptide sequencing detects peptides directly from tandem mass spectra without a protein sequence database, and deep learning has substantially advanced its performance. Casanovo, one such widely used model, is distributed as a Python command-line program. Consequently, installation, GPU and dependency configuration, and manual parametrization can be challenging for many bench scientists and are a recurring source of errors. Interpreting and validating the resulting predictions poses a further challenge. We present CasanovoGUI, an open-source Java-based desktop application that makes…</summary>
+  </entry>
+  <entry>
+    <title>NovoCRF: Globally Normalized De Novo Peptide Sequencing on a Prefix-Mass Lattice</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/novocrf-globally-normalized-de-novo-peptide-sequencing-on-a-prefix-mass-lattice.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/novocrf-globally-normalized-de-novo-peptide-sequencing-on-a-prefix-mass-lattice.html</id>
+    <published>2026-11-04T00:00:00Z</published>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <author><name>Rui Qiao, Lei Xin, Baozhen Shan</name></author>
+    <category term="NovoCRF"/>
+    <summary>arXiv, 2026-11-03, preprint. Describes NovoCRF. De novo peptide sequencing has moved from dynamic programming over hand-designed or generative scores to large transformers that learn the task end to end. We present NovoCRF, a conditional random field (CRF) whose states are prefix masses, so that its paths are exactly the peptides within +/-0.06 Da of the precursor mass. A small network scores each edge from physics-derived ion-match features and is trained with its scores globally normalized over all mass-feasible peptides. To our knowledge, NovoCRF is the first de novo method trained with exact normalization over all mass-feasible…</summary>
+  </entry>
+  <entry>
+    <title>Limitations of de novo peptide sequencing in resolving sequence ambiguity</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/limitations-of-de-novo-peptide-sequencing-in-resolving-sequence-ambiguity.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/limitations-of-de-novo-peptide-sequencing-in-resolving-sequence-ambiguity.html</id>
+    <published>2026-11-04T00:00:00Z</published>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <author><name>Sam van Puyenbroeck, Denis Beslic, Tomi Suomi et al.</name></author>
+    <category term="De novo sequence-ambiguity benchmark"/>
+    <summary>Nature Methods, 2026-11-03, peer-reviewed. Describes De novo sequence-ambiguity benchmark. De novo peptide sequencing enables peptide identification from fragmentation spectra without relying on sequence databases. However, incomplete spectra create ambiguity, making unambiguous identification challenging. Recent deep learning advances have produced numerous de novo models that predict sequences and refine peptide-spectrum matches under such conditions. Yet, their relative strengths, weaknesses and ability to handle spectrum ambiguity remain unclear. Here we benchmark eight state-of-the-art models on three publicly available proteomics datasets, comparing performance using…</summary>
+  </entry>
+  <entry>
+    <title>PepPr: De Novo peptide sequencing with peptide priors</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peppr-de-novo-peptide-sequencing-with-peptide-priors.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peppr-de-novo-peptide-sequencing-with-peptide-priors.html</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <author><name>Samuel Khan, Daniela Klaproth-Andrade, Yanik Bruns et al.</name></author>
+    <category term="PepPr"/>
+    <category term="Casanovo"/>
+    <category term="ContraNovo"/>
+    <summary>bioRxiv, 2026-10-28, preprint. Describes PepPr. Uses Casanovo, ContraNovo. Mass spectrometry-based peptide sequencing underpins proteomics. Database search confines to predefined candidates, whereas de novo peptide sequencing (DNPS) struggles with incomplete spectra. Existing hybrid methods use databases only for post hoc correction or retrieve previously identified spectra to guide decoding. We instead combine DNPS with a peptide prior: a language model fitted to a reference proteome, tolerating variants yet uncertain on strongly divergent sequences. Relative to prior-free DNPS, our implementation, PepPr, improved reference peptide identification and improved…</summary>
+  </entry>
+  <entry>
+    <title>Uncovering hidden members and functions of the soil microbiome using de novo metaproteomics</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/uncovering-hidden-members-and-functions-of-the-soil-microbiome-using-preprint.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/uncovering-hidden-members-and-functions-of-the-soil-microbiome-using-preprint.html</id>
+    <published>2026-10-27T00:00:00Z</published>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <author><name>Joon-Yong Lee, Hugh D. Mitchell, Meagan C. Burnet et al.</name></author>
+    <category term="Kaiko"/>
+    <summary>bioRxiv, 2020-11-16, preprint. Describes Kaiko. Metaproteomics has been increasingly utilized for high-throughput molecular characterization in complex environments and has been demonstrated to provide insights into microbial composition and functional roles in soil systems. Despite its potential for the study of microbiomes, significant challenges remain in data analysis, including the creation of a sample-specific protein sequence database as the taxonomic composition of soil is often unknown. Almost all metaproteome analysis tools require this database and their accuracy and sensitivity suffer when the database is incomplete or contains…</summary>
+  </entry>
+  <entry>
+    <title>Proteomics of natural bacterial isolates powered by deep learning-based de novo identification</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/proteomics-of-natural-bacterial-isolates-powered-by-deep-learning-based-de-novo.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/proteomics-of-natural-bacterial-isolates-powered-by-deep-learning-based-de-novo.html</id>
+    <published>2026-10-27T00:00:00Z</published>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <author><name>Joon-Yong Lee, Hugh D. Mitchell, Meagan C. Burnet et al.</name></author>
+    <category term="Kaiko"/>
+    <summary>bioRxiv, 2018-09-27, preprint. Describes Kaiko. Metaproteomics has been increasingly utilized for high-throughput molecular characterization in complex environments and has been demonstrated to provide insights into microbial composition and functional roles in soil systems. Despite its potential for the study of microbiomes, significant challenges remain in data analysis, including the creation of a sample-specific protein sequence database as the taxonomic composition of soil is often unknown. Almost all metaproteome analysis tools require this database and their accuracy and sensitivity suffer when the database is incomplete or contains…</summary>
+  </entry>
+  <entry>
+    <title>Beyond Best Guesses: A Multi-Level Confidence Assessment Framework for De Novo Peptide Sequencing Results</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/beyond-best-guesses-a-multi-level-confidence-assessment-framework-for-de-novo.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/beyond-best-guesses-a-multi-level-confidence-assessment-framework-for-de-novo.html</id>
+    <published>2026-10-26T00:00:00Z</published>
+    <updated>2026-10-26T00:00:00Z</updated>
+    <author><name>Cemil Can Saylan, Armin Suleymaniniya, Mathias Wilhelm</name></author>
+    <category term="Peptide similarity alignment"/>
+    <category term="Casanovo"/>
+    <category term="Prosit"/>
+    <summary>HUPO 2026 World Congress, 2026-09-29, presentation. Describes Peptide similarity alignment. Uses Casanovo, Prosit.</summary>
+  </entry>
+  <entry>
+    <title>PeptidomicsDB: a unified resource of endogenous peptidomes for peptide discovery and functional exploration across species and biological contexts</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peptidomicsdb-a-unified-resource-of-endogenous-peptidomes-for-peptide-discovery.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peptidomicsdb-a-unified-resource-of-endogenous-peptidomes-for-peptide-discovery.html</id>
+    <published>2026-10-25T00:00:00Z</published>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <author><name>Fengyuan Yang, Yichen Guo, Peiqi Luo et al.</name></author>
+    <category term="PeptidomicsDB"/>
+    <category term="DeepNovo Peptidome"/>
+    <category term="PEAKS"/>
+    <category term="SPIDER"/>
+    <summary>Nucleic Acids Research, 2026-10-23, peer-reviewed. Describes PeptidomicsDB. Uses DeepNovo Peptidome, PEAKS, SPIDER. Endogenous peptides represent a rich source of bioactive molecules that regulate diverse physiological processes and offer opportunities for functional discovery. Mass spectrometry-based peptidomics enables their systematic characterization, yet public datasets remain fragmented and are often processed using heterogeneous tools and parameters, limiting peptide-level retrieval, cross-study exploration, and data reuse. We developed PeptidomicsDB (freely accessible at http://www.inbirg.com/ppd/), a unified resource based on the standardized reanalysis of 151 public peptidomics projects…</summary>
+  </entry>
+  <entry>
+    <title>pXg: Comprehensive and Reliable Identification of MHC-I Antigens Using De Novo Peptide Sequencing and Immunotranscriptomic Datasets</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pxg-comprehensive-and-reliable-identification-of-mhc-i-antigens-using-de-novo.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pxg-comprehensive-and-reliable-identification-of-mhc-i-antigens-using-de-novo.html</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Seunghyuk Choi, Shanji Zhang, Eunok Paek</name></author>
+    <category term="pXg"/>
+    <category term="Casanovo"/>
+    <summary>Methods in Molecular Biology, 2026-10-16, peer-reviewed. Describes pXg. Uses Casanovo. De novo peptide sequencing enables the identification of a broad repertoire of major histocompatibility complex class I-associated peptides, providing a valuable source of potential immunotherapeutic targets in cancer. Nevertheless, its practical utility remains limited by the absence of robust methods for confidently determining peptide-spectrum matches and interpreting their proteogenomic information. This chapter presents the pXg workflow, designed to comprehensively and reliably identify peptides derived from de novo sequencing in mass spectrometry-based immunopeptidomics, integrated with…</summary>
+  </entry>
+  <entry>
+    <title>ScopeNovo: a De Novo Peptide Sequencing Method Using Spectrum-Spectrum Similarity to Refine the Prediction Accuracy</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/scopenovo-a-de-novo-peptide-sequencing-method-using-spectrum-spectrum.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/scopenovo-a-de-novo-peptide-sequencing-method-using-spectrum-spectrum.html</id>
+    <published>2026-10-16T00:00:00Z</published>
+    <updated>2026-10-16T00:00:00Z</updated>
+    <author><name>Zhi Song, Zejian Ding, Lusheng Wang</name></author>
+    <category term="ScopeNovo"/>
+    <category term="Prosit"/>
+    <category term="π-PrimeNovo"/>
+    <summary>Bioinformatics, 2026-10-15, peer-reviewed. Describes ScopeNovo. Uses Prosit, π-PrimeNovo. Motivation De novo peptide sequencing from tandem mass spectra is essential for characterizing unknown proteins, identifying novel post-translational modifications, and analyzing samples without reference databases. While recent deep learning models have improved the predicted peptide accuracy, they typically select the predicted peptide sequence based solely on sequence-level decoding scores. Very often, high scores are assigned to peptides without the direct support from the observed mass spectrum. Results We present ScopeNovo, a de novo peptide sequencing method that improves predicted…</summary>
+  </entry>
+  <entry>
+    <title>MassNet: billion-scale AI-ready mass spectral corpus empowering scalable deep learning in proteomics</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/massnet-billion-scale-ai-ready-mass-spectral-corpus-empowering-scalable-deep.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/massnet-billion-scale-ai-ready-mass-spectral-corpus-empowering-scalable-deep.html</id>
+    <published>2026-10-15T00:00:00Z</published>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <author><name>Jun A, Xiang Zhang, Xiaofan Zhang et al.</name></author>
+    <category term="XuanjiNovo"/>
+    <summary>Nature Methods, 2026-10-14, peer-reviewed. Describes XuanjiNovo. Here we present MassNet, inspired by large-scale data corpora of text and images; MassNet is an artificial intelligence (AI)-ready data corpus for mass spectrometry (MS)-based proteomics. The corpus contains 1.5 billion tandem MS spectra from high-quality data-dependent acquisition (DDA) MS data across 35 species. Approximately 1.7 million peptide precursors are from human samples. We further present an AI-ready DDA data format called Mass Spectrometry DDA Tensor (MSDT) for compact and standardized storage, curation and reuse of data from multiple sources, which can be optionally converted to…</summary>
+  </entry>
+  <entry>
+    <title>Updated MS²PIP web server supports cutting-edge proteomics applications</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/updated-ms2pip-web-server-supports-cutting-edge-proteomics-applications.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/updated-ms2pip-web-server-supports-cutting-edge-proteomics-applications.html</id>
+    <published>2026-10-15T00:00:00Z</published>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <author><name>Arthur Declercq, Robbin Bouwmeester, Cristina Chiva et al.</name></author>
+    <category term="MS2PIP"/>
+    <summary>Nucleic Acids Research, 2023-07-05, peer-reviewed. Describes MS2PIP. Interest in the use of machine learning for peptide fragmentation spectrum prediction has been strongly on the rise over the past years, especially for applications in challenging proteomics identification workflows such as immunopeptidomics and the full-proteome identification of data independent acquisition spectra. Since its inception, the MS²PIP peptide spectrum predictor has been widely used for various downstream applications, mostly thanks to its accuracy, ease-of-use, and broad applicability. We here present a thoroughly updated version of the MS²PIP web server, which includes new and…</summary>
+  </entry>
+  <entry>
+    <title>Updated MS²PIP web server delivers fast and accurate MS² peak intensity prediction for multiple fragmentation methods, instruments and labeling techniques</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/updated-ms2pip-web-server-delivers-fast-and-accurate-ms2-peak-intensity.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/updated-ms2pip-web-server-delivers-fast-and-accurate-ms2-peak-intensity.html</id>
+    <published>2026-10-15T00:00:00Z</published>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <author><name>Ralf Gabriels, Lennart Martens, Sven Degroeve</name></author>
+    <category term="MS2PIP"/>
+    <summary>Nucleic Acids Research, 2019-07-02, peer-reviewed. Describes MS2PIP. MS²PIP is a data-driven tool that accurately predicts peak intensities for a given peptide's fragmentation mass spectrum. Since the release of the MS²PIP web server in 2015, we have brought significant updates to both the tool and the web server. In addition to the original models for CID and HCD fragmentation, we have added specialized models for the TripleTOF 5600+ mass spectrometer, for TMT-labeled peptides, for iTRAQ-labeled peptides, and for iTRAQ-labeled phosphopeptides. Because the fragmentation pattern is heavily altered in each of these cases, these additional models greatly improve…</summary>
+  </entry>
+  <entry>
+    <title>Proteomic profiling of Camelus dromedarius blood leukocytes using protein sequence database searches and de novo peptide sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/proteomic-profiling-of-camelus-dromedarius-blood-leukocytes-using-protein.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/proteomic-profiling-of-camelus-dromedarius-blood-leukocytes-using-protein.html</id>
+    <published>2026-10-12T00:00:00Z</published>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <author><name>Wafa Al-Mamari, Samir Al Bulushi, Rokeya S. Rekha et al.</name></author>
+    <category term="Camel leukocyte peptidome"/>
+    <category term="PEAKS"/>
+    <summary>Journal of King Saud University – Science, 2026-10-08, peer-reviewed. Describes Camel leukocyte peptidome. Uses PEAKS. There is a lack of studies on the crude leukocyte proteome of camels. Therefore, we hypothesized that camel leukocytes could be a source of bioactive peptides that have not been studied before. Here, we present the first comprehensive proteomic analysis of dromedary camel crude leukocyte-derived polypeptides (CLDP) using both protein sequence database searches (PSD) and de novo peptide sequencing (DPS) to improve peptide identification and coverage. The crude protein was extracted and analyzed by LC-MS/MS, followed by identification of protein and peptide sequences through PSD and DPS. PSD…</summary>
+  </entry>
+  <entry>
+    <title>FastaLake selects compact metaproteomic databases from large sequence reservoirs by de novo peptide lookup</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/fastalake-selects-compact-metaproteomic-databases-from-large-sequence.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/fastalake-selects-compact-metaproteomic-databases-from-large-sequence.html</id>
+    <published>2026-10-12T00:00:00Z</published>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <author><name>Peter V. Treit, Florian A. Rosenberger, Philip Hartout et al.</name></author>
+    <category term="FastaLake"/>
+    <summary>bioRxiv, 2026-10-11, preprint. Describes FastaLake. Metaproteomics analyses require protein sequence databases, yet the microbial proteins present in complex communities are not known in advance. Searching reference catalogs containing hundreds of millions of candidate sequences reduces identification sensitivity, while generating sample-specific databases through metagenomic sequencing adds time and cost. We introduce FastaLake, a computational workflow that uses full-length de novo peptide predictions by AlphaNovo to retrieve complete proteins from broad sequence resources and selects compact databases for conventional searching. In a…</summary>
+  </entry>
+  <entry>
+    <title>Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html</id>
+    <published>2026-10-12T00:00:00Z</published>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <author><name>Justin Sanders, Melih Yilmaz, Jacob H. Russell et al.</name></author>
+    <category term="Casanovo Foundation"/>
+    <summary>Molecular &amp; Cellular Proteomics, 2026-10-01, peer-reviewed. Describes Casanovo Foundation. Mass spectrometry is the dominant technology in the field of proteomics, enabling high-throughput analysis of the protein content of complex biological samples. Due to the complexity of the instrumentation and resulting data, sophisticated computational methods are required for the processing and interpretation of acquired mass spectra. Machine learning has shown great promise to improve the analysis of mass spectrometry data, with numerous purpose-built methods for improving specific steps in the data acquisition and analysis pipeline reaching widespread adoption. Each of these tasks rely on…</summary>
+  </entry>
+  <entry>
+    <title>Analysis of skin derived peptides from the Cuyaba Dwarf Frog Physalaemus nattereri by off-line LC MALDI MS/MS</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/analysis-of-skin-derived-peptides-from-the-cuyaba-dwarf-frog-physalaemus.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/analysis-of-skin-derived-peptides-from-the-cuyaba-dwarf-frog-physalaemus.html</id>
+    <published>2026-10-10T00:00:00Z</published>
+    <updated>2026-10-10T00:00:00Z</updated>
+    <author><name>Mariana S. Castro, Osmindo Rodrigues Pires Júnior, Wagner Fontes et al.</name></author>
+    <category term="Physalaemus nattereri skin peptides"/>
+    <category term="PEAKS"/>
+    <summary>International Journal of Mass Spectrometry, 2017-05-01, peer-reviewed. Describes Physalaemus nattereri skin peptides. Uses PEAKS. We have investigated the potential for analysis of the complex peptide mixtures secreted from frog skin using off-line LC-MALDI MS/MS. Since only limited information about the sequence of such peptides is available, de novo sequencing followed by Blast search was needed. An automated workflow has been applied based on automated collection of the chromatographic fractions on the MALDI target followed by automated recording of the MS/MS spectra of the 10 most intense peaks in each fraction. The MS/MS spectra were submitted to de novo sequencing by the Peaks software and searched for potential…</summary>
+  </entry>
+  <entry>
+    <title>An integrated De novo sequencing and virtual screening strategy for the discovery of low-abundance natural peptides with potential bioactivities from Asini Corii Colla</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-integrated-de-novo-sequencing-and-virtual-screening-strategy-for-the.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-integrated-de-novo-sequencing-and-virtual-screening-strategy-for-the.html</id>
+    <published>2026-10-10T00:00:00Z</published>
+    <updated>2026-10-10T00:00:00Z</updated>
+    <author><name>Han Zhang, Xiwang Li, Siqi Wang et al.</name></author>
+    <category term="Asini Corii Colla bioactive peptides"/>
+    <category term="PEAKS"/>
+    <summary>Journal of Chromatography B, 2026-10-01, peer-reviewed. Describes Asini Corii Colla bioactive peptides. Uses PEAKS. Purpose Natural bioactive peptides in animal-derived traditional medicines are characterized by their low abundance and high biological activity and have attracted increasing attention from researchers in recent years. However, the effective discovery of these peptides remains challenging due to several factors, including limited protein database coverage, relatively low accuracy of protein identification, and difficulties in obtaining individual peptide monomers. In this study, using Asini Corii Colla (ACC) as the research vehicle, we aimed to establish an integrated analytical strategy for…</summary>
+  </entry>
+  <entry>
+    <title>dIon: Fragmentation-Based Invariance for Self-Supervised Learning of Tandem Mass Spectra</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html</id>
+    <published>2026-10-08T00:00:00Z</published>
+    <updated>2026-10-08T00:00:00Z</updated>
+    <author><name>Alfred Nilsson, Joel Lapin, Samuel H. Payne et al.</name></author>
+    <category term="dIon"/>
+    <summary>arXiv, 2026-10-05, preprint. Describes dIon. We introduce a novel invariance for peptide tandem mass spectrometry data, unlocking self-supervised representation learning that improves de novo sequencing of peptides. This invariance exploits the physical relationship between precursor properties (mass and charge) and fragment-ion evidence, without requiring peptide sequence labels. We introduce dIon, which adapts the DINO framework with two latent prediction tasks, both recovering a clean teacher representation: one from a spectrum mixture, using the precursor as a selection query, and one from a partial spectrum with the precursor…</summary>
+  </entry>
+  <entry>
+    <title>Characterization of the First Conotoxin from Conus ateralbus, a Vermivorous Cone Snail from the Cabo Verde Archipelago</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/characterization-of-the-first-conotoxin-from-conus-ateralbus-a-vermivorous-cone.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/characterization-of-the-first-conotoxin-from-conus-ateralbus-a-vermivorous-cone.html</id>
+    <published>2026-10-08T00:00:00Z</published>
+    <updated>2026-10-08T00:00:00Z</updated>
+    <author><name>Jorge L. B. Neves, Julita S. Imperial, David Morgenstern et al.</name></author>
+    <category term="Conus ateralbus conotoxin AtVIA"/>
+    <category term="Manual MS/MS de novo interpretation"/>
+    <summary>Marine Drugs, 2019-07-24, peer-reviewed. Describes Conus ateralbus conotoxin AtVIA. Uses Manual MS/MS de novo interpretation. Conus ateralbus is a cone snail endemic to the west side of the island of Sal, in the Cabo Verde Archipelago off West Africa. We describe the isolation and characterization of the first bioactive peptide from the venom of this species. This 30AA venom peptide is named conotoxin AtVIA (δ-conotoxin-like). An excitatory activity was manifested by the peptide on a majority of mouse lumbar dorsal root ganglion neurons. An analog of AtVIA with conservative changes on three amino acid residues at the C-terminal region was synthesized and this analog produced an identical effect on the mouse neurons.…</summary>
+  </entry>
+  <entry>
+    <title>Bidirectional Representations Augmented Autoregressive Biological Sequence Generation</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/bidirectional-representations-augmented-autoregressive-biological-sequence.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/bidirectional-representations-augmented-autoregressive-biological-sequence.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Xiang Zhang, Jiaqi Wei, Zijie Qiu et al.</name></author>
+    <category term="CrossNovo"/>
+    <summary>NeurIPS 2025, 2025-12-02, ML conference. Describes CrossNovo. Autoregressive (AR) models, common in sequence generation, are limited in many biological tasks like de novo peptide sequencing and protein modeling by their unidirectional nature, failing to capture crucial global bidirectional token dependencies. Non-Autoregressive (NAR) models offer holistic, bidirectional representations but face challenges with generative coherence and scalability. To transcend this, we propose a hybrid framework enhancing AR generation by dynamically integrating rich contextual information from non-autoregressive mechanisms. Our approach couples a shared input encoder…</summary>
+  </entry>
+  <entry>
+    <title>Universal Biological Sequence Reranking for Improved De Novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/universal-biological-sequence-reranking-for-improved-de-novo-peptide-sequencing.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/universal-biological-sequence-reranking-for-improved-de-novo-peptide-sequencing.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Zijie Qiu, Jiaqi Wei, Xiang Zhang et al.</name></author>
+    <category term="ByNovo"/>
+    <category term="RankNovo"/>
+    <summary>ICML 2025, 2025-07-13, ML conference. Describes ByNovo, RankNovo. De novo peptide sequencing is a critical task in proteomics. However, the performance of current deep learning-based methods is limited by the inherent complexity of mass spectrometry data and the heterogeneous distribution of noise signals, leading to data-specific biases. We present RankNovo, the first deep reranking framework that enhances de novo peptide sequencing by leveraging the complementary strengths of multiple sequencing models. RankNovo employs a list-wise reranking approach, modeling candidate peptides as multiple sequence alignments and utilizing axial attention to extract…</summary>
+  </entry>
+  <entry>
+    <title>Cinerascetins, New Peptides fromHypsiboas cinerascens: MALDI LIFT-TOF-MS/MSde novoSequence and Imaging Analysis</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/cinerascetins-new-peptides-fromhypsiboas-cinerascens-maldi-lift-tof-ms-msde.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/cinerascetins-new-peptides-fromhypsiboas-cinerascens-maldi-lift-tof-ms-msde.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Richardson A. Almeida, Marcelo Gordo, Felipe M. A. da Silva et al.</name></author>
+    <category term="Hypsiboas cinerascens cinerascetins"/>
+    <category term="Manual MS/MS de novo interpretation"/>
+    <summary>Journal of the Brazilian Chemical Society, 2015-08-28, peer-reviewed. Describes Hypsiboas cinerascens cinerascetins. Uses Manual MS/MS de novo interpretation. The continuous search for antimicrobial candidates pushes the pursuit of compounds in the most diverse organisms. Amphibians are known as a prolific source of antibacterial peptides. Based on the rich biodiversity of the Amazon region the unexplored green-tree frog (Hypsiboas cinerascens) was studied for its skin secretion peptide content. Chromatographic separations and established tandem mass spectrometry (MS/MS) methods were used for sequencing the primary structures of the purified compounds. De novo sequencing lead to the identification of five new peptides related to hylaseptin P1…</summary>
+  </entry>
+  <entry>
+    <title>De novo sequencing and peptide characterization via ultraviolet photodissociation mass spectrometry</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-and-peptide-characterization-via-ultraviolet.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-and-peptide-characterization-via-ultraviolet.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Scott A. Robotham</name></author>
+    <category term="UVnovo"/>
+    <summary>2015-01-01, thesis. Describes UVnovo. Although in silico database search methods remain more popular for shotgun proteomics methods, de novo sequencing offers the ability to identify proteins lacking sequenced genomes and ones with subtle splice variants or truncations. Ultraviolet photodissociation (UVPD) of peptides derivatized by selective attachment of a chromophore at the N-terminus generated characteristic series of y ions. The UVPD spectra of the chromophore-labelled peptides were simplified and thus amenable to de novo sequencing. E.coli lysates were modified by the use of carbamylation and the attachment of a UV…</summary>
+  </entry>
+  <entry>
+    <title>Isotopic Differentiation Protocol, a Selective Extraction of C- and N-Terminal Ions in ESI-Ms/Ms De Novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/isotopic-differentiation-protocol-a-selective-extraction-of-c-and-n-terminal.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/isotopic-differentiation-protocol-a-selective-extraction-of-c-and-n-terminal.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Mako Fujii</name></author>
+    <category term="Isotopic differentiation protocol (IDP)"/>
+    <summary>Natural Products Chemistry &amp; Research, 2015-01-31, peer-reviewed. Describes Isotopic differentiation protocol (IDP). Simple and selective extraction method of C- and N-terminal ions in ESI-MS/MS analyses, named isotopic differentiation protocol (IDP), was developed. It takes advantage of the mass-difference between the isotopologues after methyl and deuterated methyl ester formations at the C-terminal carboxylic acid or acetamide and deuterated acetamide formations at the N-terminal amines. This method distinguishes the N-terminal and C-terminal ions in principle to facilitate the de novo peptide sequencing. An application with non-ribosomal depsipeptide plipastatin revealed that a pair of the peptide and…</summary>
+  </entry>
+  <entry>
+    <title>De novo sequencing of disulphide rich peptides using tandem mass spectrometry</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-of-disulphide-rich-peptides-using-tandem-mass-spectrometry.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-of-disulphide-rich-peptides-using-tandem-mass-spectrometry.html</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <author><name>Regasa Chala</name></author>
+    <category term="De novo sequencing of disulphide-rich peptides (Oslo thesis)"/>
+    <category term="PEAKS"/>
+    <summary>2015-05-13, thesis. Describes De novo sequencing of disulphide-rich peptides (Oslo thesis). Uses PEAKS. Peptide based drugs have been shown to have better target selectivity and thereby better safety profile than many small molecule drug candidates. This led many researchers and drug companies to show an increasing interest toward bioactive peptides. Developing an effective analytical method for peptide /protein structural identification is a cornerstone to meet this expanding area of research in this field. \nDe novo sequencing is a method of peptide structural identification without using peptide databases. Compared to the other de novo sequencing methods, mass spectrometric peptide sequence…</summary>
+  </entry>
+</feed>

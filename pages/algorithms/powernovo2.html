@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/protdb/PowerNovo2","description":"Non-autoregressive generative-flow-based de novo sequencer: successor to PowerNovo v1, designed to skip the cascading-error problem of autoregressive transformers while running 4-5x faster. Published in PLOS Computational Biology, May 2026.","name":"PowerNovo2","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-05-20","identifier":"https://doi.org/10.1371/journal.pcbi.1014298","name":"PowerNovo2: A generative flow-based approach to non-autoregressive de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/powernovo2.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/protdb/PowerNovo2","description":"Non-autoregressive generative-flow-based de novo sequencer: successor to PowerNovo v1, designed to skip the cascading-error problem of autoregressive transformers while running 4-5x faster. Published in PLOS Computational Biology, May 2026.","license":"https://spdx.org/licenses/MIT.html","name":"PowerNovo2","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-05-20","identifier":"https://doi.org/10.1371/journal.pcbi.1014298","name":"PowerNovo2: A generative flow-based approach to non-autoregressive de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html"},{"@type":"ScholarlyArticle","datePublished":"2026-11-28","identifier":"https://doi.org/10.17537/icmbb26.54","name":"An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/powernovo2.html"}</script>
 <p>Non-autoregressive generative-flow-based de novo sequencer: successor to PowerNovo v1, designed to skip the cascading-error problem of autoregressive transformers while running 4-5x faster. Published in PLOS Computational Biology, May 2026.</p>
 <table class="caption-top table">
 <tbody>
@@ -214,20 +214,46 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="paper-describing-it" class="level2">
-<h2 class="anchored" data-anchor-id="paper-describing-it">Paper describing it</h2>
+<section id="papers-describing-it-2" class="level2">
+<h2 class="anchored" data-anchor-id="papers-describing-it-2">Papers describing it (2)</h2>
 <ul>
 <li><a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">PowerNovo2: A generative flow-based approach to non-autoregressive de novo peptide sequencing</a> (2026, PLOS Computational Biology, peer-reviewed)</li>
+<li><a href="../publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html">An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing</a> (2026, Proceedings of the International Conference “Mathematical Biology and Bioinformatics”, peer-reviewed)</li>
 </ul>
 </section>
 <section id="authors-8" class="level2">
 <h2 class="anchored" data-anchor-id="authors-8">Authors (8)</h2>
 <p><a href="../authors/denis-v-petrovskiy.html">Denis V. Petrovskiy</a>, <a href="../authors/kirill-s-nikolsky.html">Kirill S. Nikolsky</a>, <a href="../authors/vladimir-r-rudnev.html">Vladimir R. Rudnev</a>, <a href="../authors/liudmila-i-kulikova.html">Liudmila I. Kulikova</a>, <a href="../authors/tatiana-v-butkova.html">Tatiana V. Butkova</a>, <a href="../authors/kristina-a-malsagova.html">Kristina A. Malsagova</a>, <a href="../authors/arthur-t-kopylov.html">Arthur T. Kopylov</a>, <a href="../authors/anna-l-kaysheva.html">Anna L. Kaysheva</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (MIT)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>pip install powernovo2; the README’s import path powernovo2.run does not exist (run_inference is in powernovo2/denovo.py); the optional ALPS assembler needs Java.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/protdb/PowerNovo2">protdb/PowerNovo2</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/protdb/PowerNovo2" class="uri">https://github.com/protdb/PowerNovo2</a></li>
+<li><a href="https://github.com/protdb/PowerNovo2" class="uri">https://github.com/protdb/PowerNovo2</a> · licence MIT</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -237,21 +263,21 @@ ul.task-list li input[type="checkbox"] {
 <section id="trained-on" class="level3">
 <h3 class="anchored" data-anchor-id="trained-on">Trained on</h3>
 <ul>
-<li><a href="../datasets/massive-kb.html">MassIVE-KB</a> <small>(v2)</small></li>
+<li><a href="../datasets/massive-kb.html">MassIVE-KB</a> <small>(v2)</small> <small>· <a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">2026 peer-reviewed</a></small></li>
 </ul>
 </section>
 <section id="evaluated-on" class="level3">
 <h3 class="anchored" data-anchor-id="evaluated-on">Evaluated on</h3>
 <ul>
-<li><a href="../datasets/nist-peptide-tandem-mass-spectral-libraries.html">NIST peptide tandem mass spectral libraries</a> <small>(version not stated)</small></li>
-<li><a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a> <small>(version not stated)</small></li>
-<li><a href="../datasets/novoboard-a-comprehensive-framework-for-evaluating-the-false-discovery-rate-and.html">NovoBoard: a comprehensive framework for evaluating the false discovery rate and accuracy of de novo peptide sequencing</a> <small>(as deposited)</small></li>
+<li><a href="../datasets/nist-peptide-tandem-mass-spectral-libraries.html">NIST peptide tandem mass spectral libraries</a> <small>(version not stated)</small> <small>· <a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">2026 peer-reviewed</a></small></li>
+<li><a href="../datasets/nine-species-benchmark.html">Nine-species benchmark</a> <small>(version not stated)</small> <small>· <a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">2026 peer-reviewed</a></small></li>
+<li><a href="../datasets/novoboard-a-comprehensive-framework-for-evaluating-the-false-discovery-rate-and.html">NovoBoard: a comprehensive framework for evaluating the false discovery rate and accuracy of de novo peptide sequencing</a> <small>(as deposited)</small> <small>· <a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">2026 peer-reviewed</a></small></li>
 </ul>
 </section>
 <section id="deposited" class="level3">
 <h3 class="anchored" data-anchor-id="deposited">Deposited</h3>
 <ul>
-<li><a href="../datasets/powernovo2-comparison-data.html">PowerNovo2 Comparison data</a> <small>(as deposited)</small></li>
+<li><a href="../datasets/powernovo2-comparison-data.html">PowerNovo2 Comparison data</a> <small>(as deposited)</small> <small>· <a href="../publications/powernovo2-a-generative-flow-based-approach-to-non-autoregressive-de-novo.html">2026 peer-reviewed</a></small></li>
 </ul>
 </section>
 </section>
@@ -682,7 +708,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

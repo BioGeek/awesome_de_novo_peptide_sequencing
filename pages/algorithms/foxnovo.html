@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/fennomix/fennomix.novo","description":"Non-autoregressive de novo sequencer specialised for HLA-I immunopeptides. Uses dual-token m/z encoding (integer + decimal vocabularies, ~4k tokens instead of ~3M fine-grained bins) in the spectrum encoder, then dynamic-programming top-K decoding over the NAR probability matrix to enforce exact precursor-mass constraints. Reaches >90% peptide accuracy at ~2,800 spectra/s, over 100x faster than the beam-search baseline, and was used to re-analyse 168M spectra from 4,423 raw files in 18 h on one...","name":"FoxNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-08-03","identifier":"https://doi.org/10.65215/LTSpreprints.2026.08.02.000299","name":"Accurate and ultra-fast de novo HLA-I immunopeptide sequencing with FoxNovo","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/accurate-and-ultra-fast-de-novo-hla-i-immunopeptide-sequencing-with-foxnovo.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/foxnovo.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/fennomix/fennomix.novo","description":"Non-autoregressive de novo sequencer specialised for HLA-I immunopeptides. Uses dual-token m/z encoding (integer + decimal vocabularies, ~4k tokens instead of ~3M fine-grained bins) in the spectrum encoder, then dynamic-programming top-K decoding over the NAR probability matrix to enforce exact precursor-mass constraints. Reaches >90% peptide accuracy at ~2,800 spectra/s, over 100x faster than the beam-search baseline, and was used to re-analyse 168M spectra from 4,423 raw files in 18 h on one...","license":"https://spdx.org/licenses/Apache-2.0.html","name":"FoxNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-08-03","identifier":"https://doi.org/10.65215/LTSpreprints.2026.08.02.000299","name":"Accurate and ultra-fast de novo HLA-I immunopeptide sequencing with FoxNovo","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/accurate-and-ultra-fast-de-novo-hla-i-immunopeptide-sequencing-with-foxnovo.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/foxnovo.html"}</script>
 <p>Non-autoregressive de novo sequencer specialised for HLA-I immunopeptides. Uses dual-token m/z encoding (integer + decimal vocabularies, ~4k tokens instead of ~3M fine-grained bins) in the spectrum encoder, then dynamic-programming top-K decoding over the NAR probability matrix to enforce exact precursor-mass constraints. Reaches &gt;90% peptide accuracy at ~2,800 spectra/s, over 100x faster than the beam-search baseline, and was used to re-analyse 168M spectra from 4,423 raw files in 18 h on one GPU, recovering 41 of 42 targeted-MS-validated non-canonical peptides.</p>
 <table class="caption-top table">
 <tbody>
@@ -224,10 +224,39 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-5">Authors (5)</h2>
 <p><a href="../authors/ze-xuan-chen.html">Ze-Xuan Chen</a>, <a href="../authors/chang-rong-you.html">Chang-Rong You</a>, <a href="../authors/ching-tarn.html">Ching Tarn</a>, <a href="../authors/xie-xuan-zhou.html">Xie-Xuan Zhou</a>, <a href="../authors/wen-feng-zeng.html">Wen-Feng Zeng</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>HDF5, mgf, mzML, Thermo raw</td>
+</tr>
+<tr class="even">
+<td>GPU</td>
+<td>optional</td>
+</tr>
+<tr class="odd">
+<td>Trained weights</td>
+<td>not released</td>
+</tr>
+</tbody>
+</table>
+<p>Native input is HDF5; mgf/mzML/raw are converted on the fly (raw needs AlphaRaw/.NET); the HLA-I checkpoint is gated behind a registration form rather than openly downloadable.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/fennomix/fennomix.novo">fennomix/fennomix.novo</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/fennomix/fennomix.novo" class="uri">https://github.com/fennomix/fennomix.novo</a></li>
+<li><a href="https://github.com/fennomix/fennomix.novo" class="uri">https://github.com/fennomix/fennomix.novo</a> · licence Apache-2.0</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -668,7 +697,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

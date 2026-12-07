@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/PHOENIXcenter/pi-PrimeNovo","description":"NAR Transformer (CTC)","name":"π-PrimeNovo","sameAs":["https://github.com/BEAM-Labs/pi-PrimeNovo","https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo"],"subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2024-05-17","identifier":"https://doi.org/10.1101/2024.05.17.594647","name":"π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint.html"},{"@type":"ScholarlyArticle","datePublished":"2025-01-02","identifier":"https://doi.org/10.1038/s41467-024-55021-3","name":"π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/pi-primenovo.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/PHOENIXcenter/pi-PrimeNovo","description":"NAR Transformer (CTC)","license":"https://spdx.org/licenses/MIT.html","name":"π-PrimeNovo","sameAs":["https://github.com/BEAM-Labs/pi-PrimeNovo","https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo"],"subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2024-05-17","identifier":"https://doi.org/10.1101/2024.05.17.594647","name":"π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-preprint.html"},{"@type":"ScholarlyArticle","datePublished":"2025-01-02","identifier":"https://doi.org/10.1038/s41467-024-55021-3","name":"π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/pi-primenovo.html"}</script>
 <p>NAR Transformer (CTC)</p>
 <table class="caption-top table">
 <tbody>
@@ -229,12 +229,45 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-18">Authors (18)</h2>
 <p><a href="../authors/xiang-zhang-shanghai-ai-lab.html">Xiang Zhang (Shanghai AI Lab)</a>, <a href="../authors/tianze-ling.html">Tianze Ling</a>, <a href="../authors/zhi-jin.html">Zhi Jin</a>, <a href="../authors/sheng-xu.html">Sheng Xu</a>, <a href="../authors/zhiqiang-gao.html">Zhiqiang Gao</a>, <a href="../authors/boyan-sun.html">Boyan Sun</a>, <a href="../authors/zijie-qiu.html">Zijie Qiu</a>, <a href="../authors/nanqing-dong.html">Nanqing Dong</a>, <a href="../authors/guangshuai-wang.html">Guangshuai Wang</a>, <a href="../authors/guibin-wang.html">Guibin Wang</a>, <a href="../authors/leyuan-li.html">Leyuan Li</a>, <a href="../authors/muhammad-abdul-mageed.html">Muhammad Abdul-Mageed</a>, <a href="../authors/laks-v-s-lakshmanan.html">Laks V.S. Lakshmanan</a>, <a href="../authors/wanli-ouyang.html">Wanli Ouyang</a>, <a href="../authors/cheng-chang.html">Cheng Chang</a>, <a href="../authors/siqi-sun.html">Siqi Sun</a>, <a href="../authors/jiaqi-wei.html">Jiaqi Wei</a>, <a href="../authors/fuchu-he.html">Fuchu He</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (MIT)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf, LMDB</td>
+</tr>
+<tr class="even">
+<td>Runs on</td>
+<td>Linux</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>required</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Three copies of the code (PHOENIXcenter/pi-PrimeNovo is the most complete and adds pi-PrimeNovo-PTM with phosphorylation weights); the authors warn that enabling PMC on data whose labels do not match the precursor mass lowers accuracy.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/PHOENIXcenter/pi-PrimeNovo">PHOENIXcenter/pi-PrimeNovo</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/PHOENIXcenter/pi-PrimeNovo" class="uri">https://github.com/PHOENIXcenter/pi-PrimeNovo</a></li>
-<li><a href="https://github.com/BEAM-Labs/pi-PrimeNovo" class="uri">https://github.com/BEAM-Labs/pi-PrimeNovo</a></li>
-<li><a href="https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo" class="uri">https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo</a></li>
+<li><a href="https://github.com/PHOENIXcenter/pi-PrimeNovo" class="uri">https://github.com/PHOENIXcenter/pi-PrimeNovo</a> · licence MIT</li>
+<li><a href="https://github.com/BEAM-Labs/pi-PrimeNovo" class="uri">https://github.com/BEAM-Labs/pi-PrimeNovo</a> · licence MIT</li>
+<li><a href="https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo" class="uri">https://github.com/BEAM-Labs/denovo/tree/main/PrimeNovo</a> · licence MIT</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -8056,7 +8089,7 @@ Peptide recall
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

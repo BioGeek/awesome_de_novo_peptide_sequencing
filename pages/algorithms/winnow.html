@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/winnow","description":"NN rescoring + decoy-free FDR","name":"Winnow","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-09-29","identifier":"https://doi.org/10.48550/arXiv.2509.24952","name":"De novo peptide sequencing rescoring and FDR estimation with Winnow","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-rescoring-and-fdr-estimation-with-winnow.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/winnow.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/winnow","description":"NN rescoring + decoy-free FDR","license":"https://spdx.org/licenses/Apache-2.0.html","name":"Winnow","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-09-29","identifier":"https://doi.org/10.48550/arXiv.2509.24952","name":"De novo peptide sequencing rescoring and FDR estimation with Winnow","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-rescoring-and-fdr-estimation-with-winnow.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/winnow.html"}</script>
 <p>NN rescoring + decoy-free FDR</p>
 <table class="caption-top table">
 <tbody>
@@ -220,10 +220,35 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-10">Authors (10)</h2>
 <p><a href="../authors/amandla-mabona.html">Amandla Mabona</a>, <a href="../authors/jemma-daniel.html">Jemma Daniel</a>, <a href="../authors/henrik-servais-janssen-knudsen.html">Henrik Servais Janssen Knudsen</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/erwin-m-schoof.html">Erwin M. Schoof</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API, Docker image</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf, parquet/ipc, InstaNovo CSV or mzTab predictions</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Post-processor: takes spectra plus another tool’s de novo predictions (InstaNovo CSV, mzTab, PointNovo) and recalibrates confidence/FDR; pip package winnow-fdr, also on Bioconda.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/instadeepai/winnow">instadeepai/winnow</a>, <a href="https://github.com/instadeepai/winnow/blob/main/docs/cli.md">instadeepai/winnow (cli.md)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/instadeepai/winnow" class="uri">https://github.com/instadeepai/winnow</a></li>
+<li><a href="https://github.com/instadeepai/winnow" class="uri">https://github.com/instadeepai/winnow</a> · licence Apache-2.0 · latest release <code>v2.1.1</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -722,7 +747,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

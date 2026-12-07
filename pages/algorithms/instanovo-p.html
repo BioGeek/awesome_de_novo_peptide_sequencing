@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/InstaDeepAI/InstaNovo-P","description":"Phosphoproteomics","name":"InstaNovo-P","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-05-14","identifier":"https://doi.org/10.1101/2025.05.14.654049","name":"InstaNovo-P: A de novo peptide sequencing model for phosphoproteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-p-a-de-novo-peptide-sequencing-model-for-phosphoproteomics-preprint.html"},{"@type":"ScholarlyArticle","datePublished":"2026-07-10","identifier":"https://doi.org/10.1038/s41467-026-75138-x","name":"InstaNovo-P: a de novo peptide sequencing model for phosphoproteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-p-a-de-novo-peptide-sequencing-model-for-phosphoproteomics.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo-p.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/InstaDeepAI/InstaNovo-P","description":"Phosphoproteomics","license":"https://spdx.org/licenses/Apache-2.0.html","name":"InstaNovo-P","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-05-14","identifier":"https://doi.org/10.1101/2025.05.14.654049","name":"InstaNovo-P: A de novo peptide sequencing model for phosphoproteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-p-a-de-novo-peptide-sequencing-model-for-phosphoproteomics-preprint.html"},{"@type":"ScholarlyArticle","datePublished":"2026-07-10","identifier":"https://doi.org/10.1038/s41467-026-75138-x","name":"InstaNovo-P: a de novo peptide sequencing model for phosphoproteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/instanovo-p-a-de-novo-peptide-sequencing-model-for-phosphoproteomics.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo-p.html"}</script>
 <p>Phosphoproteomics</p>
 <table class="caption-top table">
 <tbody>
@@ -225,10 +225,39 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-19">Authors (19)</h2>
 <p><a href="../authors/jesper-lauridsen.html">Jesper Lauridsen</a>, <a href="../authors/pathmanaban-ramasamy.html">Pathmanaban Ramasamy</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/vahap-canbay.html">Vahap Canbay</a>, <a href="../authors/amandla-mabona.html">Amandla Mabona</a>, <a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/paul-fullwood.html">Paul Fullwood</a>, <a href="../authors/jennifer-ferguson.html">Jennifer Ferguson</a>, <a href="../authors/annekatrine-kirketerp-moller.html">Annekatrine Kirketerp-Møller</a>, <a href="../authors/ida-sofie-goldschmidt.html">Ida Sofie Goldschmidt</a>, <a href="../authors/tine-claeys.html">Tine Claeys</a>, <a href="../authors/sam-van-puyenbroeck.html">Sam van Puyenbroeck</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/erwin-m-schoof.html">Erwin M. Schoof</a>, <a href="../authors/lennart-martens.html">Lennart Martens</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/chiara-francavilla.html">Chiara Francavilla</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf, mzML, mzXML, parquet/ipc</td>
+</tr>
+<tr class="even">
+<td>GPU</td>
+<td>optional</td>
+</tr>
+<tr class="odd">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>This repository holds the fine-tuning code; predictions run through the main InstaNovo package with the phospho checkpoint, so formats, GPU and platforms are InstaNovo’s.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/InstaDeepAI/InstaNovo-P">InstaDeepAI/InstaNovo-P</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/instanovo/configs/inference/instanovo-p.yaml">instadeepai/instanovo (instanovo-p.yaml)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/explanation/spectrum_data_frame.md">instadeepai/instanovo (spectrum_data_frame.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/tutorials/getting_started.md">instadeepai/instanovo (getting_started.md)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/InstaDeepAI/InstaNovo-P" class="uri">https://github.com/InstaDeepAI/InstaNovo-P</a></li>
+<li><a href="https://github.com/InstaDeepAI/InstaNovo-P" class="uri">https://github.com/InstaDeepAI/InstaNovo-P</a> · licence Apache-2.0 · latest release <code>v1.0.0</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -691,7 +720,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

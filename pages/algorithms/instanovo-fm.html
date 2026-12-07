@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/InstaNovo-FM","description":"Self-supervised foundation model for bottom-up proteomics: an encoder-only transformer trained to reconstruct masked regions of tandem mass spectra under a physics-aware objective, over a corpus of 1.47 billion MS/MS spectra with 184.6 million high-confidence annotations. The embeddings capture fragmentation method, sequence properties and post-translational modifications without peptide labels, and support de novo sequencing, database-free identification and analytical run classification as...","name":"InstaNovo-FM","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-09-03","identifier":"https://doi.org/10.64898/2026.09.03.747733","name":"Learning from tandem mass spectra at scale with a self-supervised foundation model for proteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/learning-from-tandem-mass-spectra-at-scale-with-a-self-supervised-foundation.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo-fm.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/instadeepai/InstaNovo-FM","description":"Self-supervised foundation model for bottom-up proteomics: an encoder-only transformer trained to reconstruct masked regions of tandem mass spectra under a physics-aware objective, over a corpus of 1.47 billion MS/MS spectra with 184.6 million high-confidence annotations. The embeddings capture fragmentation method, sequence properties and post-translational modifications without peptide labels, and support de novo sequencing, database-free identification and analytical run classification as...","license":"https://spdx.org/licenses/Apache-2.0.html","name":"InstaNovo-FM","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-09-03","identifier":"https://doi.org/10.64898/2026.09.03.747733","name":"Learning from tandem mass spectra at scale with a self-supervised foundation model for proteomics","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/learning-from-tandem-mass-spectra-at-scale-with-a-self-supervised-foundation.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/instanovo-fm.html"}</script>
 <p>Self-supervised foundation model for bottom-up proteomics: an encoder-only transformer trained to reconstruct masked regions of tandem mass spectra under a physics-aware objective, over a corpus of 1.47 billion MS/MS spectra with 184.6 million high-confidence annotations. The embeddings capture fragmentation method, sequence properties and post-translational modifications without peptide labels, and support de novo sequencing, database-free identification and analytical run classification as downstream tasks.</p>
 <table class="caption-top table">
 <tbody>
@@ -224,10 +224,43 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-12">Authors (12)</h2>
 <p><a href="../authors/mechiel-nieuwoudt.html">Mechiel Nieuwoudt</a>, <a href="../authors/marco-reverenna.html">Marco Reverenna</a>, <a href="../authors/divanisha-patel.html">Divanisha Patel</a>, <a href="../authors/rachel-catzel.html">Rachel Catzel</a>, <a href="../authors/isaac-h-j-houngue.html">Isaac H.J. Houngue</a>, <a href="../authors/jemma-daniel.html">Jemma Daniel</a>, <a href="../authors/kevin-eloff.html">Kevin Eloff</a>, <a href="../authors/alberto-santos.html">Alberto Santos</a>, <a href="../authors/nicolas-lopez-carranza.html">Nicolas Lopez Carranza</a>, <a href="../authors/timothy-p-jenkins.html">Timothy P. Jenkins</a>, <a href="../authors/jeroen-van-goey.html">Jeroen Van Goey</a>, <a href="../authors/konstantinos-kalogeropoulos.html">Konstantinos Kalogeropoulos</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0 (code); CC BY-NC-SA 4.0 (checkpoints))</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line, Python API</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>parquet/ipc, mgf, mzML, mzXML</td>
+</tr>
+<tr class="even">
+<td>GPU</td>
+<td>optional</td>
+</tr>
+<tr class="odd">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Prediction reads parquet SpectrumDataFrames; MGF/mzML/mzXML must first be converted with `instanovo convert` (InstaNovo dependency). Checkpoints are non-commercial; also on PyPI and Bioconda.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/instadeepai/InstaNovo-FM">instadeepai/InstaNovo-FM</a>, <a href="https://github.com/instadeepai/InstaNovo-FM/blob/main/docs/getting_started.md">instadeepai/InstaNovo-FM (getting_started.md)</a>, <a href="https://github.com/instadeepai/InstaNovo-FM/blob/main/src/instanovo_fm/downstream/de_novo_sequencing/README.md">instadeepai/InstaNovo-FM (README.md)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/instadeepai/InstaNovo-FM" class="uri">https://github.com/instadeepai/InstaNovo-FM</a></li>
+<li><a href="https://github.com/instadeepai/InstaNovo-FM" class="uri">https://github.com/instadeepai/InstaNovo-FM</a> · licence Apache-2.0 · latest release <code>v0.1.0</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -1081,7 +1114,7 @@ Peptide recall
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

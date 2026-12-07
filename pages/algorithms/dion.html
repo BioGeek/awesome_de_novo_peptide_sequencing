@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/statisticalbiotechnology/dIon","description":"Self-supervised DINO-style pretraining of a spectrum encoder, from a precursor-conditioned spectrum mixture and a partial spectrum with the precursor withheld; initialising a Casanovo-style de novo sequencer from it raises peptide precision over training from scratch.","name":"dIon","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-10-05","identifier":"https://doi.org/10.48550/arXiv.2610.06282","name":"dIon: Fragmentation-Based Invariance for Self-Supervised Learning of Tandem Mass Spectra","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/dion.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/statisticalbiotechnology/dIon","description":"Self-supervised DINO-style pretraining of a spectrum encoder, from a precursor-conditioned spectrum mixture and a partial spectrum with the precursor withheld; initialising a Casanovo-style de novo sequencer from it raises peptide precision over training from scratch.","license":"https://spdx.org/licenses/Apache-2.0.html","name":"dIon","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-10-05","identifier":"https://doi.org/10.48550/arXiv.2610.06282","name":"dIon: Fragmentation-Based Invariance for Self-Supervised Learning of Tandem Mass Spectra","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/dion.html"}</script>
 <p>Self-supervised DINO-style pretraining of a spectrum encoder, from a precursor-conditioned spectrum mixture and a partial spectrum with the precursor withheld; initialising a Casanovo-style de novo sequencer from it raises peptide precision over training from scratch.</p>
 <table class="caption-top table">
 <tbody>
@@ -224,10 +224,35 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-5">Authors (5)</h2>
 <p><a href="../authors/alfred-nilsson.html">Alfred Nilsson</a>, <a href="../authors/joel-lapin.html">Joel Lapin</a>, <a href="../authors/samuel-h-payne.html">Samuel H. Payne</a>, <a href="../authors/mathias-wilhelm.html">Mathias Wilhelm</a>, <a href="../authors/lukas-kall.html">Lukas Käll</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (Apache-2.0)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>Lance datasets (labelled)</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>Released code only evaluates labelled Lance test sets; the docs say prediction on unlabelled spectra needs a code change, and there is no MGF/mzML entry point. Set up for CUDA clusters (an Apptainer recipe is provided), but GPU need is not stated.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/statisticalbiotechnology/dIon">statisticalbiotechnology/dIon</a>, <a href="https://github.com/statisticalbiotechnology/dIon/blob/main/docs/repro/dion_denovo_inference_handoff.md">statisticalbiotechnology/dIon (dion_denovo_inference_handoff.md)</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/statisticalbiotechnology/dIon" class="uri">https://github.com/statisticalbiotechnology/dIon</a></li>
+<li><a href="https://github.com/statisticalbiotechnology/dIon" class="uri">https://github.com/statisticalbiotechnology/dIon</a> · licence Apache-2.0</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -2305,7 +2330,7 @@ Peptide precision at coverage 1
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

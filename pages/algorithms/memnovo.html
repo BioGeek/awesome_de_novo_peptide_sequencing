@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/AIMS-Lab-HKUSTGZ/MemNovo","description":"Autoregressive transformer de novo sequencer with a memory mechanism that lets the decoder revisit the input spectrum at each step to balance error accumulation.","name":"MemNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-06-10","identifier":"https://doi.org/10.48550/arXiv.2606.11868","name":"MemNovo: Look Back at the Spectrum for Balanced De Novo Peptide Sequencing from Mass Spectrometry","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/memnovo-look-back-at-the-spectrum-for-balanced-de-novo-peptide-sequencing-from.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/memnovo.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/AIMS-Lab-HKUSTGZ/MemNovo","description":"Autoregressive transformer de novo sequencer with a memory mechanism that lets the decoder revisit the input spectrum at each step to balance error accumulation.","license":"https://spdx.org/licenses/MIT.html","name":"MemNovo","subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2026-06-10","identifier":"https://doi.org/10.48550/arXiv.2606.11868","name":"MemNovo: Look Back at the Spectrum for Balanced De Novo Peptide Sequencing from Mass Spectrometry","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/memnovo-look-back-at-the-spectrum-for-balanced-de-novo-peptide-sequencing-from.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/memnovo.html"}</script>
 <p>Autoregressive transformer de novo sequencer with a memory mechanism that lets the decoder revisit the input spectrum at each step to balance error accumulation.</p>
 <table class="caption-top table">
 <tbody>
@@ -224,10 +224,31 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-5">Authors (5)</h2>
 <p><a href="../authors/dongxin-lyu.html">Dongxin Lyu</a>, <a href="../authors/jingbo-zhou.html">Jingbo Zhou</a>, <a href="../authors/hongxin-xiang.html">Hongxin Xiang</a>, <a href="../authors/yuqiang-li.html">Yuqiang Li</a>, <a href="../authors/jun-xia.html">Jun Xia</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>open source (MIT)</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf</td>
+</tr>
+</tbody>
+</table>
+<p>Training-free add-on for Casanovo/InstaNovo (PrimeNovo needs a separately obtained checkpoint); it reuses their checkpoints via scripts/download_models.sh and is geared to reproducing the paper’s experiments.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/AIMS-Lab-HKUSTGZ/MemNovo">AIMS-Lab-HKUSTGZ/MemNovo</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/AIMS-Lab-HKUSTGZ/MemNovo" class="uri">https://github.com/AIMS-Lab-HKUSTGZ/MemNovo</a></li>
+<li><a href="https://github.com/AIMS-Lab-HKUSTGZ/MemNovo" class="uri">https://github.com/AIMS-Lab-HKUSTGZ/MemNovo</a> · licence MIT</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -1731,7 +1752,7 @@ Peptide recall
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

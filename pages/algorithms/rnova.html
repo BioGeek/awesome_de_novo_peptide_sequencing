@@ -192,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/zqq66/RNovA","description":"Zero-shot open PTM discovery","name":"RNovA","sameAs":["https://github.com/AmadeusloveIris/RNovA_SeqFiller_Inference"],"subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-06-27","identifier":"https://doi.org/10.21203/rs.3.rs-6950964/v1","name":"Zero-Shot De Novo Peptide Sequencing with Open Post-Translational Modification Discovery","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/zero-shot-de-novo-peptide-sequencing-with-open-post-translational-modification.html"},{"@type":"ScholarlyArticle","datePublished":"2026-05-19","identifier":"https://doi.org/10.1038/s41587-026-03116-1","name":"Zero-shot de novo peptide sequencing with open posttranslational modification discovery","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/zero-shot-de-novo-peptide-sequencing-with-open-posttranslational-modification.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/rnova.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","codeRepository":"https://github.com/zqq66/RNovA","description":"Zero-shot open PTM discovery","license":"https://spdx.org/licenses/Apache-2.0.html","name":"RNovA","sameAs":["https://github.com/zqq66/RNovA_SeqFiller_Inference"],"subjectOf":[{"@type":"ScholarlyArticle","datePublished":"2025-06-27","identifier":"https://doi.org/10.21203/rs.3.rs-6950964/v1","name":"Zero-Shot De Novo Peptide Sequencing with Open Post-Translational Modification Discovery","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/zero-shot-de-novo-peptide-sequencing-with-open-post-translational-modification.html"},{"@type":"ScholarlyArticle","datePublished":"2026-05-19","identifier":"https://doi.org/10.1038/s41587-026-03116-1","name":"Zero-shot de novo peptide sequencing with open posttranslational modification discovery","url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/zero-shot-de-novo-peptide-sequencing-with-open-posttranslational-modification.html"}],"url":"https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/rnova.html"}</script>
 <p>Zero-shot open PTM discovery</p>
 <table class="caption-top table">
 <tbody>
@@ -225,11 +225,48 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="authors-11">Authors (11)</h2>
 <p><a href="../authors/zeping-mao.html">Zeping Mao</a>, <a href="../authors/chao-peng.html">Chao Peng</a>, <a href="../authors/yuling-chen.html">Yuling Chen</a>, <a href="../authors/ping-wu.html">Ping Wu</a>, <a href="../authors/qianqiu-zhang.html">Qianqiu Zhang</a>, <a href="../authors/lei-xin.html">Lei Xin</a>, <a href="../authors/haiteng-deng.html">Haiteng Deng</a>, <a href="../authors/ming-li.html">Ming Li</a>, <a href="../authors/yonghan-yu.html">Yonghan Yu</a>, <a href="../authors/ruixue-zhang.html">Ruixue Zhang</a>, <a href="../authors/baozhen-shan.html">Baozhen Shan</a></p>
 </section>
+<section id="running-it" class="level2">
+<h2 class="anchored" data-anchor-id="running-it">Running it</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Availability</td>
+<td>source available (Apache-2.0 (top-level repository only))</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>command line</td>
+</tr>
+<tr class="odd">
+<td>Reads</td>
+<td>mgf</td>
+</tr>
+<tr class="even">
+<td>Runs on</td>
+<td>Linux</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>required</td>
+</tr>
+<tr class="even">
+<td>Trained weights</td>
+<td>released</td>
+</tr>
+</tbody>
+</table>
+<p>The model code is in two git submodules (PathSearcher, SeqFiller) with no licence file; only the wrapper repository is Apache-2.0. The SeqFiller module is at github.com/zqq66/RNovA_SeqFiller_Inference. FlashAttention must be installed by hand.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/zqq66/RNovA">zqq66/RNovA</a>.</p>
+</section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li><a href="https://github.com/zqq66/RNovA" class="uri">https://github.com/zqq66/RNovA</a></li>
-<li><a href="https://github.com/AmadeusloveIris/RNovA_SeqFiller_Inference" class="uri">https://github.com/AmadeusloveIris/RNovA_SeqFiller_Inference</a></li>
+<li><a href="https://github.com/zqq66/RNovA" class="uri">https://github.com/zqq66/RNovA</a> · licence Apache-2.0</li>
+<li><a href="https://github.com/zqq66/RNovA_SeqFiller_Inference" class="uri">https://github.com/zqq66/RNovA_SeqFiller_Inference</a> · no licence file (all rights reserved)</li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
 </section>
@@ -690,7 +727,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 7 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
