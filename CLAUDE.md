@@ -250,6 +250,15 @@ recording a citation of a paper that did not exist yet. Verified after the fix
 by dumping six tables, dropping them, replaying, and diffing the sorted dump
 against the original: identical, with all six triggers present.
 
+**A schema change on main wins over a race recovery.** The replay restores
+the owned table's definition as the run's own checkout had it, so a run that
+started before a push adding a column to its table put the old definition
+back: on 2026-12-07 `refresh-repo-metrics` dropped the new `archived` and
+`license` columns and the next publish failed on them. The action now
+compares each owned table's `CREATE` statement with `origin/main`'s and,
+when they differ, skips that run (a warning, `committed=false`) rather than
+undo the change. The next run builds with the new builder.
+
 One cosmetic consequence is unavoidable. A dropped-and-recreated table moves to
 the END of `denovo.sql`, because `.dump` follows `sqlite_master` order, so the
 diff after a race recovery is large while the content is unchanged. That was

@@ -125,6 +125,27 @@ runs:
           test -s /tmp/owned_tables.sql || { echo "::error::Empty dump for ${TABLE}; refusing to continue."; exit 1; }
 
           git fetch origin main
+
+          # A SCHEMA CHANGE ON MAIN WINS. Our rows were built by the builder
+          # of the commit we checked out. If main has since changed an owned
+          # table's definition (a new column, added with its builder in the
+          # same commit), replaying our dump would put the OLD definition back
+          # and silently undo that change: on 2026-12-07 a repository-metrics
+          # run that started before such a push dropped the new `archived` and
+          # `license` columns, and the next publish failed on them. So when a
+          # definition differs we skip this run instead. Nothing is lost but
+          # one refresh, and the next run builds with the new builder.
+          git show origin/main:denovo.db > /tmp/remote.db
+          for t in ${TABLE}; do
+            ours="$(sqlite3 denovo.db "SELECT sql FROM sqlite_master WHERE name = '${t}';")"
+            theirs="$(sqlite3 /tmp/remote.db "SELECT sql FROM sqlite_master WHERE name = '${t}';")"
+            if [[ -n "$theirs" && "$ours" != "$theirs" ]]; then
+              echo "::warning::main changed the definition of ${t} since this run started; skipping this refresh so the change is not undone. The next run uses the new builder."
+              echo "committed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+
           git reset --hard origin/main
 
           # Dropped in reverse of the declared order and replayed in it, so a
