@@ -30,8 +30,12 @@ The background on each, including the traps met while writing it, is in
 ## Scheduled refreshes (CI)
 
 ### `build_repo_metrics.py`
-GitHub stars, open issues and pull requests and last push for every repository
-in `algorithm_repository`, into `repository_metrics`. Daily.
+GitHub stars, open issues and pull requests, last push, latest release, the
+archived flag and the licence for every repository in `algorithm_repository`,
+into `repository_metrics`. Daily. The stars stay off the method pages, since
+they move every day; the archived flag, the licence, the release and a push
+older than two years are written there, after each repository link
+(`repo_facts()` in `build_pages.py`), because they change rarely.
 
 ### `build_publication_impact.py`
 OpenAlex `cited_by_count` and work id per publication, into

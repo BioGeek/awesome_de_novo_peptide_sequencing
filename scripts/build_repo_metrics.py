@@ -22,6 +22,12 @@ Per repository we record:
   - closed_prs         from /search/issues?q=...is:pr+is:closed
   - latest_release     from /releases/latest, falling back to the most
                        recent /tags entry; NULL if neither exists.
+  - archived           from /repos.archived, 1 when the owner has archived
+                       it (read-only, no further development), else 0
+  - license            from /repos.license.spdx_id: 'MIT', 'GPL-3.0', ...;
+                       'NOASSERTION' when GitHub finds a licence file it
+                       cannot classify; NULL when the repository has none,
+                       which legally means all rights reserved
 
 (`open_issues_count` on /repos is unusable in isolation; GitHub counts pull
 requests as issues for that field, a longstanding quirk.)
@@ -104,6 +110,8 @@ def fetch_repo(owner: str, repo: str) -> dict | None:
         "forks":          base.get("forks_count"),
         "last_pushed":    base.get("pushed_at"),
         "latest_release": latest_release,
+        "archived":       int(bool(base.get("archived"))),
+        "license":        (base.get("license") or {}).get("spdx_id"),
         **counts,
     }
 
@@ -125,15 +133,14 @@ def ensure_table(cur: sqlite3.Cursor) -> None:
         )
         """
     )
-    # Idempotent migration: tables created by older builds won't have
-    # latest_release; add it if missing. ALTER TABLE ADD COLUMN is a no-op on
-    # SQLite when the column exists, but it raises, so we check pragma first.
-    has_release = any(
-        r[1] == "latest_release"
-        for r in cur.execute("PRAGMA table_info(repository_metrics)")
-    )
-    if not has_release:
-        cur.execute("ALTER TABLE repository_metrics ADD COLUMN latest_release TEXT")
+    # Idempotent migration: tables created by older builds lack the later
+    # columns; add each one missing. ALTER TABLE ADD COLUMN raises when the
+    # column exists, so check pragma first.
+    have = {r[1] for r in cur.execute("PRAGMA table_info(repository_metrics)")}
+    for col, decl in (("latest_release", "TEXT"), ("archived", "INTEGER"),
+                      ("license", "TEXT")):
+        if col not in have:
+            cur.execute(f"ALTER TABLE repository_metrics ADD COLUMN {col} {decl}")
 
 
 def main() -> int:
@@ -179,8 +186,8 @@ def main() -> int:
             """
             INSERT INTO repository_metrics
                 (url, stars, forks, open_issues, closed_issues, open_prs, closed_prs,
-                 last_pushed, fetched_at, latest_release)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 last_pushed, fetched_at, latest_release, archived, license)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(url) DO UPDATE SET
                 stars          = excluded.stars,
                 forks          = excluded.forks,
@@ -190,7 +197,9 @@ def main() -> int:
                 closed_prs     = excluded.closed_prs,
                 last_pushed    = excluded.last_pushed,
                 fetched_at     = excluded.fetched_at,
-                latest_release = excluded.latest_release
+                latest_release = excluded.latest_release,
+                archived       = excluded.archived,
+                license        = excluded.license
                 -- Only touch the row (and bump fetched_at) when at least one
                 -- metric actually moved. IS NOT is the null-safe inequality
                 -- check; '!=' returns NULL for NULL operands, which would let
@@ -203,16 +212,21 @@ def main() -> int:
                    OR closed_prs     IS NOT excluded.closed_prs
                    OR last_pushed    IS NOT excluded.last_pushed
                    OR latest_release IS NOT excluded.latest_release
+                   OR archived       IS NOT excluded.archived
+                   OR license        IS NOT excluded.license
             """,
             (url, metrics["stars"], metrics["forks"],
              metrics["open_issues"], metrics["closed_issues"],
              metrics["open_prs"], metrics["closed_prs"],
-             metrics["last_pushed"], fetched_at, metrics.get("latest_release")),
+             metrics["last_pushed"], fetched_at, metrics.get("latest_release"),
+             metrics["archived"], metrics["license"]),
         )
         print(f"  ★ {metrics['stars']:>5}  "
               f"issues open/closed {metrics['open_issues']}/{metrics['closed_issues']}  "
               f"PRs open/closed {metrics['open_prs']}/{metrics['closed_prs']}  "
               f"release {metrics.get('latest_release') or 'n/a'}  "
+              f"{'ARCHIVED  ' if metrics['archived'] else ''}"
+              f"licence {metrics['license'] or 'none'}  "
               f"last pushed {metrics['last_pushed']}")
         ok += 1
 

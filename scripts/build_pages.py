@@ -283,6 +283,47 @@ def join_sentences(parts: list[str]) -> str:
     return out
 
 
+QUIET_DAYS = 730  # a repository with no push for two years is called quiet
+
+
+def repo_facts(m: dict | None, today=None) -> str:
+    """The facts line after a repository link on a method page.
+
+    What someone choosing a tool needs before cloning it: whether the owner
+    archived it, under which licence it may be used, its latest release, and,
+    only when it has gone quiet for two years or more, when it was last pushed
+    to. Read from repository_metrics, which build_repo_metrics.py refreshes
+    daily; nothing is shown for a repository it has no row for.
+
+    A repository with no licence file is NOT open source, whatever its
+    visibility: without a licence, copyright law reserves every right. GitHub
+    reports 'NOASSERTION' for a licence file it cannot classify, which is
+    usually a custom or academic-only licence, so the line sends the reader
+    to the repository rather than guessing.
+    """
+    if not m:
+        return ""
+    today = today or datetime.now(timezone.utc).date()
+    parts = []
+    if m.get("archived"):
+        parts.append("**archived** by its owner (read-only)")
+    lic = m.get("license")
+    if lic == "NOASSERTION":
+        parts.append("licence not recognised by GitHub, see the repository")
+    elif lic:
+        parts.append(f"licence {lic}")
+    else:
+        parts.append("no licence file (all rights reserved)")
+    if m.get("latest_release"):
+        parts.append(f"latest release `{m['latest_release']}`")
+    pushed = m.get("last_pushed")
+    if pushed:
+        day = datetime.fromisoformat(pushed.replace("Z", "+00:00")).date()
+        if (today - day).days >= QUIET_DAYS:
+            parts.append(f"no push since {day.strftime('%B %Y')}")
+    return " · ".join(parts)
+
+
 def json_ld(obj: dict) -> list[str]:
     """A schema.org block for the page.
 
@@ -1050,6 +1091,9 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
         ld["codeRepository"] = ctx["repos"][0]
         if len(ctx["repos"]) > 1:
             ld["sameAs"] = ctx["repos"][1:]
+        spdx = (ctx["repo_facts"].get(ctx["repos"][0]) or {}).get("license")
+        if spdx and spdx != "NOASSERTION":
+            ld["license"] = f"https://spdx.org/licenses/{spdx}.html"
     else:
         ld["inDefinedTermSet"] = {"@type": "DefinedTermSet",
                                   "name": "Awesome De Novo Peptide Sequencing",
@@ -1130,7 +1174,8 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
     if ctx["repos"]:
         L += ["## Code", ""]
         for url in ctx["repos"]:
-            L.append(f"- <{url}>")
+            facts = repo_facts(ctx["repo_facts"].get(url))
+            L.append(f"- <{url}>" + (f" · {facts}" if facts else ""))
         if ctx["has_metrics"]:
             L += ["", "Live stars, open issues and last-push figures are on the "
                   f"[Code activity chart]({site.home('code')}).", ""]
@@ -2572,6 +2617,12 @@ def load(conn: sqlite3.Connection) -> dict:
 
     d["metric_urls"] = {r["url"] for r in
                         q("SELECT url FROM repository_metrics ORDER BY url")}
+    # The slow-moving repository facts, which ARE written into the page, unlike
+    # the stars: a licence, an archived flag and a release change rarely, so
+    # they cost a re-render only when they really changed. See repo_facts().
+    d["repo_facts"] = {r["url"]: dict(r) for r in q(
+        "SELECT url, archived, license, latest_release, last_pushed "
+        "FROM repository_metrics ORDER BY url")}
 
     # Benchmark standing per algorithm, for the one line each method page gets.
     #
@@ -3060,6 +3111,7 @@ def main() -> int:
                                 for x in d["supplements"].get(pub_id, [])],
                 "authors": authors,
                 "has_metrics": any(u in d["metric_urls"] for u in repos),
+                "repo_facts": {u: d["repo_facts"][u] for u in repos if u in d["repo_facts"]},
                 "has_prolific_author": any(a in d["prolific"] for a, _n in authors),
                 "bench": d["bench"].get(gid),
                 "proteobench": d["proteobench"].get(gid),
