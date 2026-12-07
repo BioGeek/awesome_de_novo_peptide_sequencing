@@ -33,6 +33,29 @@ The repository tracks the *de novo* peptide sequencing field broadly. Every cata
 - **[BioGeek/denovo-radar](https://huggingface.co/spaces/BioGeek/denovo-radar)**: a Hugging Face Space listing recent *de novo* peptide sequencing papers, each marked against this catalog; refreshed weekly by `.github/workflows/refresh-denovo-radar.yml`.
 - **`plots.ipynb`**: Jupyter notebook for offline exploration / sanity checks (static matplotlib figures, not published).
 
+## Use the data
+
+Everything on this site comes from one SQLite file, and you are welcome to it:
+
+- [**`denovo.db`**](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/raw/main/denovo.db) (about 9 MB): the database itself. Open it with the `sqlite3` CLI, [DB Browser for SQLite](https://sqlitebrowser.org/), Python's `sqlite3`, R's `RSQLite`, or DuckDB's `sqlite` extension.
+- [**`denovo.sql`**](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/denovo.sql): the same data as a plain-text SQL dump, for diffing or loading into another database.
+- [**`feed.xml`**](https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml): an Atom feed of the papers as they are added.
+
+The tables that matter most are `publication`, `algorithm` and `author`, joined through `publication_algorithm` (whose `role` says whether a paper `describes` a method or `uses` it) and `publication_author`. `algorithm_usage` says what it takes to run each tool. Which open-source deep-learning methods released their trained weights, oldest first:
+
+```sql
+SELECT a.name, MIN(p.publication_date) AS first_paper, u.licence
+  FROM algorithm a
+  JOIN algorithm_usage u        ON u.algorithm_id = a.id
+  JOIN publication_algorithm pa ON pa.algorithm_id = a.id AND pa.role = 'describes'
+  JOIN publication p            ON p.id = pa.publication_id
+ WHERE a.is_deep_learning = 1
+   AND u.availability = 'open source' AND u.weights = 'released'
+ GROUP BY a.id ORDER BY first_paper;
+```
+
+The data are [CC BY 4.0](LICENSE): use them for anything, with credit. To cite a fixed snapshot rather than a moving `main`, use a [Zenodo](https://doi.org/10.5281/zenodo.20825736) version; see the citation below. The `data/*.json` files the homepage loads are its own internals and change shape without notice: build on the database instead.
+
 ## Contributing
 
 **Easiest:** [suggest a paper](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=suggest-paper.yml) with a link to it (DOI, arXiv, bioRxiv, OpenReview, …) and I'll wire it into the database for you. Corrections (wrong author lists, missing affiliations, mis-classified `kind` / `is_deep_learning` / `acquisition_mode`, broken links, you name it) are equally welcome: [report an error](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new?template=report-error.yml). Anything else can go in a [blank issue](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/issues/new).
