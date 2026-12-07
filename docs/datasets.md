@@ -573,6 +573,30 @@ Two traps, both hit while writing it:
   that are deposits in their own right; a paper already linked to a version
   that lists an accession as a source gets no second link for it.
 
+## A PXD is not a PRIDE deposit
+
+A ProteomeXchange accession (`PXD…`) names a dataset in whichever member
+repository holds it: PRIDE, MassIVE, jPOST, iProX or Panorama Public. Only
+PRIDE answers on `ebi.ac.uk/pride/archive/projects/PXD…`, and that page is a
+JavaScript app that says nothing useful for an accession it does not hold.
+Until 2026-12-07, every PXD was recorded as a PRIDE address on that URL, and
+the first weekly link check found 25 that led nowhere: 19 hosted elsewhere
+and 6 reserved but not yet public.
+
+So look the accession up before recording it:
+`https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD…&outputMode=XML`
+names the `hostingRepository` and the host's own identifier.
+
+- `repository` is the HOST (`MassIVE`, `jPOST`, `iProX`, `PanoramaWeb`), and
+  `accession` stays the PXD the paper cites, so the paper's identifier is the
+  one shown.
+- `url` is the host's landing page: MassIVE by its `MSV` accession, iProX by
+  its `IPX` id, jPOST by its `JPST` entry, Panorama by its short `.url` link.
+- A **reserved** PXD (announced in a paper, not yet released) keeps
+  `repository = 'PRIDE'`, where most reservations are made, and links the
+  ProteomeCentral page, which answers now and will show the host once the
+  data are released.
+
 ## A deposit happens once
 
 `role = 'introduces'` on `publication_dataset` says a paper produced the data.

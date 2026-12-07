@@ -1228,8 +1228,9 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
         elif any(re.match(r"https?://github\.com/", u) for u in ctx["repos"]):
             # A GitHub link with no metrics row is one of two things the page
             # cannot tell apart: added since the last daily refresh, or a
-            # repository the API no longer returns (pi-xNovo and RNovA's
-            # SeqFiller answer 404). Saying "not a public GitHub repository"
+            # repository the API no longer returns (pi-xNovo answers 404;
+            # RNovA's SeqFiller did until its link moved to the new owner).
+            # Saying "not a public GitHub repository"
             # was false for every method added since the last refresh.
             L += ["", "Not on the Code activity chart: the GitHub API has "
                   "returned no figures for this repository, either because it "
