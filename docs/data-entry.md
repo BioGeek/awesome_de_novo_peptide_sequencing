@@ -278,5 +278,14 @@ The vocabulary, enforced by CHECK constraints where it is closed:
   file someone downloaded, so the page and the table say `released` whatever
   the documentation claims.
 
+**A method a note names is linked for you.** `notes_md()` in
+`build_pages.py` links the first mention of every catalog method, by name or
+alias, so write "the GUI is the separate CasanovoGUI project" and the page
+links CasanovoGUI's page. Anything else a note names (a tool that is NOT in
+the catalog, a repository, a Hugging Face Space, a Zenodo record, a PyPI
+package) gets an explicit Markdown link in the note,
+`[nf-ms-dda-casanovo](https://github.com/...)`, which is kept as written. A
+tool without a paper also goes on `WATCHLIST.md`.
+
 Re-check a row when its repository's README changes materially or a new
 release adds a format; update `checked_on` with it.

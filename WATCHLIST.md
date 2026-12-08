@@ -223,6 +223,25 @@ publication `'uses'` link to the nine-species benchmark at its `InstaNovo split`
 version, and a sentence in `BENCHMARKS.md`, since it is the first record of
 general language models sequencing spectra directly.
 
+### nf-ms-dda-casanovo (Nextflow workflow for Casanovo)
+
+| | |
+|---|---|
+| Repo | <https://github.com/mriffle/nf-ms-dda-casanovo>, created 2024-07-08, Apache-2.0 |
+| Docs | <https://nf-ms-dda-casanovo.readthedocs.io/> |
+| Linked from | Casanovo's "Running it" note |
+| Last checked | 2026-12-08 |
+
+A Nextflow workflow that runs Casanovo end to end in pinned containers:
+optional msconvert conversion of vendor raw files to mzML, Casanovo itself,
+and conversion and upload of the results to Limelight. Inputs may be local or
+PanoramaWeb WebDAV URLs. No paper and no DOI: the README and its Read the Docs
+site cite nothing, checked 2026-12-08.
+
+When something citable describes it: `kind='adjacent'`, `is_deep_learning=0`,
+`acquisition_mode='DDA'`, then drop the explicit link from Casanovo's note,
+since the page links catalog methods by name.
+
 ### casanovoutils (Noble lab evaluation toolkit)
 
 | | |

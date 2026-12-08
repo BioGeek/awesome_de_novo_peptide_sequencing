@@ -283,7 +283,51 @@ def join_sentences(parts: list[str]) -> str:
     return out
 
 
-def usage_lines(u: dict, has_checkpoint: bool) -> list[str]:
+NOTE_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def notes_md(text: str, names: list[tuple[str, int]], site: "Site", self_id: int) -> str:
+    """A free-text note as Markdown, with the methods it names linked.
+
+    The first mention of each catalog method (by name or alias, matched
+    case-sensitively and longest first, so "pNovo 3" wins over "pNovo") links
+    its page; the page's own method is never linked. A tool that is not in
+    the catalog is written in the note as an explicit [text](https://...)
+    link, which is kept. Everything else is escaped as usual.
+    """
+    def esc(seg: str) -> str:
+        # md_escape strips; the spaces either side of a link must survive.
+        core = md_escape(seg)
+        if not core:
+            return " " if seg[:1].isspace() else ""
+        return (" " if seg[:1].isspace() else "") + core + (" " if seg[-1:].isspace() else "")
+
+    pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n, _ in names) + r")(?![\w-])") if names else None
+    ids = dict(names)
+    linked: set[int] = set()
+
+    def plain(seg: str) -> str:
+        out, pos = [], 0
+        for m in (pat.finditer(seg) if pat else ()):
+            aid = ids[m.group(1)]
+            if aid == self_id or aid in linked:
+                continue
+            linked.add(aid)
+            out += [esc(seg[pos:m.start()]), site.link("algorithms", aid, m.group(1), from_kind="algorithms")]
+            pos = m.end()
+        out.append(esc(seg[pos:]))
+        return "".join(out)
+
+    out, pos = [], 0
+    for m in NOTE_LINK.finditer(text):
+        out += [plain(text[pos:m.start()]), f"[{md_escape(m.group(1))}]({m.group(2)})"]
+        pos = m.end()
+    out.append(plain(text[pos:]))
+    return "".join(out).strip()
+
+
+def usage_lines(u: dict, has_checkpoint: bool, site: "Site | None" = None,
+                names: list[tuple[str, int]] | None = None) -> list[str]:
     """The 'Running it' section of a method page, from algorithm_usage.
 
     Every value was read from the tool's own README, documentation or vendor
@@ -306,7 +350,8 @@ def usage_lines(u: dict, has_checkpoint: bool) -> list[str]:
     L += [f"| {k} | {md_escape(str(v))} |" for k, v in rows if v]
     L.append("")
     if u.get("notes"):
-        L += [md_escape(u["notes"]), ""]
+        L += [notes_md(u["notes"], names or [], site, u["algorithm_id"]) if site
+              else md_escape(u["notes"]), ""]
     seen, links = set(), []
     for e in json.loads(u.get("evidence") or "[]"):
         url = e.get("url") or ""
@@ -1216,7 +1261,7 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
                         for a_id, name in ctx["authors"]), ""]
 
     if ctx.get("usage"):
-        L += usage_lines(ctx["usage"], bool(ctx["checkpoints"]))
+        L += usage_lines(ctx["usage"], bool(ctx["checkpoints"]), site, ctx["note_names"])
     if ctx["repos"]:
         L += ["## Code", ""]
         for url in ctx["repos"]:
@@ -2417,6 +2462,16 @@ def load(conn: sqlite3.Connection) -> dict:
     # usage_lines(). evidence is a JSON list of {field, url, quote}.
     d["usage"] = {r["algorithm_id"]: dict(r) for r in q(
         "SELECT * FROM algorithm_usage ORDER BY algorithm_id")}
+    # Every method's name and aliases, for linking the methods a usage note
+    # mentions (notes_md). Longest first, so the regex prefers "pNovo 3" to
+    # "pNovo"; a string two methods share is dropped rather than guessed.
+    owners: dict[str, set[int]] = defaultdict(set)
+    for r in q("SELECT id, name, aliases FROM algorithm"):
+        for n in [r["name"]] + (r["aliases"] or "").split(","):
+            if len(n.strip()) >= 3:
+                owners[n.strip()].add(r["id"])
+    d["note_names"] = sorted(((n, next(iter(i))) for n, i in owners.items() if len(i) == 1),
+                             key=lambda t: (-len(t[0]), t[0]))
 
     d["repos"] = defaultdict(list)
     for r in q("SELECT algorithm_id, url FROM algorithm_repository "
@@ -3165,6 +3220,7 @@ def main() -> int:
                 "has_metrics": any(u in d["metric_urls"] for u in repos),
                 "repo_facts": {u: d["repo_facts"][u] for u in repos if u in d["repo_facts"]},
                 "usage": d["usage"].get(gid),
+                "note_names": d["note_names"],
                 "has_prolific_author": any(a in d["prolific"] for a, _n in authors),
                 "bench": d["bench"].get(gid),
                 "proteobench": d["proteobench"].get(gid),
