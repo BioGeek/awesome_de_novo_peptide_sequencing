@@ -269,6 +269,43 @@ matching already accepts (K/Q differ by 0.036 Da, F and oxidised M by 0.033,
 inside its 0.1 Da), but whether its code matches Casanovo's elsewhere is
 unchecked.
 
+### RocNovo (USTC, IEEE BIBM 2026)
+
+| | |
+|---|---|
+| Repo | <https://github.com/lastmme/RocNovo>, created 2025-10-28, Apache-2.0 (third-party data and code keep their own terms, see its `LICENSE_SCOPE.md`) |
+| Second repo | <https://github.com/lastmme/RocNovo-Lightning>, created 2026-02-10, a Lightning port with a `rocnovo` CLI (`denovo`, `train`), no licence file |
+| Weights | <https://modelscope.cn/models/lastmme/RocNovo> |
+| Evaluation data and scripts | <https://modelscope.cn/datasets/lastmme/RocNovo-evaluation> |
+| Authors | Hongtao Xu, Peng Xiong, Haoran Zheng, University of Science and Technology of China |
+| Title | "RocNovo: Bidirectional Peptide Sequencing with Contrastive Global Priors and Rotational m/z Embeddings" |
+| Venue | IEEE BIBM 2026 (Dallas, 1 to 4 December 2026), submission B2354, per the README |
+| Last checked | 2026-12-08 |
+
+Contrastive spectrum-peptide pretraining (a CLIP stage, frozen into the
+sequencing model), rotary position embeddings over continuous m/z, and
+bidirectional autoregressive decoding. Trained on MassIVE-KB v1 and the
+NovoBench sets.
+
+Accepted, not yet citable: no arXiv or bioRxiv preprint, and a title search
+found nothing on 2026-12-08. BIBM papers reach IEEE Xplore some weeks after the
+meeting, so look again in January 2027.
+
+When the proceedings paper appears: `kind='algorithm'`,
+`algorithm_family='Transformer (AR)'`, `is_deep_learning=1`,
+`acquisition_mode='DDA'`, publication type `'peer-reviewed'`, with both repos
+as `algorithm_repository` rows and an `algorithm_usage` row. Two checks before
+recording its numbers:
+
+- The README reports "AA Precision". The model builds on ContraNovo-style
+  contrastive pretraining, so read its evaluation code (on the ModelScope
+  dataset repository, not on GitHub) against *How de novo sequencing is
+  scored* (`analysis/metrics/`) before calling it a precision.
+- It reports a "Nine-species V2 (filtered)" average, on a retained subset with
+  its own exclusions. That is not any of the versions on the nine-species page
+  (`NINE_SPECIES.md`), so do not put it beside another tool's nine-species
+  number.
+
 ## Considered, not added
 
 - **"Label-free amino acid identification for de novo protein sequencing via
