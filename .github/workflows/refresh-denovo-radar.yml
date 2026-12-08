@@ -28,10 +28,13 @@ name: refresh-denovo-radar
 
 on:
   schedule:
-    # Weekly, Monday 10:00 UTC. One hour after refresh-benchmarks so the two
+    # Weekly, Monday 10:23 UTC. After refresh-benchmarks (09:00) so the two
     # never overlap, and weekly rather than daily because this is a literature
     # feed: a day's worth of new de novo sequencing papers is usually zero.
-    - cron: '0 10 * * 1'
+    # Off the full hour on purpose: at '0 10 * * 1' GitHub started it 6 to 13
+    # hours late, since scheduled runs at :00 are the first delayed or dropped
+    # under load.
+    - cron: '23 10 * * 1'
   workflow_dispatch:
     inputs:
       since:
