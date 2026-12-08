@@ -222,6 +222,11 @@ class Site:
         self.conn = conn
         self.slugs = all_slugs(conn)
         self.slugs.pop("__fallbacks__", None)
+        self.method_names: list[tuple[str, int]] = []  # set from load()
+
+    def methods_md(self, text: str, self_id: int | None, *, from_kind: str) -> str:
+        """A description as Markdown, the other catalog methods it names linked."""
+        return notes_md(text, self.method_names, self, self_id, from_kind)
 
     def href(self, kind: str, entity_id: int | None, *, from_kind: str) -> str | None:
         if entity_id is None:
@@ -283,10 +288,12 @@ def join_sentences(parts: list[str]) -> str:
     return out
 
 
+UNLINKED_NAMES = {"Fusion"}
 NOTE_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
-def notes_md(text: str, names: list[tuple[str, int]], site: "Site", self_id: int) -> str:
+def notes_md(text: str, names: list[tuple[str, int]], site: "Site", self_id: int | None,
+             from_kind: str = "algorithms") -> str:
     """A free-text note as Markdown, with the methods it names linked.
 
     The first mention of each catalog method (by name or alias, matched
@@ -313,7 +320,7 @@ def notes_md(text: str, names: list[tuple[str, int]], site: "Site", self_id: int
             if aid == self_id or aid in linked:
                 continue
             linked.add(aid)
-            out += [esc(seg[pos:m.start()]), site.link("algorithms", aid, m.group(1), from_kind="algorithms")]
+            out += [esc(seg[pos:m.start()]), site.link("algorithms", aid, m.group(1), from_kind=from_kind)]
             pos = m.end()
         out.append(esc(seg[pos:]))
         return "".join(out)
@@ -680,7 +687,7 @@ def render_publication(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
         for alg_id, name, descr, _role in rows:
             line = "- " + site.link("algorithms", alg_id, name, from_kind=K)
             if descr:
-                line += f": {md_escape(descr)}"
+                line += ": " + site.methods_md(descr, alg_id, from_kind=K)
             L.append(line)
         L.append("")
 
@@ -1192,7 +1199,7 @@ def render_algorithm(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
     L += json_ld(ld)
 
     if row["short_description"]:
-        L += [md_escape(row["short_description"]), ""]
+        L += [site.methods_md(row["short_description"], row["id"], from_kind=K), ""]
 
     L += ["| | |", "|---|---|"]
     # Family is emitted separately, below: it is a LINK for the families that
@@ -1989,7 +1996,7 @@ def render_subdomain(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
         if date:
             line += f" ({str(date)[:4]})"
         if descr:
-            line += f": {md_escape(descr)}"
+            line += ": " + site.methods_md(descr, alg_id, from_kind=K)
         L.append(line)
     L.append("")
 
@@ -2108,7 +2115,7 @@ def render_family(site: Site, fam: dict, ctx: dict) -> tuple[str, float]:
         if m["first_pub"]:
             line += f" ({str(m['first_pub'])[:4]})"
         if m["descr"]:
-            line += f": {md_escape(m['descr'])}"
+            line += ": " + site.methods_md(m["descr"], m["id"], from_kind=K)
         L.append(line)
     L.append("")
 
@@ -2462,14 +2469,23 @@ def load(conn: sqlite3.Connection) -> dict:
     # usage_lines(). evidence is a JSON list of {field, url, quote}.
     d["usage"] = {r["algorithm_id"]: dict(r) for r in q(
         "SELECT * FROM algorithm_usage ORDER BY algorithm_id")}
-    # Every method's name and aliases, for linking the methods a usage note
-    # mentions (notes_md). Longest first, so the regex prefers "pNovo 3" to
-    # "pNovo"; a string two methods share is dropped rather than guessed.
+    # Every method's name and aliases, for linking the methods a description
+    # or a usage note mentions (notes_md). Longest first, so the regex prefers
+    # "pNovo 3" to "pNovo"; a string two methods share is dropped rather than
+    # guessed. Two kinds of name are never linked, because they occur in text
+    # that does not mean the method: a multi-word name with an all-lowercase
+    # word is a phrase ("18O labeling", "Constrained de novo sequencing", an
+    # alias of Conovo, describes a different method too), and the words in
+    # UNLINKED_NAMES ("Fusion" is mostly the Orbitrap Fusion instrument).
     owners: dict[str, set[int]] = defaultdict(set)
     for r in q("SELECT id, name, aliases FROM algorithm"):
         for n in [r["name"]] + (r["aliases"] or "").split(","):
-            if len(n.strip()) >= 3:
-                owners[n.strip()].add(r["id"])
+            n = n.strip()
+            words = n.split()
+            if (len(n) < 3 or n in UNLINKED_NAMES
+                    or (len(words) > 1 and any(re.fullmatch(r"[a-z]{2,}", w) for w in words))):
+                continue
+            owners[n].add(r["id"])
     d["note_names"] = sorted(((n, next(iter(i))) for n, i in owners.items() if len(i) == 1),
                              key=lambda t: (-len(t[0]), t[0]))
 
@@ -3013,6 +3029,7 @@ def main() -> int:
     conn = sqlite3.connect(DB_PATH)
     site = Site(conn)
     d = load(conn)
+    site.method_names = d["note_names"]
 
     written: dict[str, int] = {}
     # Every path this run produced, so anything else under a generated

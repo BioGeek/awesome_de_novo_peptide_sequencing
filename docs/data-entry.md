@@ -278,10 +278,17 @@ The vocabulary, enforced by CHECK constraints where it is closed:
   file someone downloaded, so the page and the table say `released` whatever
   the documentation claims.
 
-**A method a note names is linked for you.** `notes_md()` in
-`build_pages.py` links the first mention of every catalog method, by name or
-alias, so write "the GUI is the separate CasanovoGUI project" and the page
-links CasanovoGUI's page. Anything else a note names (a tool that is NOT in
+**A method a note or a description names is linked for you.** `notes_md()`
+in `build_pages.py` links the first mention of every catalog method, by name
+or alias, in a usage note and in `algorithm.short_description` wherever it is
+shown (the method's page, and the method lists on publication, family and
+application-area pages), so write "the GUI is the separate CasanovoGUI
+project" and the page links CasanovoGUI's page. Two kinds of name are never
+linked: a multi-word name or alias with an all-lowercase word, which is a
+phrase that also occurs in its ordinary sense ("18O labeling", "Constrained
+de novo sequencing"), and the words in `UNLINKED_NAMES` ("Fusion", nearly
+always the Orbitrap Fusion). An alias meant to be linked should be written
+as a name. Anything else a note names (a tool that is NOT in
 the catalog, a repository, a Hugging Face Space, a Zenodo record, a PyPI
 package) gets an explicit Markdown link in the note,
 `[nf-ms-dda-casanovo](https://github.com/...)`, which is kept as written. A
