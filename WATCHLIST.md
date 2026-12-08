@@ -3,12 +3,13 @@
 Tools that belong in the catalog but cannot be added yet, and things deliberately
 left out. Keep it short: this is a note, not a process.
 
-Every one of the 841 `algorithm` rows has at least one linked publication, because
+Every one of the 842 `algorithm` rows has at least one linked publication, because
 `publication_algorithm` is how an algorithm gets its authors, its date on the
 swim-lanes, its venue and its place in the citation graph. A tool with no
 manuscript would have no date to plot and an empty Authors section on its
-generated page. The only repository-only entry in the catalog is
-`jingbo02 Awesome-Denovo-Peptide-Sequencing`, a `kind='meta'` link collection, and
+generated page. The only repository-only entries in the catalog are two `kind='meta'` link
+collections, `jingbo02 Awesome-Denovo-Peptide-Sequencing` and
+`Zenteomics awesome-proteomics`, and
 the weakest method-level precedent is DiffNovo-DIA, backed by a thesis. So a method
 waits here until it has something citable.
 

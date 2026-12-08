@@ -3895,6 +3895,7 @@ INSERT INTO author VALUES(4008,'Dagmar A. Brüggemann',NULL,NULL,NULL,NULL,'0000
 INSERT INTO author VALUES(4009,'Yifei Shen',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4010,'Lucija Vujević',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4011,'Karla Košpić',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(4012,'Enes K. Ergin',NULL,NULL,NULL,NULL,'0000-0001-9810-7399','A5053649643');
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -12344,6 +12345,7 @@ INSERT INTO algorithm VALUES(842,'Casanovo-tims',NULL,NULL,'Transformer (AR)','C
 INSERT INTO algorithm VALUES(843,'Animal protein markers in meat analogues',NULL,NULL,NULL,'Marker peptides found by PEAKS de novo sequencing and database search of LC-HR-MS/MS data, then measured by scheduled MRM, to detect meat, blood plasma, collagen, milk and egg in vegan and vegetarian meat analogues down to 0.1% (w/w); candidate markers proposed for bovine offal.','downstream-application',0,'DDA',NULL,'food-authentication');
 INSERT INTO algorithm VALUES(844,'Bovine offal peptide markers',NULL,NULL,NULL,'Heat-stable tryptic marker peptides for bovine heart, kidney, liver, lung and spleen in minced beef: QToF data run through PEAKS de novo sequencing and Bos taurus database search, 54 de novo-only sequences kept as fallback candidates, then checked by EPI scans and scheduled MRM on a QTrap; 17 new markers and 5 confirmed from the literature.','downstream-application',0,'DDA',NULL,'food-authentication');
 INSERT INTO algorithm VALUES(845,'Deep learning de novo sequencing review (Shen 2026)',NULL,NULL,NULL,'Reviews deep-learning de novo peptide sequencing from DeepNovo on, organising models by encoder, inference, decoder, training strategy and constraint embedding, with attention to PTM-aware inference.','review',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(846,'Zenteomics awesome-proteomics',NULL,'https://awesome.zenteomics.com/',NULL,'Curated, searchable list of proteomics tools, databases and workflows by Enes K. Ergin (Zenteomics), whose AI & Machine Learning in Proteomics section has a de novo sequencing subsection (Casanovo, InstaNovo, Modanovo, DiNovo, Transformer-DIA, NovoRank). Kindred meta-resource covering all of proteomics, where this catalog covers one field in depth.','meta',NULL,NULL,NULL,NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13377,6 +13379,7 @@ INSERT INTO publication VALUES(1020,'Heat-stable peptide markers for bovine hear
 INSERT INTO publication VALUES(1021,'Deep Learning for De Novo Peptide Sequencing: Decoding Paradigms, Evidence Utilization, and PTM-Aware Inference','2026-12-03','10.70267/cai.v3n7.7582','Zeus Press','De novo peptide sequencing is a core technology in proteomics that infers peptide sequences directly from tandem mass spectrometry (MS/MS) spectra, and plays an indispensable role in a broad spectrum of contexts, ranging from new protein discovery and post-translational modification characterization to large-scale proteomics profiling. In 2017, DeepNovo pioneered the application of deep learning in this field. In 2022, Casanovo established the Transformer architecture, after which the field entered a period of rapid technological iteration, giving rise to diverse decoding paradigms including non-autoregressive, semi-autoregressive, graph-guided and other. With the proliferation of models in the field, most existing studies focus on technical innovations of individual models, lacking a systematic review of the technological evolution trajectory. To address this gap, this review provides a standardized and modular systematization to define advancement tendency of deep learning models, and delineate five distinct dimensions: (1) encoder module, (2) inference module (3) decoder module, (4) training strategy module, (5) constraint embedding module. Subsequently, this review will dissect deep learning models across there dimensions, providing a clear direction for future development.','https://doi.org/10.70267/cai.v3n7.7582','Computers and Artificial Intelligence','peer-reviewed',NULL,'openalex','2026-12-07');
 INSERT INTO publication VALUES(1022,'An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing','2026-11-28','10.17537/icmbb26.54','IMPB RAS - Branch of KIAM RAS','An ablation study of the architecture of the developed non-autoregressive PowerNovo2 model revealed that its high performance is due to the integrated action of all key architectural components, including the knapsack algorithm, the assumption of a normal latent space distribution, and controlled latent noise regularization. Removing or modifying any of these components of the developed model architecture results in a significant decrease in prediction accuracy, confirming their synergistic role in ensuring stable and accurate peptide sequencing. PowerNovo2 combines generative flow and variational inference, addressing the limitations of autoregressive models and enabling efficient parallel decoding. The model demonstrates particularly high accuracy on rare, long peptides and low-resolution spectra, making it a promising tool for complex proteomic tasks. The open-source availability of PowerNovo2 with pre-trained weights facilitates the widespread adoption of generative flow models in proteomics and stimulates the further development of neural network solutions for peptide sequencing.','https://doi.org/10.17537/icmbb26.54','Proceedings of the International Conference "Mathematical Biology and Bioinformatics"','peer-reviewed',NULL,'pdf','2026-12-07');
 INSERT INTO publication VALUES(1023,'Directed peptide fragmentation enables de novo sequencing for biotypization of complex proteomes','2026-06-15',NULL,NULL,'De novo peptide sequencing is a powerful method for protein identification that does not rely on sequence databases, allowing the analysis of novel proteins, sequence variations, and organisms not represented in existing proteome databases. However, its wider use is constrained by incomplete and ambiguous fragment ion series produced during tandem mass spectrometry, which reduces sequence readout and confidence in peptide assignment. These limitations are especially significant for biotypization tasks, such as species identification in mixed or processed samples. To overcome this, we developed a peptide derivatization strategy based on N-terminal modification with 4-formylbenzene-1,3-disulfonic acid (4-FBDA), enabling chemically activated fragmentation and improving performance in both positive and negative electrospray ionization modes. The derivatization protocol was optimized on a set of 13 proteins covering a broad molecular weight range and structural complexity, and evaluated using data-independent acquisition (DIA) mass spectrometry. This approach enhanced the formation of complementary b- and y-ion series, significantly increased fragment ion yield, and improved spectral clarity and sequence interpretability in derivatized peptides compared to non-derivatized counterparts, resulting in a marked increase in merged sequence coverage (positive and negative ion modes) from 86.6% to 96.4% on average. To assess its applicability to complex systems, the method was applied at the proteome level across multiple species, enabling the generation of high-quality tandem mass spectra suitable for de novo sequencing. Finally, the approach was extended to the analysis of mixed proteomes in processed meat samples. Enhanced fragmentation and extended peptide sequence readouts support the differentiation of species-specific peptide signatures, enabling biotypization in complex food matrices and providing a robust method for protein identification in complex biological systems.','https://www.croris.hr/crosbi/publikacija/resolve/croris/953353','20th Central and Eastern European Proteomic Conference (CEEPC 2026), Book of Abstracts','abstract',NULL,'pdf','2026-12-07');
+INSERT INTO publication VALUES(1024,'Awesome Proteomics: AI & Machine Learning in Proteomics','2026-05-14',NULL,NULL,NULL,'https://awesome.zenteomics.com/list/ai-machine-learning-in-proteomics/',NULL,'resource',NULL,NULL,'2026-12-08');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19912,6 +19915,7 @@ INSERT INTO publication_author VALUES(1023,4010,3);
 INSERT INTO publication_author VALUES(1023,4011,4);
 INSERT INTO publication_author VALUES(1023,1870,5);
 INSERT INTO publication_author VALUES(1023,845,6);
+INSERT INTO publication_author VALUES(1024,4012,1);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -20119,6 +20123,7 @@ INSERT INTO algorithm_repository VALUES(830,'https://github.com/existstar4-gif/c
 INSERT INTO algorithm_repository VALUES(831,'https://github.com/grandOrgan/Seminovo',0);
 INSERT INTO algorithm_repository VALUES(841,'https://github.com/sword-nan/FragR',0);
 INSERT INTO algorithm_repository VALUES(842,'https://github.com/Noble-Lab/casanovo',0);
+INSERT INTO algorithm_repository VALUES(846,'https://github.com/Zenteomics/awesome-proteomics',0);
 CREATE TABLE publication_impact (
             publication_id INTEGER PRIMARY KEY,
             openalex_id TEXT,
@@ -29597,6 +29602,7 @@ INSERT INTO publication_algorithm VALUES(1020,62,'uses');
 INSERT INTO publication_algorithm VALUES(1021,845,'describes');
 INSERT INTO publication_algorithm VALUES(1022,100,'describes');
 INSERT INTO publication_algorithm VALUES(1023,201,'describes');
+INSERT INTO publication_algorithm VALUES(1024,846,'describes');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -79545,9 +79551,9 @@ DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
 INSERT INTO sqlite_sequence VALUES('affiliation',1466);
-INSERT INTO sqlite_sequence VALUES('author',4011);
-INSERT INTO sqlite_sequence VALUES('algorithm',845);
-INSERT INTO sqlite_sequence VALUES('publication',1023);
+INSERT INTO sqlite_sequence VALUES('author',4012);
+INSERT INTO sqlite_sequence VALUES('algorithm',846);
+INSERT INTO sqlite_sequence VALUES('publication',1024);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''
