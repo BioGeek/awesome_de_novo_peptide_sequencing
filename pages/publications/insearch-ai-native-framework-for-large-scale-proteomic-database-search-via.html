@@ -234,7 +234,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="methods-and-tools" class="level2">
 <h2 class="anchored" data-anchor-id="methods-and-tools">Methods and tools</h2>
 <ul>
-<li><a href="../algorithms/insearch.html">INSearch</a>: Prototype AI-native database search that replaces the combinatorial scan with retrieval. A dual encoder projects experimental spectra and theoretical peptide sequences into one shared latent space under a contrastive objective with variance regularisation to prevent feature collapse, and an alternative alignment-and-uniformity loss; approximate nearest-neighbour search then returns the top-k candidates, cutting retrieval from the O(S × ρP) of a conventional engine to O(S(log P + K)). Because retrieval is approximate, candidates are re-ranked by InstaNovo’s decoder run in teacher-forcing mode as a scoring function, aggregating residue log-probabilities by geometric mean. On the nine-species benchmark the held-out yeast split reaches Recall@1/5/100 of 60.0/78.9/91.9%, with neural re-scoring lifting Recall@1 to 82.9%; the harder S. brodae proteome reaches only 55.5% Recall@100, pointing to a need for larger-scale training.</li>
+<li><a href="../algorithms/insearch.html">INSearch</a>: Prototype AI-native database search that replaces the combinatorial scan with retrieval. A dual encoder projects experimental spectra and theoretical peptide sequences into one shared latent space under a contrastive objective with variance regularisation to prevent feature collapse, and an alternative alignment-and-uniformity loss; approximate nearest-neighbour search then returns the top-k candidates, cutting retrieval from the O(S × ρP) of a conventional engine to O(S(log P + K)). Because retrieval is approximate, candidates are re-ranked by <a href="../algorithms/instanovo.html">InstaNovo</a>’s decoder run in teacher-forcing mode as a scoring function, aggregating residue log-probabilities by geometric mean. On the nine-species benchmark the held-out yeast split reaches Recall@1/5/100 of 60.0/78.9/91.9%, with neural re-scoring lifting Recall@1 to 82.9%; the harder S. brodae proteome reaches only 55.5% Recall@100, pointing to a need for larger-scale training.</li>
 </ul>
 </section>
 <section id="methods-it-uses" class="level2">
@@ -679,7 +679,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 8 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

@@ -267,12 +267,12 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="../algorithms/novoexd.html">NovoExD</a> (2014): De novo peptide sequencing for ECD/ETD spectra, using a spectrum graph with multiple edge types for the c- and z-ion variants those spectra carry.</li>
 <li><a href="../algorithms/uvnovo.html">UVnovo</a> (2015): UV photodissociation de novo</li>
 <li><a href="../algorithms/t-bruijn-graph-top-down-de-novo-sequencing.html">T-Bruijn graph top-down de novo sequencing</a> (2015): De novo sequencing from TOP-DOWN spectra, where the whole protein is fragmented rather than tryptic peptides: derives sequence tags and assembles them through a T-Bruijn graph, evaluated on carbonic anhydrase 2 and an alemtuzumab Fab.</li>
-<li><a href="../algorithms/open-pnovo.html">Open-pNovo</a> (2017): pNovo with thousands of PTMs</li>
-<li><a href="../algorithms/mruninovo.html">MRUniNovo</a> (2017): Hadoop-distributed implementation of UniNovo for efficient de novo peptide sequencing.</li>
+<li><a href="../algorithms/open-pnovo.html">Open-pNovo</a> (2017): <a href="../algorithms/pnovo.html">pNovo</a> with thousands of PTMs</li>
+<li><a href="../algorithms/mruninovo.html">MRUniNovo</a> (2017): Hadoop-distributed implementation of <a href="../algorithms/uninovo.html">UniNovo</a> for efficient de novo peptide sequencing.</li>
 <li><a href="../algorithms/symmetric-difference-scoring-model.html">Symmetric difference scoring model</a> (2017): Scores a candidate sequence by the symmetric difference between the masses it explains and the masses actually measured, penalising an explained mass that was not observed as well as an observed mass left unexplained. Earlier scoring models only maximised the number of explained masses.</li>
 <li><a href="../algorithms/retention-time-aware-de-novo-sequencing.html">Retention-time-aware de novo sequencing</a> (2018): Extends the symmetric difference scoring model with the chromatographic retention time, asking for a sequence consistent with both the fragment spectrum and the observed elution time. Develops an algorithm for each of three retention-time prediction models.</li>
 <li><a href="../algorithms/cyclonovo.html">CycloNovo</a> (2019): Cyclopeptide sequencing</li>
-<li><a href="../algorithms/swpepnovo.html">SWPepNovo</a> (2019): Parallelises a PepNovo-style scoring search across the Sunway many-core architecture, using a two-level task partition and a load-balancing scheme to keep the compute elements busy. Targets the case where the spectrum dataset, not the algorithm, is the bottleneck. From the same Hunan group as MRUniNovo.</li>
+<li><a href="../algorithms/swpepnovo.html">SWPepNovo</a> (2019): Parallelises a PepNovo-style scoring search across the Sunway many-core architecture, using a two-level task partition and a load-balancing scheme to keep the compute elements busy. Targets the case where the spectrum dataset, not the algorithm, is the bottleneck. From the same Hunan group as <a href="../algorithms/mruninovo.html">MRUniNovo</a>.</li>
 <li><a href="../algorithms/maxnovo.html">MaxNovo</a> (2021): MaxQuant spectrum-graph de novo</li>
 <li><a href="../algorithms/protein-acrobat.html">Protein Acrobat</a> (2022): De novo peptide sequencing tool from the Cindrić group, coupling MALDI-TOF/TOF fragmentation of chemically activated peptides with de novo sequence elucidation and NCBInr alignment for organism identification (bacteria, viruses, meat-species markers).</li>
 <li><a href="../algorithms/novocrf.html">NovoCRF</a> (2026): A conditional random field whose states are prefix masses, so every path is a peptide within 0.06 Da of the precursor; a 310k-parameter scorer of physics-derived ion-match features is trained with exact global normalization over all mass-feasible peptides, decoded by exact k-best search and reranked by two BiGRUs.</li>
@@ -780,7 +780,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 8 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

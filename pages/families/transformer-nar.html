@@ -238,7 +238,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="../algorithms/omninovo.html">OmniNovo</a> (2025): PTM-aware NAR</li>
 <li><a href="../algorithms/prime-diffnovo.html">Prime-DiffNovo</a> (2026): Non-autoregressive Transformer de novo peptide sequencer with a diffusion-based refinement step at inference time: the NAR pass drafts a full sequence in parallel, and the diffusion loop iteratively corrects residue predictions to sharpen accuracy.</li>
 <li><a href="../algorithms/foxnovo.html">FoxNovo</a> (2026): Non-autoregressive de novo sequencer specialised for HLA-I immunopeptides. Uses dual-token m/z encoding (integer + decimal vocabularies, ~4k tokens instead of ~3M fine-grained bins) in the spectrum encoder, then dynamic-programming top-K decoding over the NAR probability matrix to enforce exact precursor-mass constraints. Reaches &gt;90% peptide accuracy at ~2,800 spectra/s, over 100x faster than the beam-search baseline, and was used to re-analyse 168M spectra from 4,423 raw files in 18 h on one GPU, recovering 41 of 42 targeted-MS-validated non-canonical peptides.</li>
-<li><a href="../algorithms/scopenovo.html">ScopeNovo</a> (2026): Spectral-library reranking of π-PrimeNovo candidates</li>
+<li><a href="../algorithms/scopenovo.html">ScopeNovo</a> (2026): Spectral-library reranking of <a href="../algorithms/pi-primenovo.html">π-PrimeNovo</a> candidates</li>
 <li><a href="../algorithms/encnovo.html">EncNovo</a> (2026): Non-autoregressive sequencer built on a BERT-style encoder-only Transformer: precursor attributes, spectral peaks and the sequence-prediction tokens are encoded together in one encoder, with residual attention and a peak mass-difference bias added to self-attention.</li>
 </ul>
 </section>
@@ -694,7 +694,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 2 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 8 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
