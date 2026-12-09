@@ -5,9 +5,20 @@
   <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"/>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
   <rights>CC BY 4.0</rights>
+  <entry>
+    <title>De novo sequencing of chimeric spectra using Casanovo</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-of-chimeric-spectra-using-casanovo.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-of-chimeric-spectra-using-casanovo.html</id>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <author><name>Yuhui Hong, Isha Gokhale, Justin Sanders et al.</name></author>
+    <category term="Casanovo-chim"/>
+    <category term="Casanovo"/>
+    <summary>74th ASMS Conference on Mass Spectrometry and Allied Topics, 2026-05-31, presentation. Describes Casanovo-chim. Uses Casanovo.</summary>
+  </entry>
   <entry>
     <title>Awesome Proteomics: AI &amp; Machine Learning in Proteomics</title>
     <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/awesome-proteomics-ai-machine-learning-in-proteomics.html"/>
@@ -529,15 +540,5 @@
     <author><name>Scott A. Robotham</name></author>
     <category term="UVnovo"/>
     <summary>2015-01-01, thesis. Describes UVnovo. Although in silico database search methods remain more popular for shotgun proteomics methods, de novo sequencing offers the ability to identify proteins lacking sequenced genomes and ones with subtle splice variants or truncations. Ultraviolet photodissociation (UVPD) of peptides derivatized by selective attachment of a chromophore at the N-terminus generated characteristic series of y ions. The UVPD spectra of the chromophore-labelled peptides were simplified and thus amenable to de novo sequencing. E.coli lysates were modified by the use of carbamylation and the attachment of a UV…</summary>
-  </entry>
-  <entry>
-    <title>Isotopic Differentiation Protocol, a Selective Extraction of C- and N-Terminal Ions in ESI-Ms/Ms De Novo Peptide Sequencing</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/isotopic-differentiation-protocol-a-selective-extraction-of-c-and-n-terminal.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/isotopic-differentiation-protocol-a-selective-extraction-of-c-and-n-terminal.html</id>
-    <published>2026-10-05T00:00:00Z</published>
-    <updated>2026-10-05T00:00:00Z</updated>
-    <author><name>Mako Fujii</name></author>
-    <category term="Isotopic differentiation protocol (IDP)"/>
-    <summary>Natural Products Chemistry &amp; Research, 2015-01-31, peer-reviewed. Describes Isotopic differentiation protocol (IDP). Simple and selective extraction method of C- and N-terminal ions in ESI-MS/MS analyses, named isotopic differentiation protocol (IDP), was developed. It takes advantage of the mass-difference between the isotopologues after methyl and deuterated methyl ester formations at the C-terminal carboxylic acid or acetamide and deuterated acetamide formations at the N-terminal amines. This method distinguishes the N-terminal and C-terminal ions in principle to facilitate the de novo peptide sequencing. An application with non-ribosomal depsipeptide plipastatin revealed that a pair of the peptide and…</summary>
   </entry>
 </feed>
