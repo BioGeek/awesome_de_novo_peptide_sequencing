@@ -66,3 +66,21 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run publish.yml --ref main
+
+      # The maintainer's CV and homepage (BioGeek/biogeek.github.io) quote
+      # InstaNovo's standing from these tables; its update-instanovo-facts
+      # workflow recomputes it from denovo.db. GITHUB_TOKEN cannot reach another
+      # repository, so this needs SITE_DISPATCH_TOKEN: a fine-grained PAT scoped
+      # to biogeek.github.io with Contents: read and write. Without the secret the
+      # step is skipped and that workflow's own Tuesday schedule picks the change
+      # up a day later.
+      - name: Tell the personal site the benchmark data changed
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "SITE_DISPATCH_TOKEN not set; biogeek.github.io will catch up on its weekly schedule."
+            exit 0
+          fi
+          gh api repos/BioGeek/biogeek.github.io/dispatches -f event_type=benchmarks-refreshed
