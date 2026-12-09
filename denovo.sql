@@ -79498,8 +79498,8 @@ INSERT INTO repository_metrics VALUES('https://github.com/irleader/PointNovo',8,
 INSERT INTO repository_metrics VALUES('https://github.com/nh2tran/DeepNovoAA',12,7,0,0,0,0,'2020-11-26T03:52:51Z','2026-12-07T18:05:49','v1.0.0',0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/bbehsaz/cyclonovo',10,0,3,0,0,0,'2020-09-29T03:24:38Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/volpato30/DeepNovoV2',27,17,5,0,0,0,'2019-05-21T20:32:37Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
-INSERT INTO repository_metrics VALUES('https://github.com/protdb/PowerNovo2',4,0,1,0,0,0,'2026-11-12T14:45:08Z','2026-12-07T18:05:49',NULL,0,'MIT');
-INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',209,91,23,320,17,359,'2026-12-04T04:10:12Z','2026-12-08T17:16:31','v5.2.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/protdb/PowerNovo2',4,0,1,0,0,0,'2026-12-09T17:54:36Z','2026-12-09T19:30:04',NULL,0,'MIT');
+INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',210,91,23,320,17,359,'2026-12-04T04:10:12Z','2026-12-09T19:30:04','v5.2.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Biocomputing-Research-Group/DiffNovo',2,0,0,0,0,0,'2025-01-08T20:53:03Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA',6,2,0,2,0,0,'2026-05-24T18:02:30Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/guomics-lab/MassNet-DDA',15,9,0,5,0,7,'2026-08-19T05:02:25Z','2026-12-07T18:05:49','v1.1',0,'NOASSERTION');
@@ -79507,7 +79507,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/
 INSERT INTO repository_metrics VALUES('https://github.com/usr922/LIPNovo',9,1,1,0,0,0,'2025-05-26T03:21:36Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/qiyueliuhuo8/TSARseqNovo',7,1,2,0,0,0,'2024-12-26T15:55:41Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/ProteomeTeam/NovoB',2,2,2,4,1,0,'2025-05-07T06:14:46Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/PHOENIXcenter/pi-HelixNovo',14,5,0,3,0,0,'2026-06-26T07:24:53Z','2026-12-07T18:05:49','pi-HelixNovo-v1.1',0,NULL);
+INSERT INTO repository_metrics VALUES('https://github.com/PHOENIXcenter/pi-HelixNovo',14,4,0,3,0,0,'2026-06-26T07:24:53Z','2026-12-09T19:30:04','pi-HelixNovo-v1.1',0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/gagneurlab/spectralis',17,8,5,1,0,0,'2024-10-01T09:58:14Z','2026-12-07T18:05:49','v1.0.0',0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/ContraNovo',24,3,1,8,0,0,'2024-03-15T05:43:26Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/lkytal/PepNet',41,12,8,3,0,0,'2026-06-10T11:19:11Z','2026-12-07T18:05:49','v0.0.1',0,NULL);
@@ -79533,7 +79533,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/Multiomics-Analytics-G
 INSERT INTO repository_metrics VALUES('https://github.com/fennomix/fennomix.novo',5,0,1,3,0,24,'2026-08-25T06:32:35Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/InstaNovo-FM',14,3,3,1,7,20,'2026-11-19T20:17:09Z','2026-12-07T18:05:49','v0.1.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/cguetot/cms',0,0,0,0,0,0,'2025-03-27T16:18:12Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/snijderlab/stitch',33,3,22,238,0,2,'2024-10-15T11:26:17Z','2026-12-07T18:05:49','v1.5.0',0,'MIT');
+INSERT INTO repository_metrics VALUES('https://github.com/snijderlab/stitch',34,3,22,238,0,2,'2024-10-15T11:26:17Z','2026-12-09T19:30:04','v1.5.0',0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/OmniNovo',32,3,1,7,0,1,'2026-09-20T04:34:25Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/pi-PrimeNovo',11,1,1,0,1,0,'2025-01-05T10:47:22Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/PHOENIXcenter/pi-PrimeNovo',48,8,0,15,0,4,'2026-02-27T06:34:50Z','2026-12-07T18:05:49',NULL,0,'MIT');
@@ -79583,7 +79583,8 @@ INSERT INTO repository_metrics VALUES('https://github.com/volpato30/NovoCRF-rele
 INSERT INTO repository_metrics VALUES('https://github.com/grandOrgan/Seminovo',2,0,0,0,0,0,'2026-07-27T08:59:16Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanovo-tmtpro',0,0,0,0,0,0,'2026-11-24T01:07:56Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA_SeqFiller_Inference',0,0,0,0,0,0,'2026-02-20T04:54:23Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',14,0,2,1,0,5,'2026-12-08T07:59:51Z','2026-12-08T17:16:31',NULL,0,'CC0-1.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',15,0,2,1,0,5,'2026-12-08T19:17:58Z','2026-12-09T19:30:04',NULL,0,'CC0-1.0');
+INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,0,0,0,0,0,'2026-12-09T05:58:04Z','2026-12-09T19:30:04',NULL,0,NULL);
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
