@@ -3,7 +3,7 @@
 Tools that belong in the catalog but cannot be added yet, and things deliberately
 left out. Keep it short: this is a note, not a process.
 
-Every one of the 842 `algorithm` rows has at least one linked publication, because
+Every one of the 843 `algorithm` rows has at least one linked publication, because
 `publication_algorithm` is how an algorithm gets its authors, its date on the
 swim-lanes, its venue and its place in the citation graph. A tool with no
 manuscript would have no date to plot and an empty Authors section on its
@@ -381,6 +381,17 @@ recording its numbers:
   *de novo* results, and CoSpred has no such use on record, so a spectrum
   predictor is not in scope by virtue of being one. Revisit if a paper uses it to
   rescore or validate *de novo* candidates.
+
+- **Koina** (Lautenbacher et al., "Koina: democratizing machine learning for
+  proteomics research", Nature Communications 16, 9933, 2025,
+  `10.1038/s41467-025-64870-5`). A server that hosts spectrum, retention-time
+  and other predictors (Prosit, MS2PIP, AlphaPeptDeep, 3DMolMS) behind one
+  API. Surfaced from Yuhui Hong's homepage on 2026-12-09, along with her
+  small-molecule papers, which are out of scope. Out for the CoSpred reason:
+  it serves predictions for library and database search, and nothing on
+  record uses it on *de novo* results. Oktoberfest calls it, so it is one
+  step behind publication 993's rescorer; revisit if a *de novo* paper names
+  it directly.
 
 - **"De Novo Peptide Sequencing by Tandem Mass Spectrometry"**, ResolveMass
   Laboratories Inc. (<https://resolvemass.ca/de-novo-peptide-sequencing-by-tandem-mass-spectrometry/>),

@@ -844,6 +844,7 @@ algorithms	843	animal-protein-markers-in-meat-analogues
 algorithms	844	bovine-offal-peptide-markers
 algorithms	845	deep-learning-de-novo-sequencing-review-shen-2026
 algorithms	846	zenteomics-awesome-proteomics
+algorithms	847	casanovo-chim
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4735,6 +4736,8 @@ authors	4009	yifei-shen
 authors	4010	lucija-vujevic
 authors	4011	karla-kospic
 authors	4012	enes-k-ergin
+authors	4013	yuhui-hong
+authors	4014	isha-gokhale
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -7503,6 +7506,7 @@ publications	1021	deep-learning-for-de-novo-peptide-sequencing-decoding-paradigm
 publications	1022	an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision
 publications	1023	directed-peptide-fragmentation-enables-de-novo-sequencing-for-biotypization-of
 publications	1024	awesome-proteomics-ai-machine-learning-in-proteomics
+publications	1025	de-novo-sequencing-of-chimeric-spectra-using-casanovo
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics
@@ -7829,3 +7833,4 @@ venues	1012	biochemical-journal
 venues	1014	neurips-2026
 venues	1021	computers-and-artificial-intelligence
 venues	1023	20th-central-and-eastern-european-proteomic-conference-ceepc-2026-book-of
+venues	1025	74th-asms-conference-on-mass-spectrometry-and-allied-topics

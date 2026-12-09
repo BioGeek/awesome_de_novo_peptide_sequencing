@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 128,
-  "text": "128",
+  "value": 129,
+  "text": "129",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -410,6 +410,10 @@
    {
     "label": "Casanovo-TMT (2026): Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides",
     "href": "../publications/casanovo-tmt-deep-learning-based-de-novo-sequencing-of-tmtpro-labeled-peptides.html"
+   },
+   {
+    "label": "Casanovo-chim (2026): De novo sequencing of chimeric spectra using Casanovo",
+    "href": "../publications/de-novo-sequencing-of-chimeric-spectra-using-casanovo.html"
    },
    {
     "label": "CausalNovo (2026): CausalNovo: Advancing De Novo Peptide Sequencing via a Causality-Informed Framework",
@@ -1022,8 +1026,8 @@
   "items_kind": "papers"
  },
  "n_unread": {
-  "value": 10,
-  "text": "10",
+  "value": 11,
+  "text": "11",
   "desc": "Papers not read for this page: no full text in the library, or added since it was last read",
   "made_by": [
    "papers.jsonl"
@@ -1072,6 +1076,10 @@
    {
     "label": "Casanovo, Casanovo-tims (2026): Instrument-specific learning improves de novo peptide sequencing from timsTOF spectra",
     "href": "../publications/instrument-specific-learning-improves-de-novo-peptide-sequencing-from-timstof.html"
+   },
+   {
+    "label": "Casanovo-chim (2026): De novo sequencing of chimeric spectra using Casanovo",
+    "href": "../publications/de-novo-sequencing-of-chimeric-spectra-using-casanovo.html"
    },
    {
     "label": "PowerNovo2 (2026): An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing",

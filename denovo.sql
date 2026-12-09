@@ -3896,6 +3896,8 @@ INSERT INTO author VALUES(4009,'Yifei Shen',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4010,'Lucija Vujević',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4011,'Karla Košpić',NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO author VALUES(4012,'Enes K. Ergin',NULL,NULL,NULL,NULL,'0000-0001-9810-7399','A5053649643');
+INSERT INTO author VALUES(4013,'Yuhui Hong',NULL,NULL,NULL,NULL,'0000-0002-5647-9714','A5101428527');
+INSERT INTO author VALUES(4014,'Isha Gokhale',NULL,NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -11498,6 +11500,9 @@ INSERT INTO author_affiliation VALUES(172,1466);
 INSERT INTO author_affiliation VALUES(173,1466);
 INSERT INTO author_affiliation VALUES(4010,449);
 INSERT INTO author_affiliation VALUES(4011,1399);
+INSERT INTO author_affiliation VALUES(4014,47);
+INSERT INTO author_affiliation VALUES(4013,47);
+INSERT INTO author_affiliation VALUES(92,47);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12346,6 +12351,7 @@ INSERT INTO algorithm VALUES(843,'Animal protein markers in meat analogues',NULL
 INSERT INTO algorithm VALUES(844,'Bovine offal peptide markers',NULL,NULL,NULL,'Heat-stable tryptic marker peptides for bovine heart, kidney, liver, lung and spleen in minced beef: QToF data run through PEAKS de novo sequencing and Bos taurus database search, 54 de novo-only sequences kept as fallback candidates, then checked by EPI scans and scheduled MRM on a QTrap; 17 new markers and 5 confirmed from the literature.','downstream-application',0,'DDA',NULL,'food-authentication');
 INSERT INTO algorithm VALUES(845,'Deep learning de novo sequencing review (Shen 2026)',NULL,NULL,NULL,'Reviews deep-learning de novo peptide sequencing from DeepNovo on, organising models by encoder, inference, decoder, training strategy and constraint embedding, with attention to PTM-aware inference.','review',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(846,'Zenteomics awesome-proteomics',NULL,'https://awesome.zenteomics.com/',NULL,'Curated, searchable list of proteomics tools, databases and workflows by Enes K. Ergin (Zenteomics), whose AI & Machine Learning in Proteomics section has a de novo sequencing subsection (Casanovo, InstaNovo, Modanovo, DiNovo, Transformer-DIA, NovoRank). Kindred meta-resource covering all of proteomics, where this catalog covers one field in depth.','meta',NULL,NULL,NULL,NULL);
+INSERT INTO algorithm VALUES(847,'Casanovo-chim',NULL,NULL,'Transformer (AR)','Casanovo extended to sequence chimeric spectra: one output holds both co-isolated peptides, split by a separator token, trained with a permutation-invariant loss and followed by post-processing that corrects each peptide''s charge. Trained and tested on about 5 million spectra from ten species, 53% of them chimeric, annotated by MSFragger DDA+. At precision 0.8 it finds 17,281 more unique peptides than a non-chimeric Casanovo (about 37% more), and it beats a two-pass baseline that subtracts the first peptide''s peaks and sequences the rest.','algorithm',1,'DDA','Casanovo-Chim',NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13380,6 +13386,7 @@ INSERT INTO publication VALUES(1021,'Deep Learning for De Novo Peptide Sequencin
 INSERT INTO publication VALUES(1022,'An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing','2026-11-28','10.17537/icmbb26.54','IMPB RAS - Branch of KIAM RAS','An ablation study of the architecture of the developed non-autoregressive PowerNovo2 model revealed that its high performance is due to the integrated action of all key architectural components, including the knapsack algorithm, the assumption of a normal latent space distribution, and controlled latent noise regularization. Removing or modifying any of these components of the developed model architecture results in a significant decrease in prediction accuracy, confirming their synergistic role in ensuring stable and accurate peptide sequencing. PowerNovo2 combines generative flow and variational inference, addressing the limitations of autoregressive models and enabling efficient parallel decoding. The model demonstrates particularly high accuracy on rare, long peptides and low-resolution spectra, making it a promising tool for complex proteomic tasks. The open-source availability of PowerNovo2 with pre-trained weights facilitates the widespread adoption of generative flow models in proteomics and stimulates the further development of neural network solutions for peptide sequencing.','https://doi.org/10.17537/icmbb26.54','Proceedings of the International Conference "Mathematical Biology and Bioinformatics"','peer-reviewed',NULL,'pdf','2026-12-07');
 INSERT INTO publication VALUES(1023,'Directed peptide fragmentation enables de novo sequencing for biotypization of complex proteomes','2026-06-15',NULL,NULL,'De novo peptide sequencing is a powerful method for protein identification that does not rely on sequence databases, allowing the analysis of novel proteins, sequence variations, and organisms not represented in existing proteome databases. However, its wider use is constrained by incomplete and ambiguous fragment ion series produced during tandem mass spectrometry, which reduces sequence readout and confidence in peptide assignment. These limitations are especially significant for biotypization tasks, such as species identification in mixed or processed samples. To overcome this, we developed a peptide derivatization strategy based on N-terminal modification with 4-formylbenzene-1,3-disulfonic acid (4-FBDA), enabling chemically activated fragmentation and improving performance in both positive and negative electrospray ionization modes. The derivatization protocol was optimized on a set of 13 proteins covering a broad molecular weight range and structural complexity, and evaluated using data-independent acquisition (DIA) mass spectrometry. This approach enhanced the formation of complementary b- and y-ion series, significantly increased fragment ion yield, and improved spectral clarity and sequence interpretability in derivatized peptides compared to non-derivatized counterparts, resulting in a marked increase in merged sequence coverage (positive and negative ion modes) from 86.6% to 96.4% on average. To assess its applicability to complex systems, the method was applied at the proteome level across multiple species, enabling the generation of high-quality tandem mass spectra suitable for de novo sequencing. Finally, the approach was extended to the analysis of mixed proteomes in processed meat samples. Enhanced fragmentation and extended peptide sequence readouts support the differentiation of species-specific peptide signatures, enabling biotypization in complex food matrices and providing a robust method for protein identification in complex biological systems.','https://www.croris.hr/crosbi/publikacija/resolve/croris/953353','20th Central and Eastern European Proteomic Conference (CEEPC 2026), Book of Abstracts','abstract',NULL,'pdf','2026-12-07');
 INSERT INTO publication VALUES(1024,'Awesome Proteomics: AI & Machine Learning in Proteomics','2026-05-14',NULL,NULL,NULL,'https://awesome.zenteomics.com/list/ai-machine-learning-in-proteomics/',NULL,'resource',NULL,NULL,'2026-12-08');
+INSERT INTO publication VALUES(1025,'De novo sequencing of chimeric spectra using Casanovo','2026-05-31','','American Society for Mass Spectrometry','','https://josiehong.github.io/files/2026-asms-slides.pdf','74th ASMS Conference on Mass Spectrometry and Allied Topics','presentation',NULL,NULL,'2026-12-09');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19916,6 +19923,13 @@ INSERT INTO publication_author VALUES(1023,4011,4);
 INSERT INTO publication_author VALUES(1023,1870,5);
 INSERT INTO publication_author VALUES(1023,845,6);
 INSERT INTO publication_author VALUES(1024,4012,1);
+INSERT INTO publication_author VALUES(1025,4013,1);
+INSERT INTO publication_author VALUES(1025,4014,2);
+INSERT INTO publication_author VALUES(1025,89,3);
+INSERT INTO publication_author VALUES(1025,92,4);
+INSERT INTO publication_author VALUES(1025,84,5);
+INSERT INTO publication_author VALUES(1025,95,6);
+INSERT INTO publication_author VALUES(1025,96,7);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -28265,6 +28279,14 @@ INSERT INTO publication_author_affiliation VALUES(1023,4010,449,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1023,4011,1399,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1023,1870,449,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1023,845,449,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,4013,47,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,4014,47,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,92,47,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,84,47,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,96,47,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,89,48,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,95,46,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1025,96,48,1,'pdf');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29603,6 +29625,8 @@ INSERT INTO publication_algorithm VALUES(1021,845,'describes');
 INSERT INTO publication_algorithm VALUES(1022,100,'describes');
 INSERT INTO publication_algorithm VALUES(1023,201,'describes');
 INSERT INTO publication_algorithm VALUES(1024,846,'describes');
+INSERT INTO publication_algorithm VALUES(1025,847,'describes');
+INSERT INTO publication_algorithm VALUES(1025,12,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -79556,9 +79580,9 @@ DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
 INSERT INTO sqlite_sequence VALUES('affiliation',1466);
-INSERT INTO sqlite_sequence VALUES('author',4012);
-INSERT INTO sqlite_sequence VALUES('algorithm',846);
-INSERT INTO sqlite_sequence VALUES('publication',1024);
+INSERT INTO sqlite_sequence VALUES('author',4014);
+INSERT INTO sqlite_sequence VALUES('algorithm',847);
+INSERT INTO sqlite_sequence VALUES('publication',1025);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''
