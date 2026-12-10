@@ -79324,44 +79324,14 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
-INSERT INTO link_check VALUES('http://pfind.org/software/pNovo/',1,'2026-12-07','dns');
-INSERT INTO link_check VALUES('http://proteomics.ucsd.edu/Software/PepNovo/',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('http://www.inbirg.com/ppd/',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('http://www.ti.inf.ethz.ch/pw/software/audens/',1,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://bitbucket.org/incpm/dips',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://chorusproject.org/pages/dashboard.html#/projects/all/1105/experiments',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://repository.hanyang.ac.kr/handle/20.500.11754/174145',1,'2026-12-07','dns');
-INSERT INTO link_check VALUES('http://pfind.org/software/pNovo/index.html',1,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://github.com/AmadeusloveIris/RNovA_SeqFiller_Inference',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD001860',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://github.com/PHOENIXcenter/pi-xNovo',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD006038',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://github.com/sword-nan/FragR',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD012272',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD019004',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD024364',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD025748',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD026600',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD036171',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.21203/rs.3.rs-5858891/v1',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD042704',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD043844',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.5281/zenodo.19347248',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD046471',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD053291',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD055221',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD055269',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD056793',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD057992',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD059329',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD059331',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD060500',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD061460',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD064191',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD066485',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD066663',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD081052',1,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD082222',1,'2026-12-07','404');
+INSERT INTO link_check VALUES('http://proteomics.ucsd.edu/Software/PepNovo/',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('http://www.ti.inf.ethz.ch/pw/software/audens/',2,'2026-12-07','dns');
+INSERT INTO link_check VALUES('https://bitbucket.org/incpm/dips',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://chorusproject.org/pages/dashboard.html#/projects/all/1105/experiments',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://repository.hanyang.ac.kr/handle/20.500.11754/174145',2,'2026-12-07','dns');
+INSERT INTO link_check VALUES('https://github.com/PHOENIXcenter/pi-xNovo',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://doi.org/10.21203/rs.3.rs-5858891/v1',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://doi.org/10.5281/zenodo.19347248',2,'2026-12-07','404');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
