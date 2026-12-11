@@ -255,8 +255,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Ships in the same instanovo package as <a href="instanovo.html">InstaNovo</a>; refinement runs by default in `instanovo predict` or alone via `instanovo diffusion predict`, which takes another model’s predictions CSV; checkpoints are CC BY-NC-SA 4.0.</p>
-<p>As the tool’s own documentation states it, read on 2026-12-07: <a href="https://github.com/instadeepai/instanovo">instadeepai/instanovo</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/tutorials/getting_started.md">instadeepai/instanovo (getting_started.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/notebooks/getting_started_with_instanovo.ipynb">instadeepai/instanovo (getting_started_with_instanovo.ipynb)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/explanation/spectrum_data_frame.md">instadeepai/instanovo (spectrum_data_frame.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/development/setup.md">instadeepai/instanovo (setup.md)</a>.</p>
+<p>Ships in the same instanovo package as <a href="instanovo.html">InstaNovo</a>. From v1.3.0 `instanovo predict` refines only with `–with-refinement` (up to v1.2.2 it refined by default); `instanovo diffusion predict` runs it alone or on another model’s predictions CSV. The v1.3.0 checkpoint is an alpha, part-way through distillation to 20 diffusion steps. DDA only. Checkpoints are CC BY-NC-SA 4.0.</p>
+<p>As the tool’s own documentation states it, read on 2026-12-11: <a href="https://github.com/instadeepai/instanovo">instadeepai/instanovo</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/tutorials/getting_started.md">instadeepai/instanovo (getting_started.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/notebooks/getting_started_with_instanovo.ipynb">instadeepai/instanovo (getting_started_with_instanovo.ipynb)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/explanation/spectrum_data_frame.md">instadeepai/instanovo (spectrum_data_frame.md)</a>, <a href="https://github.com/instadeepai/instanovo/blob/main/docs/development/setup.md">instadeepai/instanovo (setup.md)</a>.</p>
 </section>
 <section id="code" class="level2">
 <h2 class="anchored" data-anchor-id="code">Code</h2>
@@ -264,6 +264,56 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://github.com/instadeepai/instanovo" class="uri">https://github.com/instadeepai/instanovo</a> · licence Apache-2.0 · latest release <code>1.2.2</code></li>
 </ul>
 <p>Live stars, open issues and last-push figures are on the <a href="../../index.html#code-activity">Code activity chart</a>.</p>
+</section>
+<section id="checkpoints" class="level2">
+<h2 class="anchored" data-anchor-id="checkpoints">Checkpoints</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Trained on</th>
+<th>Host</th>
+<th>Licence</th>
+<th>Size</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1.5 yeast</td>
+<td>HC-PT, fine-tuned on nine-species excluding yeast</td>
+<td><a href="https://github.com/instadeepai/InstaNovo/releases/download/0.1.5/instanovoplus_yeast.zip">GitHub release</a></td>
+<td>CC-BY-NC-SA-4.0</td>
+<td>631 MB</td>
+<td>live <small>2026-12-11</small></td>
+</tr>
+<tr class="even">
+<td>1.1.0</td>
+<td>~59M spectra: ProteomeTools (all confidence), CompOmics PRIDE, phosphorylation and MassIVE-KB v1</td>
+<td><a href="https://github.com/instadeepai/InstaNovo/releases/download/1.1.3/instanovoplus-v1.1.0.ckpt">GitHub release</a></td>
+<td>CC-BY-NC-SA-4.0</td>
+<td>691 MB</td>
+<td>live <small>2026-12-11</small></td>
+</tr>
+<tr class="odd">
+<td>1.1.0-alpha</td>
+<td>~59M spectra: ProteomeTools (all confidence), CompOmics PRIDE, phosphorylation and MassIVE-KB v1</td>
+<td><a href="https://github.com/instadeepai/InstaNovo/releases/download/1.1.0/instanovoplus-v1.1.0-alpha.ckpt">GitHub release</a></td>
+<td>CC-BY-NC-SA-4.0</td>
+<td>700 MB</td>
+<td>live <small>2026-12-11</small></td>
+</tr>
+<tr class="even">
+<td>1.3.0-alpha</td>
+<td>the cleaned 1.3.0 corpus, as the transformer</td>
+<td><a href="https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovoplus-v1.3.0-alpha.ckpt">GitHub release</a></td>
+<td>CC-BY-NC-SA-4.0</td>
+<td>691 MB</td>
+<td>live <small>2026-12-11</small></td>
+</tr>
+</tbody>
+</table>
+<p>A host marked <em>archival</em> has a DOI and keeps what it is given. The others can move or disappear, which is why they are checked rather than merely listed. <strong>verified</strong> means the bytes were fetched and hashed on the date shown; <strong>live</strong> means only that the host answered when last asked.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
@@ -2874,7 +2924,7 @@ Peptide accuracy
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 8 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
+<p>Created by <a href="https://jeroen.vangoey.be/">Jeroen Van Goey</a><span class="page-updated">, last updated on 11 December 2026</span>. Licensed <a href="https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/LICENSE">CC BY 4.0</a>. If you use this catalog, please cite: Van Goey, J. <em>Awesome De Novo Peptide Sequencing.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.20825736">doi:10.5281/zenodo.20825736</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
