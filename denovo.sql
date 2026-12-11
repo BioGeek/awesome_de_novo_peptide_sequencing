@@ -13387,6 +13387,7 @@ INSERT INTO publication VALUES(1022,'An Ablation Study of the Architecture of th
 INSERT INTO publication VALUES(1023,'Directed peptide fragmentation enables de novo sequencing for biotypization of complex proteomes','2026-06-15',NULL,NULL,'De novo peptide sequencing is a powerful method for protein identification that does not rely on sequence databases, allowing the analysis of novel proteins, sequence variations, and organisms not represented in existing proteome databases. However, its wider use is constrained by incomplete and ambiguous fragment ion series produced during tandem mass spectrometry, which reduces sequence readout and confidence in peptide assignment. These limitations are especially significant for biotypization tasks, such as species identification in mixed or processed samples. To overcome this, we developed a peptide derivatization strategy based on N-terminal modification with 4-formylbenzene-1,3-disulfonic acid (4-FBDA), enabling chemically activated fragmentation and improving performance in both positive and negative electrospray ionization modes. The derivatization protocol was optimized on a set of 13 proteins covering a broad molecular weight range and structural complexity, and evaluated using data-independent acquisition (DIA) mass spectrometry. This approach enhanced the formation of complementary b- and y-ion series, significantly increased fragment ion yield, and improved spectral clarity and sequence interpretability in derivatized peptides compared to non-derivatized counterparts, resulting in a marked increase in merged sequence coverage (positive and negative ion modes) from 86.6% to 96.4% on average. To assess its applicability to complex systems, the method was applied at the proteome level across multiple species, enabling the generation of high-quality tandem mass spectra suitable for de novo sequencing. Finally, the approach was extended to the analysis of mixed proteomes in processed meat samples. Enhanced fragmentation and extended peptide sequence readouts support the differentiation of species-specific peptide signatures, enabling biotypization in complex food matrices and providing a robust method for protein identification in complex biological systems.','https://www.croris.hr/crosbi/publikacija/resolve/croris/953353','20th Central and Eastern European Proteomic Conference (CEEPC 2026), Book of Abstracts','abstract',NULL,'pdf','2026-12-07');
 INSERT INTO publication VALUES(1024,'Awesome Proteomics: AI & Machine Learning in Proteomics','2026-05-14',NULL,NULL,NULL,'https://awesome.zenteomics.com/list/ai-machine-learning-in-proteomics/',NULL,'resource',NULL,NULL,'2026-12-08');
 INSERT INTO publication VALUES(1025,'De novo sequencing of chimeric spectra using Casanovo','2026-05-31','','American Society for Mass Spectrometry','','https://josiehong.github.io/files/2026-asms-slides.pdf','74th ASMS Conference on Mass Spectrometry and Allied Topics','presentation',NULL,NULL,'2026-12-09');
+INSERT INTO publication VALUES(1026,'De novo peptide sequencing rescoring and false discovery rate estimation with Winnow','2026-12-11','10.1038/s41467-026-80056-z','Springer Science and Business Media LLC','Machine learning has markedly advanced de novo peptide sequencing (DNS) for mass spectrometry-based proteomics, enabling peptide identification directly from spectra without reliance on reference databases and expanding coverage into less-charted regions of the proteome. However, DNS tools lack principled methods for estimating false discovery rates (FDR), instead relying on model-specific confidence scores that are often miscalibrated. This limits trust in results, hinders cross-model comparisons and reduces validation success. We present Winnow, a model-agnostic framework for peptide-spectrum match (PSM) rescoring, calibration and FDR estimation. Winnow maps raw model scores to calibrated probabilities using a neural network trained on PSM-derived features. From these probabilities, Winnow estimates experiment-wide FDR using a decoy-free estimator and provides standard PSM-specific error metrics typically absent in DNS. Our open-source tool supports flexible deployment via zero-shot inference with a pre-trained calibrator, fine-tuning to new datasets or full retraining, with extensible built-in feature computation. Applied to DNS model predictions, Winnow improves recall at fixed FDR thresholds and recovers accurate FDR estimates when evaluated against database search and proteome-grounded benchmarks. Winnow provides an easily integrable calibration layer and trustworthy error control beyond the database space, paving the way for broader adoption of DNS.','https://doi.org/10.1038/s41467-026-80056-z','Nature Communications','peer-reviewed',NULL,'pdf','2026-12-11');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -19930,6 +19931,16 @@ INSERT INTO publication_author VALUES(1025,92,4);
 INSERT INTO publication_author VALUES(1025,84,5);
 INSERT INTO publication_author VALUES(1025,95,6);
 INSERT INTO publication_author VALUES(1025,96,7);
+INSERT INTO publication_author VALUES(1026,304,1);
+INSERT INTO publication_author VALUES(1026,3,2);
+INSERT INTO publication_author VALUES(1026,305,3);
+INSERT INTO publication_author VALUES(1026,5,4);
+INSERT INTO publication_author VALUES(1026,1,5);
+INSERT INTO publication_author VALUES(1026,14,6);
+INSERT INTO publication_author VALUES(1026,18,7);
+INSERT INTO publication_author VALUES(1026,19,8);
+INSERT INTO publication_author VALUES(1026,15,9);
+INSERT INTO publication_author VALUES(1026,2,10);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -21243,6 +21254,7 @@ INSERT INTO publication_version VALUES(584,577,'title');
 INSERT INTO publication_version VALUES(249,997,'manual');
 INSERT INTO publication_version VALUES(253,999,'manual');
 INSERT INTO publication_version VALUES(744,1016,'manual');
+INSERT INTO publication_version VALUES(74,1026,'manual');
 CREATE TABLE thesis_supervisor (
     publication_id INTEGER NOT NULL
         REFERENCES publication(id) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -28289,6 +28301,19 @@ INSERT INTO publication_author_affiliation VALUES(1025,96,47,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1025,89,48,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1025,95,46,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1025,96,48,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,304,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,3,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,305,2,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,5,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,1,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,14,2,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,18,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,19,2,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,15,1,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,2,2,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,2,556,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,2,4,2,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1026,2,5,3,'pdf');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29629,6 +29654,13 @@ INSERT INTO publication_algorithm VALUES(1023,201,'describes');
 INSERT INTO publication_algorithm VALUES(1024,846,'describes');
 INSERT INTO publication_algorithm VALUES(1025,847,'describes');
 INSERT INTO publication_algorithm VALUES(1025,12,'uses');
+INSERT INTO publication_algorithm VALUES(1026,69,'describes');
+INSERT INTO publication_algorithm VALUES(1026,1,'uses');
+INSERT INTO publication_algorithm VALUES(1026,12,'uses');
+INSERT INTO publication_algorithm VALUES(1026,20,'uses');
+INSERT INTO publication_algorithm VALUES(1026,75,'uses');
+INSERT INTO publication_algorithm VALUES(1026,383,'uses');
+INSERT INTO publication_algorithm VALUES(1026,183,'uses');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -42207,6 +42239,26 @@ INSERT INTO publication_dataset VALUES(1686,1017,1,576,'evaluates-on');
 INSERT INTO publication_dataset VALUES(1687,1018,530,577,'introduces');
 INSERT INTO publication_dataset VALUES(1688,1018,2,51,'trains-on');
 INSERT INTO publication_dataset VALUES(1689,1018,531,578,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1690,1026,104,127,'uses');
+INSERT INTO publication_dataset VALUES(1691,1026,4,NULL,'trains-on');
+INSERT INTO publication_dataset VALUES(1692,1026,4,NULL,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1693,1026,18,27,'trains-on');
+INSERT INTO publication_dataset VALUES(1694,1026,18,27,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1695,1026,19,28,'trains-on');
+INSERT INTO publication_dataset VALUES(1696,1026,19,28,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1697,1026,26,35,'trains-on');
+INSERT INTO publication_dataset VALUES(1698,1026,26,35,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1699,1026,68,91,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1700,1026,383,411,'trains-on');
+INSERT INTO publication_dataset VALUES(1701,1026,383,411,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1702,1026,381,409,'trains-on');
+INSERT INTO publication_dataset VALUES(1703,1026,381,409,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1704,1026,382,410,'trains-on');
+INSERT INTO publication_dataset VALUES(1705,1026,382,410,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1706,1026,21,30,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1707,1026,267,290,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1708,1026,168,191,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1709,1026,2,5,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
@@ -79563,7 +79615,7 @@ INSERT INTO sqlite_sequence VALUES('city',587);
 INSERT INTO sqlite_sequence VALUES('affiliation',1466);
 INSERT INTO sqlite_sequence VALUES('author',4014);
 INSERT INTO sqlite_sequence VALUES('algorithm',847);
-INSERT INTO sqlite_sequence VALUES('publication',1025);
+INSERT INTO sqlite_sequence VALUES('publication',1026);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''

@@ -14,7 +14,7 @@ so with structure rather than prose. Four tables:
 | `dataset_address` | where a version LIVES | `MSV000090982`, a Hugging Face repo |
 | `publication_dataset` | what a paper DID with it | `introduces`, `trains-on`, `evaluates-on`, `uses` |
 
-**518 datasets, 565 versions, 1366 addresses, 1340 publication links over 318 papers.**
+**518 datasets, 565 versions, 1366 addresses, 1360 publication links over 319 papers.**
 
 ### What a paper did with a dataset
 
@@ -47,7 +47,7 @@ invariant. It read 10 when first registered, every one a `uses` beside an
 `trains-on` and `evaluates-on`, since a paper that deposits a corpus usually
 trains on it too, and one paper can hold both of those for one version, its
 training and test splits.
-**366 links are `trains-on` and 424 `evaluates-on`.**
+**373 links are `trains-on` and 436 `evaluates-on`.**
 
 **The nine-species benchmark has a version per build anyone ran on**, and
 they are distinguishable by number, which is the only reliable way. The main

@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 129,
-  "text": "129",
+  "value": 130,
+  "text": "130",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -502,6 +502,10 @@
    {
     "label": "Spectrum representation ablation study (2026): Tandem Mass Spectra Representation Design for Transformer-Based De Novo Peptide Sequencing",
     "href": "../publications/tandem-mass-spectra-representation-design-for-transformer-based-de-novo-peptide.html"
+   },
+   {
+    "label": "Winnow (2026): De novo peptide sequencing rescoring and false discovery rate estimation with Winnow",
+    "href": "../publications/de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-estimation-with.html"
    },
    {
     "label": "XA-Novo (2026): XA-Novo: an accurate and high-throughput mass spectrometry-based de novo sequencing technology for monoclonal antibodies and antibody mixtures",
@@ -1026,8 +1030,8 @@
   "items_kind": "papers"
  },
  "n_unread": {
-  "value": 11,
-  "text": "11",
+  "value": 12,
+  "text": "12",
   "desc": "Papers not read for this page: no full text in the library, or added since it was last read",
   "made_by": [
    "papers.jsonl"
@@ -1084,6 +1088,10 @@
    {
     "label": "PowerNovo2 (2026): An Ablation Study of the Architecture of the PowerNovo2 Model, a high-precision Solution developed for de novo Peptide Sequencing",
     "href": "../publications/an-ablation-study-of-the-architecture-of-the-powernovo2-model-a-high-precision.html"
+   },
+   {
+    "label": "Winnow (2026): De novo peptide sequencing rescoring and false discovery rate estimation with Winnow",
+    "href": "../publications/de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-estimation-with.html"
    }
   ],
   "items_kind": "papers"
