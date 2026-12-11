@@ -284,7 +284,7 @@ def _():
 
 # ---- worked examples -----------------------------------------------------------------------
 
-@number("ex_fwd", "PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.x)", ["deepnovo", "instanovo_100"])
+@number("ex_fwd", "PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.0 to 1.2)", ["deepnovo", "instanovo_100"])
 def _():
     return forward_only("PEPTIDEK", "PEPGTIDEK")
 

@@ -3658,8 +3658,8 @@
   "items_kind": "papers"
  },
  "n_impl": {
-  "value": 45,
-  "text": "45",
+  "value": 46,
+  "text": "46",
   "desc": "Implementations compared (a tool, or one version range of it)",
   "made_by": [
    "implementations.json"
@@ -3798,8 +3798,12 @@
     "href": "https://github.com/instadeepai/instanovo/blob/971c367/instanovo/utils/metrics.py"
    },
    {
-    "label": "InstaNovo, 1.2.0 and later",
+    "label": "InstaNovo, 1.2.0 to 1.2.2",
     "href": "https://github.com/instadeepai/instanovo/blob/66f837d/instanovo/inference/beam_search.py"
+   },
+   {
+    "label": "InstaNovo, 1.3.0 and later",
+    "href": "https://github.com/instadeepai/instanovo/blob/4ebe43e/instanovo/utils/metrics.py"
    },
    {
     "label": "InstaNovo-P, latest",
@@ -3952,7 +3956,7 @@
     "href": "https://github.com/instadeepai/instanovo/blob/971c367/instanovo/utils/metrics.py"
    },
    {
-    "label": "InstaNovo, 1.2.0 and later",
+    "label": "InstaNovo, 1.2.0 to 1.2.2",
     "href": "https://github.com/instadeepai/instanovo/blob/66f837d/instanovo/inference/beam_search.py"
    },
    {
@@ -3981,9 +3985,9 @@
  "ex_fwd": {
   "value": 3,
   "text": "3",
-  "desc": "PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.x)",
+  "desc": "PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.0 to 1.2)",
   "made_by": [],
-  "code": "@number(\"ex_fwd\", \"PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.x)\", [\"deepnovo\", \"instanovo_100\"])\ndef _():\n    return forward_only(\"PEPTIDEK\", \"PEPGTIDEK\")\n",
+  "code": "@number(\"ex_fwd\", \"PEPTIDEK against PEPGTIDEK: residues matched forward only (DeepNovo, InstaNovo 1.0 to 1.2)\", [\"deepnovo\", \"instanovo_100\"])\ndef _():\n    return forward_only(\"PEPTIDEK\", \"PEPGTIDEK\")\n",
   "sources": [
    {
     "key": "deepnovo",

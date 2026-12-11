@@ -170,7 +170,10 @@ equal to D and scores its deamidation calls on identity instead;
 [Casanovo-TMT](../algorithms/casanovo-tmt.html) rejects the rule for the same
 reason and requires the exact peptidoform. ProteoBench keeps the rule's shape but
 in ppm: 20 ppm per residue and 50 ppm on the prefix. K and Q are
-{{n:ppm_kq}} ppm apart, so there they count as different.
+{{n:ppm_kq}} ppm apart, so there they count as different. InstaNovo 1.3.0 took the
+20 ppm per residue and kept 0.5 Da on the prefix, since a prefix window in ppm is
+so narrow near the N-terminus that one early swap stops the rest of the peptide
+being compared.
 
 ### The truth is a search engine's answer
 
@@ -307,10 +310,12 @@ C-terminus recovers the residues after the error. Truth PEPTIDEK against the
 prediction PEPGTIDEK matches {{n:ex_fwd}} residues forward only and
 {{n:ex_best}} with Casanovo's rule. {{n:n_forward_only}} implementations in the
 table are forward only: the DeepNovo family, GraphNovo, DIANovo, SMSNet, DiNovo
-and [InstaNovo](../algorithms/instanovo.html), whose matcher carries an "adapted
-from Casanovo" comment but is DeepNovo's loop. Their amino-acid numbers come out
-lower on the same predictions; their peptide numbers do not change, because a
-correct peptide never drifts.
+and [InstaNovo](../algorithms/instanovo.html) up to 1.2.2, whose matcher carries an
+"adapted from Casanovo" comment but is DeepNovo's loop. Their amino-acid numbers
+come out lower on the same predictions; their peptide numbers do not change,
+because a correct peptide never drifts. InstaNovo 1.3.0 added the pass from the
+C-terminus, so its amino-acid numbers rose for the same predictions: by 3.6 to 8.4
+points on nine-species v2, its release notes say.
 
 ### Precision and recall, swapped
 
@@ -383,6 +388,12 @@ spectra, a precision, and from then on over all labelled spectra, a recall.
 - 1.0.0 made its amino-acid error rate count I and L as equal; 0.1 counted every
   I/L call as an error.
 - 1.2.0 changed which predictions are empty, as above.
+- 1.3.0 matches from both ends, as Casanovo does, and accepts a residue within
+  20 ppm of its label's mass instead of 0.1 Da, so K for Q (284 ppm apart) and F
+  for oxidised M no longer count as correct. The cumulative window stays 0.5 Da.
+  Residue-level numbers are therefore not comparable with 1.2 or with Casanovo;
+  peptide-level ones are. `prefix_only=True` restores the old walk, and every
+  number it logs carries the rule it was computed with.
 
 **denovo_benchmarks** has had four evaluators: correct but over predicted spectra
 only (March 2024), swapped (from April 2024), swapped and over all labelled
@@ -423,7 +434,9 @@ integrated precision against coverage at every distinct score.
   every distinct score), dIon and Casanovo's unreleased `dev` branch integrate. The
   Pairwise scripts compute coverage over predicted spectra only.
 - **InstaNovo** integrates peptide precision against recall at 21 confidence
-  quantiles.
+  quantiles. From 1.3.0 it also reports the precision-coverage area as ProteoBench
+  computes it, at peptide and residue level, and the first is renamed
+  `pep_precision_recall_auc`.
 
 On the same predictions the first two give {{n:ex_auc_half_nb}} and
 {{n:ex_auc_half_cov}}; neither is wrong, but they are not the same number.
