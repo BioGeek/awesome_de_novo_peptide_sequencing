@@ -9,7 +9,7 @@ downloaded, and this field keeps them in places with very different durability.
 The `checkpoint` table records where they are and whether that is still true:
 `(algorithm_id, label, tool_version, trained_on, host, url, accession, licence,
 size_bytes, archival, status, http_code, last_checked, mirror_url, notes)`.
-The 18 methods with a recorded checkpoint carry a **## Checkpoints** table on
+The 21 methods with a recorded checkpoint carry a **## Checkpoints** table on
 their page, listing version, training data, host, licence, size and when the
 link was last checked.
 
@@ -149,7 +149,7 @@ The pages print the date that matches the verdict: `verified_at` for a verified
 row, `last_checked` for everything else. One date for both would conflate "we
 have this file" with "this link answered".
 
-Measured over the 33 recorded checkpoints: 21 live, 10 verified, 1 gated.
+Measured over the 46 recorded checkpoints: 34 live, 10 verified, 1 gated.
 
 **A gated checkpoint can still be backed up, and DeepNovo now is.** Its weights
 were retrieved from a signed-in session and mirrored, so the backup is the only
@@ -216,7 +216,7 @@ v2.0.15`, `the default --model orbitrap selector from v5.2.0 onward` and
 would link a selector flag to nothing and miss the checkpoints whose only
 evidence is a FILENAME.
 
-10 links over 4 datasets, and the evidence differs per row, which is the reason
+39 links over 8 datasets, and the evidence differs per row, which is the reason
 the column exists: a paper's own words for Casanovo 4.0.0 and 4.2.0, a Zenodo
 record title for the two nine-species ones, the filename `model_massivekb.ckpt`
 for RefineNovo-30M, and for π-PrimeNovo's phosphorylation model two: an
@@ -229,7 +229,19 @@ names the accession and its reference names the study (Xu et al., Cell 2020,
 not the CPTAC lung adenocarcinoma cohort of the same year), and the dataset now
 carries the study's title, as the hepatocellular carcinoma set beside it does.
 
-**Five of the nine assert no VERSION**, because the sources name the dataset and
+**InstaNovo's twelve checkpoints, and InstaNovo-P's one, came in with the 1.3.0
+release** (2026-12-11), whose models reference finally lists every checkpoint's
+training data by source, with spectrum counts. That page is the evidence for
+20 of the links: the transformer's 1.0.0, 1.1.0 and 1.2.0 and InstaNovo+'s two
+1.1.0 checkpoints to the all-confidence ProteomeTools, CompOmics PRIDE and
+InstaNovo-P sets, plus MassIVE-KB v1 from 1.1.0. The three 1.3.0 seeds and the
+InstaNovo+ 1.3.0 alpha link to the release's own corpus,
+`InstaDeepAI/InstaNovo-data` at the tag `instanovo-v1.3.0`, catalogued as the
+dataset *InstaNovo data* with one version per tag. The 0.1.x checkpoints rest on
+two-line release notes, "trained on HC-PT" and "fine-tuned on nine-species
+excluding yeast".
+
+**Seven of the links assert no VERSION**, because the sources name the dataset and
 not which of its versions, which is the same ambiguity the version list on the
 page exists to expose. The page prints *not stated* rather than picking one.
 
