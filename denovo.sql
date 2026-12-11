@@ -79557,7 +79557,7 @@ CREATE TABLE repository_metrics (
             last_pushed    TEXT,
             fetched_at     TEXT NOT NULL
         , latest_release TEXT, archived INTEGER, license TEXT);
-INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/instanovo',136,32,10,27,6,97,'2026-12-10T21:19:50Z','2026-12-10T21:28:39','1.2.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/instanovo',136,32,0,37,1,105,'2026-12-11T21:04:39Z','2026-12-11T22:30:26','1.3.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/InstaDeepAI/InstaNovo-P',5,0,2,1,3,8,'2026-11-23T08:05:33Z','2026-12-07T18:05:49','v1.0.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/statisticalbiotechnology/pairwise',3,0,0,0,0,0,'2026-06-17T17:17:59Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/YanFuGroup/DiNovo',7,1,1,0,0,1,'2026-03-28T12:45:25Z','2026-12-07T18:05:49','v1.5.0-release',0,'LGPL-3.0');
@@ -79579,7 +79579,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/nh2tran/DeepNovoAA',12
 INSERT INTO repository_metrics VALUES('https://github.com/bbehsaz/cyclonovo',10,0,3,0,0,0,'2020-09-29T03:24:38Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/volpato30/DeepNovoV2',27,17,5,0,0,0,'2019-05-21T20:32:37Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/protdb/PowerNovo2',4,0,1,0,0,0,'2026-12-09T17:54:36Z','2026-12-09T19:30:04',NULL,0,'MIT');
-INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',210,91,23,320,17,359,'2026-12-04T04:10:12Z','2026-12-09T19:30:04','v5.2.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',210,91,23,320,18,359,'2026-12-04T04:10:12Z','2026-12-11T22:30:26','v5.2.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Biocomputing-Research-Group/DiffNovo',2,0,0,0,0,0,'2025-01-08T20:53:03Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA',6,2,0,2,0,0,'2026-05-24T18:02:30Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/guomics-lab/MassNet-DDA',15,9,0,5,0,7,'2026-08-19T05:02:25Z','2026-12-07T18:05:49','v1.1',0,'NOASSERTION');
@@ -79604,9 +79604,9 @@ INSERT INTO repository_metrics VALUES('https://github.com/compomics/searchgui',4
 INSERT INTO repository_metrics VALUES('https://github.com/jingbo02/Awesome-Denovo-Peptide-Sequencing',25,2,0,0,0,0,'2025-02-05T08:15:47Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo-tl',2,0,1,0,0,0,'2026-08-19T22:27:40Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/kusterlab/prosit',91,45,23,76,1,4,'2023-08-17T15:33:19Z','2026-12-07T18:05:49','v1.1.2',1,'Apache-2.0');
-INSERT INTO repository_metrics VALUES('https://github.com/compomics/ms2rescore',67,25,18,110,2,133,'2026-12-08T15:12:57Z','2026-12-08T17:16:31','v4.0.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/compomics/ms2rescore',67,25,17,111,2,133,'2026-12-08T15:12:57Z','2026-12-11T22:30:26','v4.0.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/compomics/peptide-shaker',57,21,48,505,1,18,'2026-09-28T21:18:13Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/compomics/ms2pip',51,23,5,82,1,183,'2026-07-13T17:01:59Z','2026-12-07T18:05:49','v4.2.0',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/compomics/ms2pip',51,24,5,82,2,183,'2026-07-13T17:01:59Z','2026-12-11T22:30:26','v4.2.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/WanyuGroup/ICML2026_PhysNovo',3,0,1,0,0,0,'2026-05-13T07:08:03Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/statisticalbiotechnology/borgonovo',3,1,0,0,0,1,'2026-12-03T19:28:23Z','2026-12-07T18:05:49','panel30-configs-frozen',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Multiomics-Analytics-Group/InstaNexus',1,3,9,21,4,51,'2026-11-16T14:01:22Z','2026-12-07T18:05:49','v0.3.1',0,'MIT');
@@ -79654,7 +79654,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/fburic/paradias',7,2,N
 INSERT INTO repository_metrics VALUES('https://github.com/rki-mf2/MegaPX',4,1,0,1,2,5,'2026-11-21T14:14:31Z','2026-12-07T18:05:49','v.1.0.0',0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/LoserLus/DBond',1,1,0,0,0,0,'2026-04-29T15:51:42Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/statisticalbiotechnology/dIon',1,0,0,0,0,0,'2026-10-12T15:36:25Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
-INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/fasta-lake',9,0,0,2,9,12,'2026-11-27T19:05:05Z','2026-12-07T18:05:49','v1.1.0rc2',0,'MIT');
+INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/fasta-lake',9,0,0,2,9,13,'2026-12-11T19:04:15Z','2026-12-11T22:30:26','v1.1.0rc2',0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/SoSongzhi/ScopeNovo',2,0,0,0,0,0,'2026-06-10T10:02:24Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/Biocomputing-Research-Group/Transformer-DIA/tree/master',2,1,0,0,0,0,'2025-09-20T20:57:39Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/sadatebrahimi/DiffNovo-DIA',0,0,0,0,0,0,'2025-09-20T20:47:00Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
@@ -79667,6 +79667,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-pro
 INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,0,0,0,0,0,'2026-12-09T05:58:04Z','2026-12-09T19:30:04',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-07T01:10:31Z','2026-12-10T21:28:39','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-07T01:10:31Z','2026-12-10T21:28:39','v5.1.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
