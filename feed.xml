@@ -5,9 +5,25 @@
   <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"/>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
   <rights>CC BY 4.0</rights>
+  <entry>
+    <title>De novo peptide sequencing rescoring and false discovery rate estimation with Winnow</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-estimation-with.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-estimation-with.html</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <author><name>Jemma Daniel, Amandla Mabona, Henrik Servais Janssen Knudsen et al.</name></author>
+    <category term="Winnow"/>
+    <category term="Casanovo"/>
+    <category term="De novo FDR control procedure"/>
+    <category term="InstaNovo"/>
+    <category term="NovoBoard"/>
+    <category term="Prosit"/>
+    <category term="π-PrimeNovo"/>
+    <summary>Nature Communications, 2026-12-11, peer-reviewed. Describes Winnow. Uses Casanovo, De novo FDR control procedure, InstaNovo, NovoBoard, Prosit, π-PrimeNovo. Machine learning has markedly advanced de novo peptide sequencing (DNS) for mass spectrometry-based proteomics, enabling peptide identification directly from spectra without reliance on reference databases and expanding coverage into less-charted regions of the proteome. However, DNS tools lack principled methods for estimating false discovery rates (FDR), instead relying on model-specific confidence scores that are often miscalibrated. This limits trust in results, hinders cross-model comparisons and reduces validation success. We present Winnow, a model-agnostic framework for…</summary>
+  </entry>
   <entry>
     <title>De novo sequencing of chimeric spectra using Casanovo</title>
     <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-of-chimeric-spectra-using-casanovo.html"/>
@@ -530,15 +546,5 @@
     <category term="Hypsiboas cinerascens cinerascetins"/>
     <category term="Manual MS/MS de novo interpretation"/>
     <summary>Journal of the Brazilian Chemical Society, 2015-08-28, peer-reviewed. Describes Hypsiboas cinerascens cinerascetins. Uses Manual MS/MS de novo interpretation. The continuous search for antimicrobial candidates pushes the pursuit of compounds in the most diverse organisms. Amphibians are known as a prolific source of antibacterial peptides. Based on the rich biodiversity of the Amazon region the unexplored green-tree frog (Hypsiboas cinerascens) was studied for its skin secretion peptide content. Chromatographic separations and established tandem mass spectrometry (MS/MS) methods were used for sequencing the primary structures of the purified compounds. De novo sequencing lead to the identification of five new peptides related to hylaseptin P1…</summary>
-  </entry>
-  <entry>
-    <title>De novo sequencing and peptide characterization via ultraviolet photodissociation mass spectrometry</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-and-peptide-characterization-via-ultraviolet.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/de-novo-sequencing-and-peptide-characterization-via-ultraviolet.html</id>
-    <published>2026-10-05T00:00:00Z</published>
-    <updated>2026-10-05T00:00:00Z</updated>
-    <author><name>Scott A. Robotham</name></author>
-    <category term="UVnovo"/>
-    <summary>2015-01-01, thesis. Describes UVnovo. Although in silico database search methods remain more popular for shotgun proteomics methods, de novo sequencing offers the ability to identify proteins lacking sequenced genomes and ones with subtle splice variants or truncations. Ultraviolet photodissociation (UVPD) of peptides derivatized by selective attachment of a chromophore at the N-terminus generated characteristic series of y ions. The UVPD spectra of the chromophore-labelled peptides were simplified and thus amenable to de novo sequencing. E.coli lysates were modified by the use of carbamylation and the attachment of a UV…</summary>
   </entry>
 </feed>
