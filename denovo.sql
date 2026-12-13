@@ -79557,7 +79557,7 @@ CREATE TABLE repository_metrics (
             last_pushed    TEXT,
             fetched_at     TEXT NOT NULL
         , latest_release TEXT, archived INTEGER, license TEXT);
-INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/instanovo',136,32,0,37,1,109,'2026-12-12T20:04:20Z','2026-12-12T21:07:29','1.3.0',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/instanovo',136,32,0,37,1,109,'2026-12-12T21:15:23Z','2026-12-13T20:27:49','1.3.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/InstaDeepAI/InstaNovo-P',5,0,2,1,3,8,'2026-11-23T08:05:33Z','2026-12-07T18:05:49','v1.0.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/statisticalbiotechnology/pairwise',3,0,0,0,0,0,'2026-06-17T17:17:59Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/YanFuGroup/DiNovo',7,1,1,0,0,1,'2026-03-28T12:45:25Z','2026-12-07T18:05:49','v1.5.0-release',0,'LGPL-3.0');
