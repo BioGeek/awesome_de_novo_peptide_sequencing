@@ -79585,7 +79585,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/nh2tran/DeepNovoAA',12
 INSERT INTO repository_metrics VALUES('https://github.com/bbehsaz/cyclonovo',10,0,3,0,0,0,'2020-09-29T03:24:38Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/volpato30/DeepNovoV2',27,17,5,0,0,0,'2019-05-21T20:32:37Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/protdb/PowerNovo2',4,0,1,0,0,0,'2026-12-09T17:54:36Z','2026-12-09T19:30:04',NULL,0,'MIT');
-INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',210,91,23,320,18,359,'2026-12-04T04:10:12Z','2026-12-11T22:30:26','v5.2.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/casanovo',211,91,23,320,20,359,'2026-12-04T04:10:12Z','2026-12-14T23:38:39','v5.2.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Biocomputing-Research-Group/DiffNovo',2,0,0,0,0,0,'2025-01-08T20:53:03Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA',6,2,0,2,0,0,'2026-05-24T18:02:30Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/guomics-lab/MassNet-DDA',15,9,0,5,0,7,'2026-08-19T05:02:25Z','2026-12-07T18:05:49','v1.1',0,'NOASSERTION');
@@ -79629,7 +79629,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/Westlake-OmicsAI/adano
 INSERT INTO repository_metrics VALUES('https://github.com/4chuanMcChicken/DpNovo',0,0,0,0,0,0,'2024-06-25T15:46:21Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/yangshu729/biatNovo-DDA',0,0,0,0,0,10,'2024-09-15T02:52:41Z','2026-12-07T18:05:49','v0.1',0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/semiller10/postnovo',10,3,3,0,1,0,'2022-11-29T02:45:14Z','2026-12-07T18:05:49','1.0.9-alpha',0,'GPL-3.0');
-INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/winnow',12,2,62,82,12,161,'2026-11-23T14:08:38Z','2026-12-07T18:05:49','v2.1.1',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/winnow',12,2,62,82,13,161,'2026-12-14T22:18:02Z','2026-12-14T23:38:39','v2.1.1',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Westlake-OmicsAI/NovoBench',7,1,0,0,0,0,'2024-08-16T11:37:36Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/marcottelab/UVnovo',1,1,0,0,0,0,'2017-02-27T19:26:42Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/dumbgoos/AbNovoBench',20,2,1,1,0,1,'2025-09-29T02:58:39Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
@@ -79669,7 +79669,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/volpato30/NovoCRF-rele
 INSERT INTO repository_metrics VALUES('https://github.com/grandOrgan/Seminovo',2,0,0,0,0,0,'2026-07-27T08:59:16Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanovo-tmtpro',0,0,0,0,0,0,'2026-11-24T01:07:56Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA_SeqFiller_Inference',0,0,0,0,0,0,'2026-02-20T04:54:23Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',16,0,2,1,0,5,'2026-12-08T19:17:58Z','2026-12-10T21:28:39',NULL,0,'CC0-1.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',17,0,2,1,1,5,'2026-12-14T08:18:48Z','2026-12-14T23:38:39',NULL,0,'CC0-1.0');
 INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,0,0,0,0,0,'2026-12-09T05:58:04Z','2026-12-09T19:30:04',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-07T01:10:31Z','2026-12-10T21:28:39','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-07T01:10:31Z','2026-12-10T21:28:39','v5.1.2',0,'Apache-2.0');
