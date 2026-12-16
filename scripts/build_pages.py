@@ -171,6 +171,15 @@ TITLE_TAGS = {"i": "i", "em": "i", "italic": "i", "b": "b", "strong": "b",
               "bold": "b", "sub": "sub", "sup": "sup"}
 
 
+def acc_link(accession: str, url: str | None) -> str:
+    """A dataset accession, linked when it has an address that answers.
+
+    `dataset_address.url` is NULL for an accession with nowhere to go: a
+    repository that has closed (Chorus) or a DOI reserved and not yet published.
+    The accession is still the paper's identifier, so it is shown, unlinked."""
+    return f"[{md_escape(accession)}]({url})" if url else md_escape(accession)
+
+
 def title_md(text: str | None) -> str:
     """A paper title for Markdown: escaped, except for the publisher's inline tags."""
     out = md_escape(text)
@@ -720,7 +729,7 @@ def render_publication(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
                 line += " <small>(version not stated)</small>"
             if addrs:
                 shown = ", ".join(
-                    f"[{md_escape(acc)}]({url})" + (" <small>(provenance)</small>" if prov else "")
+                    acc_link(acc, url) + (" <small>(provenance)</small>" if prov else "")
                     for _repo, acc, url, prov in addrs[:12])
                 line += f" · {shown}"
                 if len(addrs) > 12:
@@ -1819,7 +1828,7 @@ def render_dataset(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
         if direct:
             L += ["Where it lives:", ""]
             for a in direct:
-                line = f"- **{md_escape(a['repository'])}** · [{md_escape(a['accession'])}]({a['url']})"
+                line = f"- **{md_escape(a['repository'])}** · {acc_link(a['accession'], a['url'])}"
                 if a["part"]:
                     line += f" <small>{md_escape(a['part'])}</small>"
                 L.append(line)
@@ -1830,7 +1839,7 @@ def render_dataset(site: Site, row: dict, ctx: dict) -> tuple[str, float]:
             L += [f"Assembled from {len(prov)} third-party submission"
                   f"{'s' if len(prov) != 1 else ''}:", ""]
             for a in prov:
-                line = f"- [{md_escape(a['accession'])}]({a['url']})"
+                line = f"- {acc_link(a['accession'], a['url'])}"
                 if a["part"]:
                     line += f": {md_escape(a['part'])}"
                 L.append(line)

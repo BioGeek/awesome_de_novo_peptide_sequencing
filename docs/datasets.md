@@ -596,6 +596,11 @@ names the `hostingRepository` and the host's own identifier.
   `repository = 'PRIDE'`, where most reservations are made, and links the
   ProteomeCentral page, which answers now and will show the host once the
   data are released.
+- An address with **nowhere to link** has `url = NULL`, and the pages show
+  the accession unlinked: a repository that has closed (Chorus, project 1105)
+  or a Zenodo DOI a paper cites that Zenodo has reserved but not published
+  (Ozboneprot's 10.5281/zenodo.19347248, which says so in its description).
+  Re-check the DOI now and then: nothing will flag the day it goes live.
 
 ## A deposit happens once
 
