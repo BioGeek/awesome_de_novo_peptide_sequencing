@@ -79440,14 +79440,14 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
-INSERT INTO link_check VALUES('http://proteomics.ucsd.edu/Software/PepNovo/',2,'2026-12-07','404');
-INSERT INTO link_check VALUES('http://www.ti.inf.ethz.ch/pw/software/audens/',2,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://bitbucket.org/incpm/dips',2,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://chorusproject.org/pages/dashboard.html#/projects/all/1105/experiments',2,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://repository.hanyang.ac.kr/handle/20.500.11754/174145',2,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://github.com/PHOENIXcenter/pi-xNovo',2,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.21203/rs.3.rs-5858891/v1',2,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.5281/zenodo.19347248',2,'2026-12-07','404');
+INSERT INTO link_check VALUES('http://proteomics.ucsd.edu/Software/PepNovo/',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('http://www.ti.inf.ethz.ch/pw/software/audens/',3,'2026-12-07','dns');
+INSERT INTO link_check VALUES('https://bitbucket.org/incpm/dips',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://chorusproject.org/pages/dashboard.html#/projects/all/1105/experiments',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://repository.hanyang.ac.kr/handle/20.500.11754/174145',3,'2026-12-07','dns');
+INSERT INTO link_check VALUES('https://github.com/PHOENIXcenter/pi-xNovo',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://doi.org/10.21203/rs.3.rs-5858891/v1',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://doi.org/10.5281/zenodo.19347248',3,'2026-12-07','404');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
