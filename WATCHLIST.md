@@ -306,6 +306,61 @@ recording its numbers:
   (`NINE_SPECIES.md`), so do not put it beside another tool's nine-species
   number.
 
+### Two ICLR 2027 submissions under double-blind review: NTS and FreeDIA
+
+| | NTS | FreeDIA |
+|---|---|---|
+| Title | "Non-Tryptic Terminus Simulation for Generalizable *De Novo* Peptide Sequencing" | "FreeDIA: Search-Free Pretraining for DIA *De Novo* Peptide Sequencing" |
+| Forum | <https://openreview.net/forum?id=FLoQoJGlbX>, submission 35746 | <https://openreview.net/forum?id=CJoZ5zKN1L>, submission 52809 |
+| Submitted | 2026-09-18 (revised 2026-11-16 with an ablation, appendix A.5) | 2026-09-19 |
+| Code | <https://zenodo.org/records/22787952>, open, creator "Anonymous authors": `nts.py`, the trained weights, the processed test sets | a supplementary zip on the forum only |
+| Last checked | 2026-12-16 | 2026-12-16 |
+
+Both are in the catalog's scope and both are blocked for the same reason: the
+forum pages, the PDFs and the Zenodo record all say "Anonymous authors", and a
+title search on Crossref and arXiv found no preprint. A publication needs a
+byline. ICLR 2027 decisions are due late January 2027. ICLR then reveals the
+authors of accepted and rejected papers alike, and of withdrawn ones too:
+publication 64 was a withdrawn ICLR 2026 submission and has its byline. So
+look again in February. The forums answer scripts with a challenge page. A headful Chrome
+over the DevTools protocol reads them, `citation_*` meta tags included.
+
+**NTS** is a data augmentation for training. It drops a tryptic peptide's
+C-terminal residue and removes or mass-shifts the fragment ions that held
+it. Intensities stay as they were. K/R C-termini fall from 95.8% to 49.8% of
+the training set. It retrains Casanovo, π-HelixNovo and π-HelixNovo2 with
+and without NTS (600k steps each) and reports average relative peptide recall
+gains of 33.0%, 15.6% and 14.6% on 11 test sets: ABRF HeLa, PXD012645,
+PXD008844, PXD010559, PXD016315, PXD013233, PXD016001, PXD008808, PXD004452
+(four proteases), MSV000094014 (non-enzymatic synthetic peptides) and
+MSV000079801 (IgG1). It trains on Casanovo's preprocessed nine-species
+release, Zenodo 6791263. Classify it as `kind='algorithm'`,
+`algorithm_family='Transformer (AR)'` (all three backbones are), with
+`is_deep_learning=1`, `acquisition_mode='DDA'`, and `'uses'` links to the
+three models. Its "peptide recall" is the forum's Equation 18, matched over
+predicted peptides, which a reviewer flagged as a precision. Read it against
+*How de novo sequencing is scored* (`analysis/metrics/`) before recording it.
+
+**FreeDIA** pretrains a DIA spectrum encoder without database search. The
+labels are DIA-Umpire precursor-fragment co-elution assignments, used as
+supervision and never as a filter. It then fine-tunes an autoregressive
+decoder in both directions and adds a spectrum-evidence reranker. It
+pretrains on the CPTAC ccRCC and PDA DIA studies (datasets 501 and 502) and
+evaluates on the OC and UTI cohorts of MSV000082368, splitting by unseen
+peptide and by held-out sample. The baselines are Cascadia, DIANovo,
+Transformer-DIA (the catalog's DiaTrans) and DeepNovo-DIA. Classify it as
+`kind='algorithm'`, `algorithm_family='Transformer (AR)'`,
+`is_deep_learning=1`, `acquisition_mode='DIA'`.
+
+When either is de-anonymized, add it as `journal = 'OpenReview'`,
+`publication_type = 'preprint'` (like publications 20, 24 and 64). If it is
+accepted, add it as `'ML conference'` with venue ICLR 2027, as ReNovo and
+SearchNovo are. Do not decide that from the forum page alone. See "An
+OpenReview forum page is not a proceedings paper" in CLAUDE.md. The PDFs are
+in `~/Downloads` as `35746_Non_Tryptic_Terminus_Sim.pdf` and
+`52809_FreeDIA_Search_Free_Pret.pdf`. File them with `build_pdf_library.py
+ingest` once the rows exist.
+
 ## Considered, not added
 
 - **"Label-free amino acid identification for de novo protein sequencing via
