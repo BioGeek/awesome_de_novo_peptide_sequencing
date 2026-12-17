@@ -79438,7 +79438,6 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
-INSERT INTO link_check VALUES('https://arca.fiocruz.br/handle/icict/74403',1,'2026-12-17','timeout');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
@@ -79697,6 +79696,50 @@ INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary
 INSERT INTO link_archive VALUES('https://anonymous.4open.science/r/CausalNovo-C134','https://web.archive.org/web/20260621113110/https://anonymous.4open.science/r/CausalNovo-C134','2026-06-21','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://arxiv.org/abs/0804.1201','https://web.archive.org/web/20261217142911/https://arxiv.org/abs/0804.1201','2026-12-17','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://arxiv.org/abs/1102.4016','https://web.archive.org/web/20261217143959/https://arxiv.org/abs/1102.4016','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('http://www.engineeringletters.com/issues_v13/issue_3/EL_13_3_15.pdf','https://web.archive.org/web/20260403072114/https://www.engineeringletters.com/issues_v13/issue_3/EL_13_3_15.pdf','2026-04-03','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/rcm.70211',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/full/10.1002/pmic.200900459',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/1710.02765','https://web.archive.org/web/20260217001957/https://arxiv.org/abs/1710.02765','2026-02-17','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/1902.00845','https://web.archive.org/web/20251226202518/http://arxiv.org/abs/1902.00845','2025-12-26','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/1904.08514','https://web.archive.org/web/20261030090310/https://arxiv.org/abs/1904.08514','2026-10-30','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/1908.08010','https://web.archive.org/web/20260307064012/https://arxiv.org/abs/1908.08010','2026-03-07','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2203.08820','https://web.archive.org/web/20261129194958/https://arxiv.org/abs/2203.08820','2026-11-29','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2203.13132','https://web.archive.org/web/20261201000035/https://arxiv.org/abs/2203.13132','2026-12-01','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2402.11363','https://web.archive.org/web/20260621112821/https://arxiv.org/abs/2402.11363','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2403.07013','https://web.archive.org/web/20260621112821/https://arxiv.org/abs/2403.07013','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2406.11906','https://web.archive.org/web/20261209054524/https://arxiv.org/abs/2406.11906','2026-12-09','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2411.15684','https://web.archive.org/web/20261205064040/https://arxiv.org/abs/2411.15684','2026-12-05','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2505.10848','https://web.archive.org/web/20261203100233/https://arxiv.org/abs/2505.10848','2026-12-03','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2505.17524','https://web.archive.org/web/20260621112820/https://arxiv.org/abs/2505.17524','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2505.17552','https://web.archive.org/web/20260213024555/https://arxiv.org/abs/2505.17552','2026-02-13','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2506.13485','https://web.archive.org/web/20260621112820/https://arxiv.org/abs/2506.13485','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2507.00087','https://web.archive.org/web/20260621112920/https://arxiv.org/abs/2507.00087','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2507.10955','https://web.archive.org/web/20260621112918/https://arxiv.org/abs/2507.10955','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2509.24952','https://web.archive.org/web/20261207172740/https://arxiv.org/abs/2509.24952','2026-12-07','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2510.08169','https://web.archive.org/web/20261204204833/https://arxiv.org/abs/2510.08169','2026-12-04','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2512.12272','https://web.archive.org/web/20261202205136/https://arxiv.org/abs/2512.12272','2026-12-02','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2602.20209','https://web.archive.org/web/20260225025024/https://arxiv.org/abs/2602.20209','2026-02-25','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2606.11868','https://web.archive.org/web/20261217145134/https://arxiv.org/abs/2606.11868','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2609.30542','https://web.archive.org/web/20260929123618/https://arxiv.org/abs/2609.30542','2026-09-29','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2610.06282','https://web.archive.org/web/20261206234640/https://arxiv.org/abs/2610.06282','2026-12-06','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2611.05260','https://web.archive.org/web/20261105161835/https://arxiv.org/abs/2611.05260','2026-11-05','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2611.21079','https://web.archive.org/web/20261118195528/https://arxiv.org/abs/2611.21079','2026-11-18','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://awesome.zenteomics.com/','https://web.archive.org/web/20261217145233/https://awesome.zenteomics.com/','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-346','https://web.archive.org/web/20261217145545/https://link.springer.com/article/10.1186/1471-2105-12-346','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://chemrxiv.org/doi/full/10.26434/chemrxiv.15000573/v1',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://chemrxiv.org/engage/chemrxiv/article-details/66d24fef20ac769e5f672ad0','https://web.archive.org/web/20250425231202/https://chemrxiv.org/engage/chemrxiv/article-details/66d24fef20ac769e5f672ad0','2025-04-25','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://communities.springernature.com/posts/wrangling-a-de-novo-sequencing-benchmark','https://web.archive.org/web/20260621113022/https://communities.springernature.com/posts/wrangling-a-de-novo-sequencing-benchmark','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://digital.library.unt.edu/ark:/67531/metadc2443151/','https://web.archive.org/web/20260904154513/https://digital.library.unt.edu/ark:/67531/metadc2443151/','2026-09-04','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://dsc.duq.edu/etd/1901/','https://web.archive.org/web/20261217150234/https://dsc.duq.edu/etd/1901/','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/2cd3373a-a4cd-4536-8cec-464a86330205/content','https://web.archive.org/web/20260621112930/https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/2cd3373a-a4cd-4536-8cec-464a86330205/content','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://elifesciences.org/articles/101322','https://web.archive.org/web/20260906203312/https://elifesciences.org/articles/101322','2026-09-06','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://github.com/AIMS-Lab-HKUSTGZ/MemNovo','https://web.archive.org/web/20261217150919/https://github.com/AIMS-Lab-HKUSTGZ/MemNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/BEAM-Labs/ContraNovo','https://web.archive.org/web/20261217151218/https://github.com/BEAM-Labs/ContraNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/BEAM-Labs/denovo/tree/main/OmniNovo','https://web.archive.org/web/20261217151514/https://github.com/BEAM-Labs/denovo/tree/main/OmniNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/BEAM-Labs/denovo/tree/main/RankNovo','https://web.archive.org/web/20261217151811/https://github.com/BEAM-Labs/denovo/tree/main/RankNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/BEAM-Labs/pi-PrimeNovo','https://web.archive.org/web/20261217152112/https://github.com/BEAM-Labs/pi-PrimeNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/Biocomputing-Research-Group/DiffNovo','https://web.archive.org/web/20261217152408/https://github.com/Biocomputing-Research-Group/DiffNovo','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://github.com/HanyangBISLab/NovoRank','https://web.archive.org/web/20261217152739/https://github.com/HanyangBISLab/NovoRank','2026-12-17','2026-12-17','2026-12-17');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
