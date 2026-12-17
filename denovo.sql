@@ -79438,14 +79438,7 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
-INSERT INTO link_check VALUES('http://proteomics.ucsd.edu/Software/PepNovo/',3,'2026-12-07','404');
-INSERT INTO link_check VALUES('http://www.ti.inf.ethz.ch/pw/software/audens/',3,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://bitbucket.org/incpm/dips',3,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://chorusproject.org/pages/dashboard.html#/projects/all/1105/experiments',3,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://repository.hanyang.ac.kr/handle/20.500.11754/174145',3,'2026-12-07','dns');
-INSERT INTO link_check VALUES('https://github.com/PHOENIXcenter/pi-xNovo',3,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.21203/rs.3.rs-5858891/v1',3,'2026-12-07','404');
-INSERT INTO link_check VALUES('https://doi.org/10.5281/zenodo.19347248',3,'2026-12-07','404');
+INSERT INTO link_check VALUES('https://arca.fiocruz.br/handle/icict/74403',1,'2026-12-17','timeout');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
@@ -79679,6 +79672,31 @@ CREATE TABLE link_archive (
             looked_up      TEXT,             -- when the Wayback Machine was last asked for one
             save_requested TEXT              -- when a new capture was last requested
         );
+INSERT INTO link_archive VALUES('https://arca.fiocruz.br/handle/icict/74403',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://ci.nii.ac.jp/naid/40019899764','https://web.archive.org/web/20261217142539/https://ci.nii.ac.jp/naid/40019899764','2026-12-17','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://dcollection.snu.ac.kr:80/jsp/common/DcLoOrgPer.jsp?sItemId=000000002031','https://web.archive.org/web/20260917232306/https://dcollection.snu.ac.kr/jsp/common/DcLoOrgPer.jsp?sItemId=000000002031','2026-09-17','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://europepmc.org/articles/PMC3630621',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://fugroup.amss.ac.cn/software/DiNovo/DiNovoIndex.html','https://web.archive.org/web/20260621112815/http://fugroup.amss.ac.cn/software/DiNovo/DiNovoIndex.html','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://pfind.ict.ac.cn/se/pnovo/','https://web.archive.org/web/20260905000718/https://pfind.ict.ac.cn/se/pnovo/','2026-09-05','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-7409','https://web.archive.org/web/20261117200526/https://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Auu%3Adiva-7409','2026-11-17','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('http://www.inbirg.com/ppd/','https://web.archive.org/web/20261217143657/http://www.inbirg.com/ppd/','2026-12-17','2026-12-17','2026-12-17');
+INSERT INTO link_archive VALUES('https://academic.oup.com/bib/article/19/5/954/3076504','https://web.archive.org/web/20261124124947/https://academic.oup.com/bib/article/19/5/954/3076504','2026-11-24','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://academic.oup.com/bib/article/25/2/bbae021/7604886','https://web.archive.org/web/20260621112933/https://academic.oup.com/bib/article/25/2/bbae021/7604886','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btag755/8923629',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://academic.oup.com/bioinformatics/article/25/17/2174/211002',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://academic.oup.com/gpb/advance-article/doi/10.1093/gpbjnl/qzag049/8716247',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://academic.oup.com/reproduction/article/171/3/xaag024/8529050','https://web.archive.org/web/20260409085823/http://academic.oup.com/reproduction/article/171/3/xaag024/8529050','2026-04-09','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/mas.21850','https://web.archive.org/web/20240805085255/http://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/mas.21850','2024-08-05','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/mas.21919','https://web.archive.org/web/20250523142719/https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/mas.21919','2025-05-23','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/pmic.201900335','https://web.archive.org/web/20250504225532/https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/pmic.201900335','2025-05-04','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/pmic.202400321',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/rcm.8574',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291097-0231%2819970615%2911%3A9%3C1067%3A%3AAID-RCM953%3E3.0.CO%3B2-L','https://web.archive.org/web/20250810110222/https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291097-0231%2819970615%2911%3A9%3C1067%3A%3AAID-RCM953%3E3.0.CO%3B2-L','2025-08-10','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/pmic.201700150',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/rcm.1196','https://web.archive.org/web/20210526020837/https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/abs/10.1002/rcm.1196','2021-05-26','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://anonymous.4open.science/r/CausalNovo-C134','https://web.archive.org/web/20260621113110/https://anonymous.4open.science/r/CausalNovo-C134','2026-06-21','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/0804.1201','https://web.archive.org/web/20261217142911/https://arxiv.org/abs/0804.1201','2026-12-17','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/1102.4016','https://web.archive.org/web/20261217143959/https://arxiv.org/abs/1102.4016','2026-12-17','2026-12-17','2026-12-17');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
