@@ -113,7 +113,14 @@ WAYBACK = "https://web.archive.org"
 ARCHIVE_STALE_DAYS = 365   # a capture older than this is renewed while the link answers
 SAVE_AGAIN_DAYS = 28       # never ask for the same link's capture more often than this
 LOOKUP_DEAD_AGAIN_DAYS = 7  # a failing link with no capture is looked up again weekly
-SAVE_PAUSE = 6             # seconds between capture requests, which run one at a time
+# The Internet Archive blocks an address that sends it more than about 15
+# requests a minute, and a blocked address sees refused or hanging connections
+# for an hour or more: the first CI run, pausing 1 s between lookups (~24 a
+# minute), was cut off after 25. So every request is followed by a pause that
+# keeps the rate near 8 a minute, and a refusal by a longer one.
+LOOKUP_PAUSE = 6           # seconds after each lookup
+SAVE_PAUSE = 8             # seconds after each capture request (which itself takes ~7 s)
+REFUSED_PAUSE = 120        # seconds after a refusal or a failed request
 SNAPSHOT = re.compile(r"/web/(\d{14})/")
 
 _host_locks: dict[str, threading.Semaphore] = defaultdict(lambda: threading.Semaphore(PER_HOST))
@@ -249,7 +256,7 @@ def archive(con: sqlite3.Connection, links: dict[str, list[tuple[str, int]]],
                     r["snapshot"], r["captured"] = got
                 r["looked_up"] = today
                 tally["looked up"] += 1
-                time.sleep(1)
+                time.sleep(LOOKUP_PAUSE)
             if (results.get(u) == "ok" and tally["saved"] + tally["save failed"] < max_saves
                     and days_since(r["captured"], today) > ARCHIVE_STALE_DAYS
                     and days_since(r["save_requested"], today) >= SAVE_AGAIN_DAYS):
@@ -262,13 +269,14 @@ def archive(con: sqlite3.Connection, links: dict[str, list[tuple[str, int]]],
                 time.sleep(SAVE_PAUSE)
             strikes = 0
         except (WaybackRefused, urllib.error.URLError, OSError, ValueError) as e:
-            why = str(e) if isinstance(e, WaybackRefused) else type(e).__name__
+            why = (str(e) if isinstance(e, WaybackRefused)
+                   else f"{type(e).__name__}: {getattr(e, 'reason', e)}"[:80])
             tally[f"refused or failed ({why})"] += 1
             strikes += 1
             if strikes >= 3:
                 tally["stopped: three refusals in a row"] += 1
                 break
-            time.sleep(30)
+            time.sleep(REFUSED_PAUSE)
             continue   # this link keeps its old row and is tried again next run
         if r != rows.get(u, empty):
             rows[u] = r
