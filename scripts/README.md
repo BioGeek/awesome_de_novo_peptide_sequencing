@@ -229,7 +229,12 @@ is reported only after failing two weekly runs in a row, in one issue labelled
 "broken links" (`check-external-links.yml`). DOIs, handles and PRIDE projects
 are asked their APIs, since their pages answer 200 for anything; a 401, 403 or
 429 (publishers refusing scripts) or a certificate error counts as unverified,
-never as failed.
+never as failed. With `--archive-minutes` it also keeps a Wayback Machine
+capture of each archivable link in `link_archive`, asking for a new one when
+there is none or it is over a year old, one request at a time, and stopping
+after three refusals in a row; a reported link with a capture is listed
+separately, since the site already links the capture in its place
+(`archived_fallbacks()`, read by `build_pages.py` and `index.qmd`).
 
 ### `check_links.py`
 Resolves every internal `.html` link in `index.qmd` and the generated pages to

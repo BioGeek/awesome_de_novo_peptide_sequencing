@@ -8,13 +8,19 @@ name: Check outside links
 # A link is reported only after failing two weekly runs in a row, so a host
 # down for an afternoon never is. The state is the link_check table, which
 # this workflow alone writes, committed like the refresh workflows' tables.
+#
+# It also keeps a Wayback Machine capture of every link that answers, in
+# link_archive (also its own), for up to 40 minutes a run. A reported link
+# with a capture is shown as the capture on the site, so the site is
+# republished whenever this commits; a week that changes no page costs only
+# the homepage render.
 # The report is kept in ONE issue, labelled "broken links": updated while
 # links fail, closed when none do. Publishers that refuse scripts (403) are
 # counted as unverified, never as failing.
 #
 # Wednesday 10:17 UTC: clear of the other refreshes (daily 06:00, Sunday 06:30,
 # Monday 09:00, the 1st at 07:00), and off the full hour, when GitHub drops
-# scheduled runs under load. No site rebuild: nothing on the site reads it.
+# scheduled runs under load.
 
 on:
   schedule:
@@ -24,11 +30,12 @@ on:
 permissions:
   contents: write
   issues:   write   # keep the "broken links" issue current
+  actions:  write   # trigger publish.yml
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90   # ~5 min of checking, up to 40 of archiving
 
     steps:
       - name: Check out repo
@@ -39,17 +46,27 @@ jobs:
           # Named in the User-Agent so a site owner can reach us; see scripts/contact.py.
           DENOVO_CONTACT: ${{ secrets.DENOVO_CONTACT }}
         run: |
-          python3 scripts/check_external_links.py --write --summary "$RUNNER_TEMP/links.md"
+          python3 scripts/check_external_links.py --write --archive-minutes 40 \
+            --summary "$RUNNER_TEMP/links.md"
           cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
           sqlite3 denovo.db .dump > denovo.sql
 
-      - name: Commit if the failing set changed
+      - name: Commit if the failing set or the captures changed
+        id: commit
         uses: ./.github/actions/commit-refreshed-db
         with:
-          table: link_check
+          table: link_check link_archive
           message: Weekly check of outside links
           workflow-file: check-external-links.yml
           no-changes-message: The same links fail as last week, nothing to commit.
+
+      - name: Rebuild and republish the site
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          # Pushes made with GITHUB_TOKEN don't trigger other workflows
+          # (recursion guard), so we kick publish.yml explicitly.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run publish.yml --ref main
 
       - name: Update the broken-links issue
         env:

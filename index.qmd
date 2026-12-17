@@ -73,9 +73,12 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path('scripts').resolve()))  # the build scripts live in scripts/
 from slugs import all_slugs
+from check_external_links import archived_fallbacks
 
 DB = Path(__file__).parent / "denovo.db" if "__file__" in dir() else Path("denovo.db")
 conn = sqlite3.connect(DB)
+# Dead outside links and their Wayback capture, swapped into the data below.
+_archived = archived_fallbacks(conn)
 
 # Site build date, surfaced in the footer's 'Last updated' line. Reflects when
 # Quarto rendered the site (i.e., when a push or scheduled workflow last
@@ -948,6 +951,25 @@ _data = dict(
     perf_points=perf_points,
     build_date=build_date,
 )
+
+# A link that failed two weekly checks in a row and has a Wayback Machine
+# capture is shown as the capture, here as on the generated pages (see
+# with_archive in build_pages.py). Token by token, because repository links
+# arrive space-joined, and an exact match cannot rewrite a longer URL that
+# merely starts with a dead one.
+# Only the cells that hold one are touched, so no other value or column dtype
+# can change on the way to the JSON.
+def _has_dead(v):
+    return isinstance(v, str) and any(t in _archived for t in v.split(" "))
+
+if _archived:
+    for _k, _v in _data.items():
+        if isinstance(_v, pd.DataFrame):
+            for _c in _v.columns:
+                _hit = _v[_c].map(_has_dead).astype(bool)
+                if _hit.any():
+                    _v.loc[_hit, _c] = _v.loc[_hit, _c].map(
+                        lambda v: " ".join(_archived.get(t, t) for t in v.split(" ")))
 
 # THE BIG DATASETS ARE FILES, NOT PART OF THE PAGE. ojs_define inlines every
 # value as JSON inside index.html, and by 2026-10 that was 7.9 MB of an 8.4 MB

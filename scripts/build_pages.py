@@ -51,6 +51,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from slugs import ALIAS_URLS, REDIRECTS, all_slugs, redirect_target
+from check_external_links import archived_fallbacks
 
 DB_PATH = Path(__file__).resolve().parent.parent / "denovo.db"
 
@@ -169,6 +170,23 @@ def md_escape(text: str | None) -> str:
 # on its page and as literal <i> tags in every list that linked to it.
 TITLE_TAGS = {"i": "i", "em": "i", "italic": "i", "b": "b", "strong": "b",
               "bold": "b", "sub": "sub", "sup": "sup"}
+
+
+def with_archive(body: str, archived: dict[str, str]) -> str:
+    """Point a page's dead outside links at their Wayback Machine capture.
+
+    `archived` is check_external_links.archived_fallbacks(): links that failed
+    two weekly checks in a row and have a capture. The record keeps the real
+    address, so the fix is a URL change in the database, and the page goes back
+    to the live link by itself if the old one answers again. A Markdown link is
+    labelled as a copy; an HTML href is swapped silently, and the JSON-LD keeps
+    the original, since it names the thing rather than where to read it."""
+    for url, snap in archived.items():
+        if url in body:
+            body = (body.replace(f"]({url})", f"]({snap}) <small>(archived copy)</small>")
+                        .replace(f"<{url}>", f"[{url}]({snap}) <small>(archived copy)</small>")
+                        .replace(f'href="{url}"', f'href="{snap}"'))
+    return body
 
 
 def acc_link(accession: str, url: str | None) -> str:
@@ -2284,6 +2302,8 @@ def load(conn: sqlite3.Connection) -> dict:
     conn.row_factory = sqlite3.Row
     q = conn.execute
     d: dict = {}
+    # Dead outside links and the Wayback capture each page links instead.
+    d["archived"] = archived_fallbacks(conn)
 
     d["publications"] = [dict(r) for r in q(
         "SELECT id, title, publication_date, publication_type, publisher, journal, "
@@ -3083,6 +3103,7 @@ def main() -> int:
         if args.dry_run:
             return
         body = with_canonical(body, f"{SITE_URL}pages/{kind}/{slug}.html")
+        body = with_archive(body, d["archived"])
         # A retired URL, or a second name, redirects here: Quarto writes a
         # redirect page at each alias, so a renamed slug costs nobody a 404.
         # See REDIRECTS and ALIAS_URLS in slugs.py.

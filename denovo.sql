@@ -79672,6 +79672,13 @@ INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,0,0
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-15T19:46:56Z','2026-12-16T01:38:48','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-15T19:46:56Z','2026-12-16T01:38:48','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
+CREATE TABLE link_archive (
+            url            TEXT PRIMARY KEY,
+            snapshot       TEXT,             -- newest Wayback capture that answered, or NULL
+            captured       TEXT,             -- its date
+            looked_up      TEXT,             -- when the Wayback Machine was last asked for one
+            save_requested TEXT              -- when a new capture was last requested
+        );
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
