@@ -306,6 +306,41 @@ recording its numbers:
   (`NINE_SPECIES.md`), so do not put it beside another tool's nine-species
   number.
 
+### FragNovo (Nesvizhskii lab, FragPipe 25.0), ADDED 2026-12-18
+
+| | |
+|---|---|
+| Release | FragPipe 25.0, <https://github.com/Nesvilab/FragPipe/releases/tag/25.0>, 2026-12-16, on the new De Novo tab |
+| Source | Closed: a Rust binary built from a private repository, in academic and commercial builds, each checking a licence file offline |
+| Model notice | <https://github.com/Nesvilab/FragPipe/blob/741f008fe3a289ba7b3dd1683778ddd0eb556462/FragPipe-GUI/licenses/fragnovo-models/NOTICE>, dated 2026-12-04 |
+| Authors | Nesvizhskii lab, University of Michigan |
+| Last checked | 2026-12-18 |
+
+A *de novo* engine inside FragPipe that runs on the CPU, without a GPU or
+Python. It can LoRA fine-tune its models on the MSFragger results of the same
+experiment, writes its predictions into `psm.tsv` (agreeing with the database
+search or not, plus confident calls on unidentified spectra), sorts each as a
+database peptide, an isobaric variant or a novel sequence, and writes an
+augmented FASTA for a second search. Six models, tryptic (Orbitrap DDA,
+Orbitrap DIA, timsTOF diaPASEF) and nonspecific (Orbitrap DDA, timsTOF
+ddaPASEF and diaPASEF). DIA data goes through pseudo-MS/MS spectra from
+diaTracer or DIA-Umpire.
+
+The NOTICE says the models are fine-tuned from two catalog methods: XuanjiNovo
+(MassNet-DDA, Apache-2.0) for DDA and the three nonspecific models, RefineNovo
+(MIT) for DIA and diaPASEF, with a retention-time branch and rows for extra
+tokens added.
+
+Not citable yet: the release notes say the manuscript is in preparation and ask
+users to cite FragPipe 25.0, which is a website, not a paper. Look again with
+FragPipe's next release.
+
+When the manuscript appears: `kind='algorithm'`, `is_deep_learning=1`,
+`acquisition_mode='both'`, and `algorithm_family='Transformer (NAR)'` if the
+paper confirms the base models' architecture survived the fine-tuning. Link
+XuanjiNovo and RefineNovo as `'uses'`. No `algorithm_repository` row for the
+FragPipe repository: it holds the GUI and the licences, not FragNovo's code.
+
 ### Two ICLR 2027 submissions under double-blind review: NTS and FreeDIA
 
 | | NTS | FreeDIA |
