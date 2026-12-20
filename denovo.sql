@@ -79624,7 +79624,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/Westlake-OmicsAI/NovoB
 INSERT INTO repository_metrics VALUES('https://github.com/marcottelab/UVnovo',1,1,0,0,0,0,'2017-02-27T19:26:42Z','2026-12-07T18:05:49',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/dumbgoos/AbNovoBench',20,2,1,1,0,1,'2025-09-29T02:58:39Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/multi-species-benchmark',2,1,0,0,0,0,'2026-03-13T20:31:10Z','2026-12-07T18:05:49','v1.1',0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/PHOENIXcenter/pi-MSnet',8,3,0,0,0,9,'2026-10-07T11:08:29Z','2026-12-07T18:05:49','v0.0.5',0,'GPL-3.0');
+INSERT INTO repository_metrics VALUES('https://github.com/PHOENIXcenter/pi-MSnet',9,3,0,0,0,9,'2026-10-07T11:08:29Z','2026-12-20T11:15:54','v0.0.5',0,'GPL-3.0');
 INSERT INTO repository_metrics VALUES('https://github.com/pFindStudio/pUniFind',46,3,1,1,0,0,'2026-05-30T02:13:44Z','2026-12-07T18:05:49','pUniFind_v0.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/MyPhuongLe/2DMSMSPeptideSimulation',0,0,0,0,0,0,'2025-03-11T17:27:03Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/yc386/orthrus_metaproteomics',6,2,4,0,1,1,'2025-10-06T15:40:46Z','2026-12-07T18:05:49','vstable_v1.0.0',0,'MIT');
