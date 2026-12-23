@@ -697,7 +697,8 @@ def candidates(cache: Path, pub: dict) -> tuple[list[tuple[str, str]], bool]:
     url = (pub["url"] or "").strip()
     if url.startswith("http"):
         low = url.lower()
-        m = re.search(r"openreview\.net/forum\?id=([\w-]+)", low)
+        # OpenReview forum IDs are case-sensitive.
+        m = re.search(r"openreview\.net/forum\?id=([\w-]+)", url, re.I)
         if m:
             add("openreview", f"https://openreview.net/pdf?id={m.group(1)}")
         m = re.match(r"https?://proceedings\.mlr\.press/(v\d+)/([\w-]+)\.html", low)

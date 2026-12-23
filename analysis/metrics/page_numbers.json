@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 132,
-  "text": "132",
+  "value": 133,
+  "text": "133",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -344,6 +344,10 @@
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
    },
    {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
+   },
+   {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",
     "href": "../publications/pepgo-a-deep-learning-and-tree-search-based-model-for-de-novo-peptide-sequencing.html"
    },
@@ -547,8 +551,8 @@
   "items_kind": "papers"
  },
  "n_read": {
-  "value": 120,
-  "text": "120",
+  "value": 121,
+  "text": "121",
   "desc": "Of those, papers whose full text was read",
   "made_by": [
    "papers.jsonl"
@@ -863,6 +867,10 @@
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
    },
    {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
+   },
+   {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",
     "href": "../publications/pepgo-a-deep-learning-and-tree-search-based-model-for-de-novo-peptide-sequencing.html"
    },
@@ -1113,8 +1121,8 @@
   "items_kind": "papers"
  },
  "n_pep": {
-  "value": 102,
-  "text": "102",
+  "value": 103,
+  "text": "103",
   "desc": "Papers reporting a peptide-level figure (recall or precision, under any name)",
   "made_by": [
    "papers.jsonl"
@@ -1377,6 +1385,10 @@
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
    },
    {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
+   },
+   {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",
     "href": "../publications/pepgo-a-deep-learning-and-tree-search-based-model-for-de-novo-peptide-sequencing.html"
    },
@@ -1540,8 +1552,8 @@
   "items_kind": "papers"
  },
  "n_aa": {
-  "value": 82,
-  "text": "82",
+  "value": 83,
+  "text": "83",
   "desc": "Papers reporting amino-acid precision or recall",
   "made_by": [
    "papers.jsonl"
@@ -1766,6 +1778,10 @@
    {
     "label": "PLMNovo (2025): Protein Language Model-Aligned Spectra Embeddings for De Novo Peptide Sequencing",
     "href": "../publications/protein-language-model-aligned-spectra-embeddings-for-de-novo-peptide-sequencing.html"
+   },
+   {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
    },
    {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",
@@ -2257,8 +2273,8 @@
   "items_kind": "papers"
  },
  "n_ptm": {
-  "value": 23,
-  "text": "23",
+  "value": 24,
+  "text": "24",
   "desc": "Papers reporting PTM precision or recall",
   "made_by": [
    "papers.jsonl"
@@ -2307,6 +2323,10 @@
    {
     "label": "OmniNovo (2025): Accurate de novo sequencing of the modified proteome with OmniNovo",
     "href": "../publications/accurate-de-novo-sequencing-of-the-modified-proteome-with-omninovo.html"
+   },
+   {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
    },
    {
     "label": "RNovA (2025): Zero-Shot De Novo Peptide Sequencing with Open Post-Translational Modification Discovery",
@@ -2427,8 +2447,8 @@
   "items_kind": "papers"
  },
  "n_rule_mass": {
-  "value": 47,
-  "text": "47",
+  "value": 48,
+  "text": "48",
   "desc": "Papers that state the 0.1 Da residue / 0.5 Da prefix rule",
   "made_by": [
    "papers.jsonl",
@@ -2566,6 +2586,10 @@
    {
     "label": "Pairwise (2025): Pairwise Attention: Leveraging Mass Differences to Enhance De Novo Sequencing of Mass Spectra",
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
+   },
+   {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
    },
    {
     "label": "RNovA (2025): Zero-Shot De Novo Peptide Sequencing with Open Post-Translational Modification Discovery",
@@ -3107,8 +3131,8 @@
   "items_kind": "papers"
  },
  "n_il_unstated": {
-  "value": 92,
-  "text": "92",
+  "value": 93,
+  "text": "93",
   "desc": "Papers that do not say how I and L are counted",
   "made_by": [
    "papers.jsonl",
@@ -3370,6 +3394,10 @@
    {
     "label": "Pairwise (2025): Pairwise Attention: Leveraging Mass Differences to Enhance De Novo Sequencing of Mass Spectra",
     "href": "../publications/pairwise-attention-leveraging-mass-differences-to-enhance-de-novo-sequencing-of.html"
+   },
+   {
+    "label": "PeakNovo (2025): PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks",
+    "href": "../publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"
    },
    {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",

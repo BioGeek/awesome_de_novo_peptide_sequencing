@@ -848,6 +848,7 @@ algorithms	847	casanovo-chim
 algorithms	848	alphanovo
 algorithms	849	freedia
 algorithms	850	replica
+algorithms	851	peaknovo
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4761,6 +4762,10 @@ authors	4031	tongfu-e
 authors	4032	jingyi-pang
 authors	4033	jin-ma
 authors	4034	minghao-huang
+authors	4035	shu-wang
+authors	4036	siyuan-li
+authors	4037	wenjun-wang
+authors	4038	chang-yu
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -7552,6 +7557,7 @@ publications	1026	de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-
 publications	1027	revealing-the-hidden-proteome-with-alphanovo
 publications	1028	freedia-search-free-pretraining-for-dia-de-novo-peptide-sequencing
 publications	1029	replica-synthetic-spectra-for-data-efficient-de-novo-peptide-sequencing
+publications	1030	peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

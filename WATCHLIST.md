@@ -3,7 +3,7 @@
 Tools that belong in the catalog but cannot be added yet, and things deliberately
 left out. Keep it short: this is a note, not a process.
 
-Every one of the 846 `algorithm` rows has at least one linked publication, because
+Every one of the 847 `algorithm` rows has at least one linked publication, because
 `publication_algorithm` is how an algorithm gets its authors, its date on the
 swim-lanes, its venue and its place in the citation graph. A tool with no
 manuscript would have no date to plot and an empty Authors section on its
@@ -370,6 +370,17 @@ Once the authors are public, use `journal = 'OpenReview'` and
 against ICLR's own list before adding a conference paper. See “An OpenReview
 forum page is not a proceedings paper” in CLAUDE.md. The submission PDF was
 saved as `~/Downloads/35746_Non_Tryptic_Terminus_Sim.pdf`.
+
+### Physics-Consistent Self-Correction (PCSC, ICLR 2027 submission)
+
+[Spectrum-Guided Label Refinement for Robust *De Novo* Peptide Sequencing](https://openreview.net/forum?id=ptXCJyql3U)
+uses fragment evidence to correct training labels. A fixed matcher scores
+the current label and a model's prediction against the spectrum. The higher
+scoring sequence becomes the label for the next round of training.
+
+The [OpenReview archive](https://huggingface.co/datasets/papercopilot/openreview)
+listed no authors when checked on 2026-12-24. No separate preprint turned up
+under that title. Recheck the byline before adding PCSC to the catalog.
 
 ## Considered, not added
 

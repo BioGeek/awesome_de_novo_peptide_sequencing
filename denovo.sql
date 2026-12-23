@@ -59,8 +59,8 @@ INSERT INTO author VALUES(51,'Yan Fu','yfu@amss.ac.cn',NULL,NULL,NULL,'0000-0001
 INSERT INTO author VALUES(52,'Yuqi Chang',NULL,NULL,NULL,NULL,'0000-0001-7487-370X','A5077722217');
 INSERT INTO author VALUES(53,'Siqi Liu','siqiliu@genomics.cn',NULL,NULL,NULL,'0000-0001-9744-3681','A5100390227');
 INSERT INTO author VALUES(54,'Karsten Kristiansen','kk@bio.ku.dk',NULL,NULL,NULL,'0000-0002-6024-0917','A5017132939');
-INSERT INTO author VALUES(55,'Shaorong Chen','chenshaorong@westlake.edu.cn',NULL,NULL,NULL,NULL,'A5081689307');
-INSERT INTO author VALUES(56,'Jingbo Zhou','zhoujingbo@westlake.edu.cn',NULL,NULL,NULL,NULL,'A5101961262');
+INSERT INTO author VALUES(55,'Shaorong Chen','chenshaorong@westlake.edu.cn',NULL,NULL,NULL,'0000-0002-7185-8616','A5081689307');
+INSERT INTO author VALUES(56,'Jingbo Zhou','zhoujingbo@westlake.edu.cn',NULL,NULL,NULL,'0009-0005-4221-2911','A5101961262');
 INSERT INTO author VALUES(57,'Jun Xia','junxia@hkust-gz.edu.cn',NULL,NULL,NULL,'0000-0002-7993-0803','A5110557098');
 INSERT INTO author VALUES(58,'Yuhan Chen',NULL,NULL,NULL,NULL,'0000-0002-2950-2675','A5100650502');
 INSERT INTO author VALUES(59,'Shang Qu',NULL,NULL,NULL,NULL,NULL,'A5110973527');
@@ -3918,6 +3918,10 @@ INSERT INTO author VALUES(4031,'Tongfu E',NULL,NULL,NULL,NULL,NULL,'A5170544616'
 INSERT INTO author VALUES(4032,'Jingyi Pang',NULL,NULL,NULL,NULL,NULL,'A5170558551');
 INSERT INTO author VALUES(4033,'Jin Ma',NULL,NULL,NULL,NULL,NULL,'A5170579893');
 INSERT INTO author VALUES(4034,'Minghao Huang',NULL,NULL,NULL,NULL,NULL,'A5170572128');
+INSERT INTO author VALUES(4035,'Shu Wang',NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO author VALUES(4036,'Siyuan Li',NULL,'SKTQTXwAAAAJ',NULL,NULL,'0000-0001-6806-2468',NULL);
+INSERT INTO author VALUES(4037,'Wenjun Wang',NULL,'RJkyIWkAAAAJ',NULL,NULL,'0009-0008-5196-0833',NULL);
+INSERT INTO author VALUES(4038,'Chang Yu',NULL,'PX2YY7gAAAAJ',NULL,NULL,'0000-0003-1871-6288',NULL);
 CREATE TABLE country (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
@@ -5982,6 +5986,7 @@ INSERT INTO affiliation VALUES(1467,'Max Planck Institute of Biochemistry','Depa
 INSERT INTO affiliation VALUES(1468,'Brigham and Women''s Hospital','Division of Genetics',8,81,'https://ror.org/04b6nzv94','Brigham and Women''s Hospital',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1469,'Korea University','Department of Computer Science and Engineering',13,33,'https://ror.org/047dqcg40','Korea University',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1470,'XtalPi',NULL,2,10,'https://ror.org/032kk6v87','XtalPi (China)',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1471,'Tongji University',NULL,2,18,'https://ror.org/03rc6as71','Tongji University',NULL,NULL,NULL);
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11561,6 +11566,11 @@ INSERT INTO author_affiliation VALUES(4031,1470);
 INSERT INTO author_affiliation VALUES(4032,1470);
 INSERT INTO author_affiliation VALUES(4033,1470);
 INSERT INTO author_affiliation VALUES(4034,1470);
+INSERT INTO author_affiliation VALUES(4035,1396);
+INSERT INTO author_affiliation VALUES(4036,317);
+INSERT INTO author_affiliation VALUES(4036,23);
+INSERT INTO author_affiliation VALUES(4037,1471);
+INSERT INTO author_affiliation VALUES(4038,317);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12413,6 +12423,7 @@ INSERT INTO algorithm VALUES(847,'Casanovo-chim',NULL,NULL,'Transformer (AR)','C
 INSERT INTO algorithm VALUES(848,'AlphaNovo','https://github.com/MannLabs/alphanovo/blob/main/docs/inference.md','https://github.com/MannLabs/alphanovo','Transformer (AR)','Two autoregressive decoders read a shared transformer encoding of each DDA spectrum, one from each peptide terminus. AlphaNovo pools their beam search candidates and estimates the probability that each sequence is correct. It adds confident peptides that the reference proteome cannot explain to the search database for FragPipe (DDA) or DIA-NN (DIA).','algorithm',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(849,'FreeDIA',NULL,NULL,'Transformer (AR)','FreeDIA learns which fragments belong to each precursor from DIA-Umpire co-elution assignments while retaining all the observed traces. Two autoregressive decoders read the peptide from opposite ends. A reranker uses fragment evidence to choose among their candidates.','algorithm',1,'DIA',NULL,NULL);
 INSERT INTO algorithm VALUES(850,'REPLICA',NULL,NULL,'Transformer (NAR)','REPLICA generates tandem mass spectra for training and reranking de novo peptide sequencers. A transformer predicts fragment intensities in parallel, then a model fitted to repeated measurements samples which peaks appear and how their intensities vary. The authors use synthetic spectra to fine-tune Casanovo and InstaNovo on limited experimental data.','adjacent',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(851,'PeakNovo',NULL,NULL,'Transformer (AR)','PeakNovo trains a spectrum encoder to recover the representation of a complete spectrum from a copy with missing peaks. At inference, it retrieves similar training spectra and combines their features with the query before decoding the peptide one residue at a time.','algorithm',1,'DDA',NULL,NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13452,6 +13463,7 @@ INSERT INTO publication VALUES(1026,'De novo peptide sequencing rescoring and fa
 INSERT INTO publication VALUES(1027,'Revealing the hidden proteome with AlphaNovo','2026-12-21','10.64898/2026.12.17.774742','openRxiv','Proteins carry out most functions of life, but their abundance, modifications and processing cannot be read from genes alone. Mass spectrometry-based proteomics measures them by matching peptide spectra to a reference database. Yet, more than half of spectra typically remain unidentified, partly because reference databases omit sequence diversity. Here we introduce AlphaNovo, a discovery engine coupling de novo sequencing to database search and expanding the database with peptides that the reference cannot explain. It doubles recall on non-tryptic peptides compared with current models, with more than eightfold improvement among high-confidence peptide-spectrum matches, and state-of-the-art performance on modified and tryptic peptides. In plasma, AlphaNovo more than triples distinct peptide identifications compared with standard workflows, revealing protein variants and antibody peptides supported by donor B-cell repertoires. In gut metaproteomics, it adds a third more distinct peptides to a catalogue search, including microbial and dietary sequences. In immunopeptidomes of tumour cell lines with few mutation-derived neoantigens, AlphaNovo discovers non-canonical peptides, 34 of which form HLA-I complexes in an orthogonal assay. AlphaNovo unlocks sequences beyond the reference in routine proteomics measurements, from personal antibody repertoires to tumour-presented candidate targets for vaccines and T-cell therapies.','https://www.biorxiv.org/content/10.64898/2026.12.17.774742v2','bioRxiv','preprint','v2','biorxiv','2026-12-22');
 INSERT INTO publication VALUES(1028,'FreeDIA: Search-Free Pretraining for DIA De Novo Peptide Sequencing','2026-12-22','10.48550/arXiv.2612.36468','arXiv','De novo peptide sequencing reconstructs peptide sequences directly from tandem mass spectra without relying on a reference database search. However, sequencing from data-independent acquisition (DIA) spectra is challenging because peaks from multiple co-isolated precursors and background signals are mixed within the same spectrum. Existing DIA de novo methods often use search-dependent supervision based on database-identified peptides, limiting the use of unidentified DIA data for representation learning. We introduce FreeDIA, a search-free pretraining framework that learns precursor-fragment attribution from sequence-independent chromatographic supervision. Instead of using rule-based assignments as hard filters, FreeDIA uses them as supervision while retaining the complete observed spectrum, jointly learning denoising and deconvolution and transferring precursor-specific fragment evidence to peptide decoding. Across two datasets, FreeDIA achieves strong performance under both unseen-peptide and sample-holdout evaluations, with state-of-the-art generalization to unseen peptide sequences. Further analyses show that the learned attribution captures precursor-specific and graded spectral evidence beyond binary assignments, while ablation studies confirm the complementary roles of pretraining and reranking. These results highlight search-free spectral pretraining as an effective way to exploit DIA data without requiring peptide identifications during pretraining. Our code is available at https://github.com/dmis-lab/FreeDIA .','https://arxiv.org/abs/2612.36468','arXiv','preprint',NULL,'arxiv','2026-12-23');
 INSERT INTO publication VALUES(1029,'REPLICA: Synthetic Spectra for Data-Efficient De Novo Peptide Sequencing','2026-12-21','10.48550/arXiv.2612.34350','arXiv','Deep models for de novo peptide sequencing require large collections of labeled tandem mass spectra, yet new instruments, proteases, and low-input protocols rarely provide enough labeled measurements for effective training. Protein databases offer millions of candidate sequences, while standard spectrum predictors output a single deterministic intensity pattern per peptide and omit the peak dropout and intensity fluctuations observed across repeated acquisitions. We present REPLICA, a two-stage generator that separates sequence-conditioned fragment intensity prediction from an intensity-conditioned stochastic observation model fitted to repeated measurements. An angular distance decomposition shows why close agreement with single measurements can still conceal missing repeat-to-repeat variation, and guides dispersion and discrepancy calibration. Across 14 held-out Orbitrap and timsTOF benchmarks, REPLICA achieves the highest median spectral angle and Pearson correlation in every comparison, and raises full-spectrum cosine similarity on yeast from 0.380 to 0.555. On complete, label-independent MGF scans, fine-tuning Casanovo with 1,000 measured C. elegans inputs and disjoint synthetic spectra from any of four source proteomes raises mean full-peptide recall by 9.19-10.17 percentage points across three seeds using a reusable human HeLa profile. With 100 measured inputs, recall rises from 22.59 percent to 34.27 percent, exceeding count-matched measurement replay by 8.58 points. Alongside downstream gains in database rescoring, candidate reranking, and modification ranking, we release a quality-controlled 5.08-million-spectrum human and PTM synthetic atlas and a 432,000-spectrum plug-and-play generator benchmark.','https://arxiv.org/abs/2612.34350','arXiv','preprint',NULL,'arxiv','2026-12-23');
+INSERT INTO publication VALUES(1030,'PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks','2025-09-16',NULL,'OpenReview','De novo peptide sequencing aims to infer the corresponding peptide sequence from a mass spectrum, which is a fundamental task in proteomics. However, missing peaks are common in mass spectrometry-based de novo peptide sequencing and significantly influence the accuracy of peptide reconstruction. Existing methods mainly rely on the original mass-to-charge ratio and intensity of peaks, but fail to reconstruct a complete peptide sequence when key peaks are missing. To address this issue, we propose PeakNovo, a de novo peptide sequencing method that integrates candidate mass spectra search with masked self-distillation. To enhance the robustness of the mass spectrometry (MS) encoder in handling missing peaks, the Masked Self-distillation module feeds a masked local spectrum into the student branch and a complete global spectrum into the teacher branch for alignment. Enabling the encoder to learn consistent representations from local to global views, mitigating the effect of missing peaks. Meanwhile, PeakNovo employs an MS Fusion module to retrieve a set of candidate spectra similar to the input spectrum from the database. These candidate spectra are fused with the representation of the input spectrum to provide supplementary information for potentially missing peaks. Experiments on benchmark datasets show that PeakNovo consistently outperforms existing methods, achieving state-of-the-art performance.','https://openreview.net/forum?id=0oqEBQA0UD','OpenReview','preprint',NULL,'openreview','2026-12-24');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -20038,6 +20050,14 @@ INSERT INTO publication_author VALUES(1029,4032,8);
 INSERT INTO publication_author VALUES(1029,4033,9);
 INSERT INTO publication_author VALUES(1029,4034,10);
 INSERT INTO publication_author VALUES(1029,973,11);
+INSERT INTO publication_author VALUES(1030,56,1);
+INSERT INTO publication_author VALUES(1030,4035,2);
+INSERT INTO publication_author VALUES(1030,4036,3);
+INSERT INTO publication_author VALUES(1030,4037,4);
+INSERT INTO publication_author VALUES(1030,55,5);
+INSERT INTO publication_author VALUES(1030,57,6);
+INSERT INTO publication_author VALUES(1030,4038,7);
+INSERT INTO publication_author VALUES(1030,157,8);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -29835,6 +29855,7 @@ INSERT INTO publication_algorithm VALUES(1029,183,'uses');
 INSERT INTO publication_algorithm VALUES(1029,188,'uses');
 INSERT INTO publication_algorithm VALUES(1029,93,'uses');
 INSERT INTO publication_algorithm VALUES(1029,73,'uses');
+INSERT INTO publication_algorithm VALUES(1030,851,'describes');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -42529,6 +42550,12 @@ INSERT INTO publication_dataset VALUES(1753,1029,547,594,'introduces');
 INSERT INTO publication_dataset VALUES(1754,1029,547,594,'evaluates-on');
 INSERT INTO publication_dataset VALUES(1755,1029,548,595,'introduces');
 INSERT INTO publication_dataset VALUES(1756,1029,548,595,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1757,1030,1,NULL,'trains-on');
+INSERT INTO publication_dataset VALUES(1758,1030,1,NULL,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1759,1030,379,404,'trains-on');
+INSERT INTO publication_dataset VALUES(1760,1030,379,404,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1761,1030,2,405,'trains-on');
+INSERT INTO publication_dataset VALUES(1762,1030,2,405,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
@@ -80655,10 +80682,10 @@ INSERT INTO link_archive VALUES('https://www.iprox.cn/page/project.html?id=IPX00
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
-INSERT INTO sqlite_sequence VALUES('affiliation',1470);
-INSERT INTO sqlite_sequence VALUES('author',4034);
-INSERT INTO sqlite_sequence VALUES('algorithm',850);
-INSERT INTO sqlite_sequence VALUES('publication',1029);
+INSERT INTO sqlite_sequence VALUES('affiliation',1471);
+INSERT INTO sqlite_sequence VALUES('author',4038);
+INSERT INTO sqlite_sequence VALUES('algorithm',851);
+INSERT INTO sqlite_sequence VALUES('publication',1030);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''
