@@ -79571,6 +79571,29 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2021.09.04.458985v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('http://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-7409',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://arca.fiocruz.br/handle/icict/74403',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://noble.gs.washington.edu/~melih/mskb_casanovo_splits.zip',1,'2026-12-23','refused');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2022.02.07.479481v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2022.07.21.500409',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.01.03.522621v2',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.01.05.522752v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.05.11.540352v1',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.05.11.540352v2',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.07.15.549133v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.08.30.555055v3',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.12.02.569700v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.12.15.571577',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.01.26.577425v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.04.16.589668v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.05.17.594647v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD000867',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.06.03.597251v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.09.30.615220v2',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.10.19.619186v1',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.11.15.623814v1',1,'2026-12-23','timeout');
+INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2025.02.24.640018v1',1,'2026-12-23','520');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
@@ -79940,7 +79963,7 @@ INSERT INTO link_archive VALUES('https://github.com/gagneurlab/spectralis','http
 INSERT INTO link_archive VALUES('https://github.com/grandOrgan/Seminovo','https://web.archive.org/web/20261217194854/https://github.com/grandOrgan/Seminovo','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/guomics-lab/MassNet-DDA','https://web.archive.org/web/20261015103758/https://github.com/guomics-lab/MassNet-DDA/','2026-10-15','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://github.com/hbckleikamp/NovoLign','https://web.archive.org/web/20261217194937/https://github.com/hbckleikamp/NovoLign','2026-12-17','2026-12-17','2026-12-17');
-INSERT INTO link_archive VALUES('https://github.com/hearthewind/dianovo','https://web.archive.org/web/20251220113332/https://github.com/hearthewind/dianovo','2025-12-20','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://github.com/hearthewind/dianovo','https://web.archive.org/web/20261223173958/https://github.com/hearthewind/dianovo','2026-12-23','2026-12-17','2026-12-23');
 INSERT INTO link_archive VALUES('https://github.com/instadeepai/InstaNovo-FM','https://web.archive.org/web/20261217195019/https://github.com/instadeepai/InstaNovo-FM','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/instadeepai/database_search_scaling','https://web.archive.org/web/20261217195054/https://github.com/instadeepai/database_search_scaling','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/instadeepai/instanovo','https://web.archive.org/web/20260629120532/https://github.com/instadeepai/InstaNovo','2026-06-29','2026-12-17',NULL);
@@ -79970,7 +79993,7 @@ INSERT INTO link_archive VALUES('https://github.com/savastakan/dnmso','https://w
 INSERT INTO link_archive VALUES('https://github.com/sb689/CycloAnt','https://web.archive.org/web/20261217200336/https://github.com/sb689/CycloAnt','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/semiller10/postnovo','https://web.archive.org/web/20260213030055/https://github.com/semiller10/postnovo','2026-02-13','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://github.com/shallFun4Learning/PGPointNovo','https://web.archive.org/web/20261217200427/https://github.com/shallFun4Learning/PGPointNovo','2026-12-17','2026-12-17','2026-12-17');
-INSERT INTO link_archive VALUES('https://github.com/snijderlab/stitch','https://web.archive.org/web/20251220183114/https://github.com/snijderlab/stitch','2025-12-20','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://github.com/snijderlab/stitch','https://web.archive.org/web/20261223174024/https://github.com/snijderlab/stitch','2026-12-23','2026-12-17','2026-12-23');
 INSERT INTO link_archive VALUES('https://github.com/specht/gpf','https://web.archive.org/web/20261217200507/https://github.com/specht/gpf','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/statisticalbiotechnology/borgonovo','https://web.archive.org/web/20261217200542/https://github.com/statisticalbiotechnology/borgonovo','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://github.com/statisticalbiotechnology/dIon','https://web.archive.org/web/20261009144551/https://github.com/statisticalbiotechnology/dIon','2026-10-09','2026-12-17',NULL);
@@ -80049,10 +80072,10 @@ INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081142',NULL,NULL,'2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081382',NULL,NULL,'2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081544',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081563',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081607',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081649',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082266',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081563','https://web.archive.org/web/20261223173123/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081563','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081607','https://web.archive.org/web/20261223173148/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081607','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081649','https://web.archive.org/web/20261223173214/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000081649','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082266','https://web.archive.org/web/20261223173242/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082266','2026-12-23','2026-12-17','2026-12-23');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082287','https://web.archive.org/web/20261217204301/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082287','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082368','https://web.archive.org/web/20261217204337/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000082368','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083304','https://web.archive.org/web/20260409002759/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083304','2026-04-09','2026-12-17',NULL);
@@ -80062,19 +80085,19 @@ INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083966','https://web.archive.org/web/20261217204621/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083966','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083967','https://web.archive.org/web/20261217204655/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083967','2026-12-17','2026-12-17','2026-12-17');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083978','https://web.archive.org/web/20261217204814/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083978','2026-12-17','2026-12-17','2026-12-17');
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083982',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083983',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086336','https://web.archive.org/web/20250222215546/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086336','2025-02-22','2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086369',NULL,NULL,'2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083982','https://web.archive.org/web/20261223173306/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083982','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083983','https://web.archive.org/web/20261223173405/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000083983','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086336','https://web.archive.org/web/20261223173905/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086336','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086369','https://web.archive.org/web/20261223173429/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086369','2026-12-23','2026-12-17','2026-12-23');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086385',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086389',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086439',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086448',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086491',NULL,NULL,'2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086944','https://web.archive.org/web/20250123101429/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086944','2025-01-23','2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087597','https://web.archive.org/web/20241130123006/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087597','2024-11-30','2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088236','https://web.archive.org/web/20241203154235/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088236','2024-12-03','2026-12-17',NULL);
-INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088405','https://web.archive.org/web/20250909105357/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088405','2025-09-09','2026-12-17',NULL);
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086389','https://web.archive.org/web/20261223173520/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086389','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086439','https://web.archive.org/web/20261223173545/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086439','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086448','https://web.archive.org/web/20261223173611/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086448','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086491','https://web.archive.org/web/20261223173638/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086491','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086944','https://web.archive.org/web/20261223173841/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000086944','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087597','https://web.archive.org/web/20261223173741/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087597','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088236','https://web.archive.org/web/20261223173806/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088236','2026-12-23','2026-12-17','2026-12-23');
+INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088405','https://web.archive.org/web/20261223173931/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000088405','2026-12-23','2026-12-17','2026-12-23');
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090792','https://web.archive.org/web/20261204235233/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090792','2026-12-04','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090982','https://web.archive.org/web/20241127093720/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000090982','2024-11-27','2026-12-17',NULL);
 INSERT INTO link_archive VALUES('https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000091456','https://web.archive.org/web/20250915213238/https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000091456','2025-09-15','2026-12-17',NULL);
@@ -80421,6 +80444,14 @@ INSERT INTO link_archive VALUES('https://www.sciencedirect.com/science/article/p
 INSERT INTO link_archive VALUES('https://www.sciencedirect.com/science/article/pii/S2949824426003642',NULL,NULL,'2026-12-18',NULL);
 INSERT INTO link_archive VALUES('https://www.worldscientific.com/doi/10.1142/9781860947575_0043',NULL,NULL,'2026-12-18',NULL);
 INSERT INTO link_archive VALUES('https://www.worldscientific.com/doi/10.1142/S0219720012310026',NULL,NULL,'2026-12-18',NULL);
+INSERT INTO link_archive VALUES('https://github.com/MannLabs/alphanovo','https://web.archive.org/web/20261223172705/https://github.com/MannLabs/alphanovo','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://github.com/MannLabs/alphanovo/blob/main/docs/inference.md','https://web.archive.org/web/20261223172739/https://github.com/MannLabs/alphanovo/blob/main/docs/inference.md','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD085291','https://web.archive.org/web/20261223172812/https://proteomecentral.proteomexchange.org/ui?pxid=PXD085291','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD089198','https://web.archive.org/web/20261223172846/https://proteomecentral.proteomexchange.org/ui?pxid=PXD089198','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://www.bioinfor.com/images/stories/pdf/PEAKSposters/peaks-improvingdenovosequencing.pdf','https://web.archive.org/web/20261223172916/https://www.bioinfor.com/improving-the-de-novo-sequencing-accuracy-by-combining-two-independent-scoring-functions-in-peaks-software/','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://www.biorxiv.org/content/10.1101/428334v2','https://web.archive.org/web/20261218213014/https://www.biorxiv.org/content/10.1101/428334v2','2026-12-18','2026-12-23',NULL);
+INSERT INTO link_archive VALUES('https://www.biorxiv.org/content/10.64898/2026.12.17.774742v2',NULL,NULL,'2026-12-23',NULL);
+INSERT INTO link_archive VALUES('https://www.iprox.cn/page/project.html?id=IPX0004841001','https://web.archive.org/web/20261223173015/https://www.iprox.cn/page/project.html?id=IPX0004841001','2026-12-23','2026-12-23','2026-12-23');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',587);
