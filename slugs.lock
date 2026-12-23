@@ -845,6 +845,7 @@ algorithms	844	bovine-offal-peptide-markers
 algorithms	845	deep-learning-de-novo-sequencing-review-shen-2026
 algorithms	846	zenteomics-awesome-proteomics
 algorithms	847	casanovo-chim
+algorithms	848	alphanovo
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -4738,6 +4739,16 @@ authors	4011	karla-kospic
 authors	4012	enes-k-ergin
 authors	4013	yuhui-hong
 authors	4014	isha-gokhale
+authors	4015	hanjun-lee
+authors	4016	maria-wahle
+authors	4017	tomas-jelinek
+authors	4018	michael-baggio-lorenz
+authors	4019	lukas-t-henneberg
+authors	4020	mohamed-kotb
+authors	4021	anton-m-schule
+authors	4022	paolo-pellizzoni
+authors	4023	dexiong-chen
+authors	4024	stephen-j-elledge
 datasets	1	nine-species-benchmark
 datasets	2	proteometools
 datasets	3	massive-kb
@@ -5257,6 +5268,10 @@ datasets	529	consistency-across-multi-omics-layers-in-a-drug-perturbed-gut-micro
 datasets	530	casanovo-tims-timstof-corpus
 datasets	531	comparing-and-optimizing-protein-extraction-methods-for-the-analyses-of-human
 datasets	532	instanovo-data
+datasets	533	metaptcm
+datasets	534	alphanovo-training-corpus
+datasets	535	alphanovo-discovery-and-benchmarking-data
+datasets	536	fastalake-healthy-stool-metaproteomes
 families	1	transformer-ar
 families	2	diffusion
 families	8	transformer-nar
@@ -7509,6 +7524,7 @@ publications	1023	directed-peptide-fragmentation-enables-de-novo-sequencing-for-
 publications	1024	awesome-proteomics-ai-machine-learning-in-proteomics
 publications	1025	de-novo-sequencing-of-chimeric-spectra-using-casanovo
 publications	1026	de-novo-peptide-sequencing-rescoring-and-false-discovery-rate-estimation-with
+publications	1027	revealing-the-hidden-proteome-with-alphanovo
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

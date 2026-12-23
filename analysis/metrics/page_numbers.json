@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 130,
-  "text": "130",
+  "value": 131,
+  "text": "131",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -400,6 +400,10 @@
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
    },
    {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
+   },
+   {
     "label": "Casanovo Foundation (2026): Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks",
     "href": "../publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"
    },
@@ -539,8 +543,8 @@
   "items_kind": "papers"
  },
  "n_read": {
-  "value": 118,
-  "text": "118",
+  "value": 119,
+  "text": "119",
   "desc": "Of those, papers whose full text was read",
   "made_by": [
    "papers.jsonl"
@@ -907,6 +911,10 @@
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
    },
    {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
+   },
+   {
     "label": "Casanovo Foundation (2026): Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks",
     "href": "../publications/pretrained-spectrum-representations-for-diverse-tandem-mass-spectrometry.html"
    },
@@ -1097,8 +1105,8 @@
   "items_kind": "papers"
  },
  "n_pep": {
-  "value": 100,
-  "text": "100",
+  "value": 101,
+  "text": "101",
   "desc": "Papers reporting a peptide-level figure (recall or precision, under any name)",
   "made_by": [
    "papers.jsonl"
@@ -1403,6 +1411,10 @@
    {
     "label": "π-PrimeNovo (2025): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
+   },
+   {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
    },
    {
     "label": "Casanovo-TMT (2026): Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides",
@@ -1859,8 +1871,8 @@
   "items_kind": "papers"
  },
  "n_curve": {
-  "value": 56,
-  "text": "56",
+  "value": 57,
+  "text": "57",
   "desc": "Papers reporting a precision-coverage curve or its area",
   "made_by": [
    "papers.jsonl"
@@ -2035,6 +2047,10 @@
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
    },
    {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
+   },
+   {
     "label": "CausalNovo (2026): CausalNovo: Advancing De Novo Peptide Sequencing via a Causality-Informed Framework",
     "href": "../publications/causalnovo-advancing-de-novo-peptide-sequencing-via-a-causality-informed.html"
    },
@@ -2102,8 +2118,8 @@
   "items_kind": "papers"
  },
  "n_fdr": {
-  "value": 25,
-  "text": "25",
+  "value": 26,
+  "text": "26",
   "desc": "Papers reporting an FDR-based figure",
   "made_by": [
    "papers.jsonl"
@@ -2188,6 +2204,10 @@
    {
     "label": "pUniFind (2025): pUniFind: a unified large pre-trained deep learning model pushing the limit of mass spectra interpretation",
     "href": "../publications/punifind-a-unified-large-pre-trained-deep-learning-model-pushing-the-limit-of.html"
+   },
+   {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
    },
    {
     "label": "Casanovo-TMT (2026): Casanovo-TMT: deep learning-based de novo sequencing of TMTpro-labeled peptides and phosphopeptides",
@@ -2332,8 +2352,8 @@
   "items_kind": "papers"
  },
  "n_calib": {
-  "value": 9,
-  "text": "9",
+  "value": 10,
+  "text": "10",
   "desc": "Papers reporting a calibration metric",
   "made_by": [
    "papers.jsonl"
@@ -2370,6 +2390,10 @@
    {
     "label": "Winnow (2025): De novo peptide sequencing rescoring and FDR estimation with Winnow",
     "href": "../publications/de-novo-peptide-sequencing-rescoring-and-fdr-estimation-with-winnow.html"
+   },
+   {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
    },
    {
     "label": "NovoCRF (2026): NovoCRF: Globally Normalized De Novo Peptide Sequencing on a Prefix-Mass Lattice",
@@ -2679,8 +2703,8 @@
   "items_kind": "papers"
  },
  "n_rule_none": {
-  "value": 51,
-  "text": "51",
+  "value": 52,
+  "text": "52",
   "desc": "Papers that state no matching rule at all",
   "made_by": [
    "papers.jsonl",
@@ -2850,6 +2874,10 @@
    {
     "label": "π-PrimeNovo (2025): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
+   },
+   {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
    },
    {
     "label": "Casanovo Foundation (2026): Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks",
@@ -3055,8 +3083,8 @@
   "items_kind": "papers"
  },
  "n_il_unstated": {
-  "value": 91,
-  "text": "91",
+  "value": 92,
+  "text": "92",
   "desc": "Papers that do not say how I and L are counted",
   "made_by": [
    "papers.jsonl",
@@ -3366,6 +3394,10 @@
    {
     "label": "π-PrimeNovo (2025): π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
     "href": "../publications/pi-primenovo-an-accurate-and-efficient-non-autoregressive-deep-learning-model.html"
+   },
+   {
+    "label": "AlphaNovo (2026): Revealing the hidden proteome with AlphaNovo",
+    "href": "../publications/revealing-the-hidden-proteome-with-alphanovo.html"
    },
    {
     "label": "Casanovo Foundation (2026): Pretrained spectrum representations for diverse tandem mass spectrometry proteomics tasks",
