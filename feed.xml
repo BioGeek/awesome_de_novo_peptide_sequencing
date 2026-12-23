@@ -5,9 +5,40 @@
   <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"/>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
   <rights>CC BY 4.0</rights>
+  <entry>
+    <title>REPLICA: Synthetic Spectra for Data-Efficient De Novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/replica-synthetic-spectra-for-data-efficient-de-novo-peptide-sequencing.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/replica-synthetic-spectra-for-data-efficient-de-novo-peptide-sequencing.html</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <author><name>Zhi Song, Zejian Ding, Zidong Thomas Su et al.</name></author>
+    <category term="REPLICA"/>
+    <category term="Casanovo"/>
+    <category term="InstaNovo"/>
+    <category term="MS2PIP"/>
+    <category term="NovoBench"/>
+    <category term="Prosit"/>
+    <category term="π-MSNet"/>
+    <summary>arXiv, 2026-12-21, preprint. Describes REPLICA. Uses Casanovo, InstaNovo, MS2PIP, NovoBench, Prosit, π-MSNet. Deep models for de novo peptide sequencing require large collections of labeled tandem mass spectra, yet new instruments, proteases, and low-input protocols rarely provide enough labeled measurements for effective training. Protein databases offer millions of candidate sequences, while standard spectrum predictors output a single deterministic intensity pattern per peptide and omit the peak dropout and intensity fluctuations observed across repeated acquisitions. We present REPLICA, a two-stage generator that separates sequence-conditioned fragment intensity prediction from an…</summary>
+  </entry>
+  <entry>
+    <title>FreeDIA: Search-Free Pretraining for DIA De Novo Peptide Sequencing</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/freedia-search-free-pretraining-for-dia-de-novo-peptide-sequencing.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/freedia-search-free-pretraining-for-dia-de-novo-peptide-sequencing.html</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <author><name>Seungheun Baek, Eunha Lee, Yan Ting Chok et al.</name></author>
+    <category term="FreeDIA"/>
+    <category term="Cascadia"/>
+    <category term="DIANovo"/>
+    <category term="DeepNovo-DIA"/>
+    <category term="DiaTrans"/>
+    <category term="DiffNovo"/>
+    <summary>arXiv, 2026-12-22, preprint. Describes FreeDIA. Uses Cascadia, DIANovo, DeepNovo-DIA, DiaTrans, DiffNovo. De novo peptide sequencing reconstructs peptide sequences directly from tandem mass spectra without relying on a reference database search. However, sequencing from data-independent acquisition (DIA) spectra is challenging because peaks from multiple co-isolated precursors and background signals are mixed within the same spectrum. Existing DIA de novo methods often use search-dependent supervision based on database-identified peptides, limiting the use of unidentified DIA data for representation learning. We introduce FreeDIA, a search-free pretraining framework that learns precursor-fragment…</summary>
+  </entry>
   <entry>
     <title>Revealing the hidden proteome with AlphaNovo</title>
     <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/revealing-the-hidden-proteome-with-alphanovo.html"/>
@@ -540,26 +571,5 @@
     <category term="Conus ateralbus conotoxin AtVIA"/>
     <category term="Manual MS/MS de novo interpretation"/>
     <summary>Marine Drugs, 2019-07-24, peer-reviewed. Describes Conus ateralbus conotoxin AtVIA. Uses Manual MS/MS de novo interpretation. Conus ateralbus is a cone snail endemic to the west side of the island of Sal, in the Cabo Verde Archipelago off West Africa. We describe the isolation and characterization of the first bioactive peptide from the venom of this species. This 30AA venom peptide is named conotoxin AtVIA (δ-conotoxin-like). An excitatory activity was manifested by the peptide on a majority of mouse lumbar dorsal root ganglion neurons. An analog of AtVIA with conservative changes on three amino acid residues at the C-terminal region was synthesized and this analog produced an identical effect on the mouse neurons.…</summary>
-  </entry>
-  <entry>
-    <title>Bidirectional Representations Augmented Autoregressive Biological Sequence Generation</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/bidirectional-representations-augmented-autoregressive-biological-sequence.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/bidirectional-representations-augmented-autoregressive-biological-sequence.html</id>
-    <published>2026-10-05T00:00:00Z</published>
-    <updated>2026-10-05T00:00:00Z</updated>
-    <author><name>Xiang Zhang, Jiaqi Wei, Zijie Qiu et al.</name></author>
-    <category term="CrossNovo"/>
-    <summary>NeurIPS 2025, 2025-12-02, ML conference. Describes CrossNovo. Autoregressive (AR) models, common in sequence generation, are limited in many biological tasks like de novo peptide sequencing and protein modeling by their unidirectional nature, failing to capture crucial global bidirectional token dependencies. Non-Autoregressive (NAR) models offer holistic, bidirectional representations but face challenges with generative coherence and scalability. To transcend this, we propose a hybrid framework enhancing AR generation by dynamically integrating rich contextual information from non-autoregressive mechanisms. Our approach couples a shared input encoder…</summary>
-  </entry>
-  <entry>
-    <title>Universal Biological Sequence Reranking for Improved De Novo Peptide Sequencing</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/universal-biological-sequence-reranking-for-improved-de-novo-peptide-sequencing.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/universal-biological-sequence-reranking-for-improved-de-novo-peptide-sequencing.html</id>
-    <published>2026-10-05T00:00:00Z</published>
-    <updated>2026-10-05T00:00:00Z</updated>
-    <author><name>Zijie Qiu, Jiaqi Wei, Xiang Zhang et al.</name></author>
-    <category term="ByNovo"/>
-    <category term="RankNovo"/>
-    <summary>ICML 2025, 2025-07-13, ML conference. Describes ByNovo, RankNovo. De novo peptide sequencing is a critical task in proteomics. However, the performance of current deep learning-based methods is limited by the inherent complexity of mass spectrometry data and the heterogeneous distribution of noise signals, leading to data-specific biases. We present RankNovo, the first deep reranking framework that enhances de novo peptide sequencing by leveraging the complementary strengths of multiple sequencing models. RankNovo employs a list-wise reranking approach, modeling candidate peptides as multiple sequence alignments and utilizing axial attention to extract…</summary>
   </entry>
 </feed>
