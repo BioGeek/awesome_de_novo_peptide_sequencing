@@ -9,7 +9,7 @@ downloaded, and this field keeps them in places with very different durability.
 The `checkpoint` table records where they are and whether that is still true:
 `(algorithm_id, label, tool_version, trained_on, host, url, accession, licence,
 size_bytes, archival, status, http_code, last_checked, mirror_url, notes)`.
-The 22 methods with a recorded checkpoint carry a **## Checkpoints** table on
+The 23 methods with a recorded checkpoint carry a **## Checkpoints** table on
 their page, listing version, training data, host, licence, size and when the
 link was last checked.
 
@@ -149,7 +149,7 @@ The pages print the date that matches the verdict: `verified_at` for a verified
 row, `last_checked` for everything else. One date for both would conflate "we
 have this file" with "this link answered".
 
-Measured over the 47 recorded checkpoints: 35 live, 10 verified, 1 gated, 1 unchecked.
+Measured over the 52 recorded checkpoints: 40 live, 10 verified, 1 gated, 1 unchecked.
 
 **A gated checkpoint can still be backed up, and DeepNovo now is.** Its weights
 were retrieved from a signed-in session and mirrored, so the backup is the only
@@ -216,7 +216,7 @@ v2.0.15`, `the default --model orbitrap selector from v5.2.0 onward` and
 would link a selector flag to nothing and miss the checkpoints whose only
 evidence is a FILENAME.
 
-41 links over 10 datasets, and the evidence differs per row, which is the reason
+60 links over 14 datasets, and the evidence differs per row, which is the reason
 the column exists: a paper's own words for Casanovo 4.0.0 and 4.2.0, a Zenodo
 record title for the two nine-species ones, the filename `model_massivekb.ckpt`
 for RefineNovo-30M, and for π-PrimeNovo's phosphorylation model two: an
@@ -240,6 +240,12 @@ InstaNovo+ 1.3.0 alpha link to the release's own corpus,
 dataset *InstaNovo data* with one version per tag. The 0.1.x checkpoints rest on
 two-line release notes, "trained on HC-PT" and "fine-tuned on nine-species
 excluding yeast".
+
+**FreeDIA** distributes one pretrained encoder and four fine-tuned archives
+for the OC and UTI cohorts, each with unseen-peptide and sample-holdout
+splits. All five link to the two CPTAC pretraining studies and the processed
+trace groups. The four fine-tuned archives also link to MSV000082368, the
+source of the labelled cohorts.
 
 **Seven of the links assert no VERSION**, because the sources name the dataset and
 not which of its versions, which is the same ambiguity the version list on the

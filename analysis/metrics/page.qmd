@@ -310,7 +310,7 @@ residue, nothing after the drift can match again. Casanovo's second pass from th
 C-terminus recovers the residues after the error. Truth PEPTIDEK against the
 prediction PEPGTIDEK matches {{n:ex_fwd}} residues forward only and
 {{n:ex_best}} with Casanovo's rule. {{n:n_forward_only}} implementations in the
-table are forward only: the DeepNovo family, GraphNovo, DIANovo, SMSNet, DiNovo
+table are forward only: the DeepNovo family, GraphNovo, DIANovo, FreeDIA, SMSNet, DiNovo
 and [InstaNovo](../algorithms/instanovo.html) up to 1.2.2, whose matcher carries an
 "adapted from Casanovo" comment but is DeepNovo's loop. Their amino-acid numbers
 come out lower on the same predictions; their peptide numbers do not change,
@@ -421,6 +421,11 @@ or deamidated Q to E. The mass-based scores are unchanged.
   makes no difference.
 - **DiffNovo** logs, per batch, the better of its two decoders, which no deployed
   system could choose, and its peptide slot holds an amino-acid value.
+- **FreeDIA** checks residue masses for amino-acid scores and compares the
+  whole token sequence for peptide recall, treating I and L as equal.
+  Its [evaluation script](https://github.com/dmis-lab/FreeDIA/blob/87d0637d2d/rerank/evaluate.py)
+  reports both pooled counts and batch averages. The paper uses the latter,
+  weighting each batch by its number of trace groups.
 - **RankNovo** averages per-batch peptide recalls without weighting them by batch
   size, and weights the amino-acid figure by the first candidate's length.
 - **MemNovo** strips every modification before matching and its mass table has no
