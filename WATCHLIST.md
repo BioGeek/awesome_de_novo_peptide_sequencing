@@ -480,6 +480,11 @@ saved as `~/Downloads/35746_Non_Tryptic_Terminus_Sim.pdf`.
   This page documents nothing that is not already better documented by the seven
   tools it names. Useful as an orientation for a newcomer; redundant as a row.
 
+  Anusha Sinha's [Distinguishing Leucine and Isoleucine in Peptide Sequencing](https://resolvemass.ca/distinguishing-leucine-and-isoleucine-in-peptide-sequencing/)
+  (ResolveMass, 2026-12-10) stays out for the same reason. This company blog
+  post explains how w ions and EThcD help resolve the Leu/Ile ambiguity.
+  It summarizes published work and introduces no new sequencing method.
+
 - **CorrDIA** (`10.3390/app13105969`). DIA deconvolution feeding a conventional
   database search, with no *de novo* component, so it is out of scope even as an
   adjacent tool. Revisit only if it acquires one.
