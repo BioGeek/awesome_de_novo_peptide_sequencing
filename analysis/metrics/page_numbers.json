@@ -3690,8 +3690,8 @@
   "items_kind": "papers"
  },
  "n_impl": {
-  "value": 46,
-  "text": "46",
+  "value": 47,
+  "text": "47",
   "desc": "Implementations compared (a tool, or one version range of it)",
   "made_by": [
    "implementations.json"
@@ -3886,8 +3886,12 @@
     "href": "https://github.com/bittremieuxlab/denovo_benchmarks/blob/53422da/evaluation/evaluate.py"
    },
    {
-    "label": "ProteoBench, current",
+    "label": "ProteoBench, 0.18.0 to 0.19.5",
     "href": "https://github.com/Proteobench/ProteoBench/blob/9a886036/proteobench/score/denovoscores.py"
+   },
+   {
+    "label": "ProteoBench, main from 2026-12-18",
+    "href": "https://github.com/Proteobench/ProteoBench/blob/00433529f7/proteobench/score/denovoscores.py"
    }
   ],
   "items_kind": "implementations"

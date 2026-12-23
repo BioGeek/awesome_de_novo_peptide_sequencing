@@ -27,9 +27,9 @@ because three of them are easy to confuse:
              own design discussion settled on as the default.
 
 Each is reported at two levels (peptide, amino acid) and for two match
-definitions: `mass`, where a residue counts as correct when its mass is within
-0.1 Da (so I/L are indistinguishable), and `exact`, which requires the sequence
-itself. The 80-point precision-coverage curve behind each AUC is stored too.
+definitions: `mass` (20 ppm per residue, 50 ppm cumulative) and `exact`
+(also checks residue identity and modifications, as defined by the submission's
+ProteoBench version). The 80-point precision-coverage curve behind each AUC is stored too.
 
     python3 scripts/build_proteobench.py            # skip if the upstream HEAD is unchanged
     python3 scripts/build_proteobench.py --force    # rebuild anyway
@@ -82,7 +82,7 @@ CREATE TABLE IF NOT EXISTS proteobench_metric (
     submission_id TEXT NOT NULL
         REFERENCES proteobench_submission(id) ON DELETE CASCADE,
     level      TEXT NOT NULL,  -- 'peptide' | 'aa'
-    match_type TEXT NOT NULL,  -- 'mass' (within 0.1 Da) | 'exact' (sequence)
+    match_type TEXT NOT NULL,  -- 'mass' | 'exact' (see docs/benchmarks.md)
     precision  REAL,           -- correct / predictions made
     recall     REAL,           -- correct / all spectra = precision at coverage 1
     coverage   REAL,           -- predictions made / all spectra

@@ -25,8 +25,8 @@ method papers; {{n:n_unread}} of them are left out, because their full text is
 not in the catalog's PDF library or they were added after it was last read. Every metric a paper reports, with its definition
 quoted and the section it came from, is in
 [`papers.jsonl`](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing/blob/main/analysis/metrics/papers.jsonl).
-The code was read at the commit each row of the
-[implementation table](#where-the-code-disagrees) links to, on 2026-11-22.
+Each row of the [implementation table](#where-the-code-disagrees) links to
+the commit reviewed. A weekly check flags changes to the latest version of each tool.
 **Every number is a link** to an entry in
 [Reproducing every number](#reproducing-every-number); the worked examples run
 transcriptions of each tool's matching loop, and the entry names the file and
@@ -57,8 +57,9 @@ commit each was copied from.
    the matching rule DeepNovo introduced, which {{n:n_rule_mass}} of the papers
    state, K predicted for Q ({{n:d_kq}} Da apart), F for oxidised M
    ({{n:d_fm}} Da) and D for deamidated N ({{n:d_nd}} Da) count as matches, and
-   so does a peptide containing them. ProteoBench's ppm tolerances and
-   Casanovo-TMT's exact-peptidoform rule do not count them.
+   so does a peptide containing them. ProteoBench's mass rule rejects the
+   first two pairs. Deamidated N and D have the same mass, so distinguishing
+   them requires an identity check.
 4. **"Peptide AUC" names at least three different areas.** NovoBench integrates
    precision against recall, which can never exceed the peptide recall; others
    integrate against coverage. For the same 1,000 predictions, half of them
@@ -398,8 +399,18 @@ spectra, a precision, and from then on over all labelled spectra, a recall.
 **denovo_benchmarks** has had four evaluators: correct but over predicted spectra
 only (March 2024), swapped (from April 2024), swapped and over all labelled
 spectra (from February 2025), and correct over all labelled spectra (from
-September 2026). **ProteoBench** stored no AUC until 4 August 2026, and has since
-integrated precision against coverage at every distinct score.
+September 2026).
+
+**ProteoBench** has integrated precision against coverage at every distinct
+score since 4 August 2026. Its exact mode changed on
+[18 December 2026](https://github.com/Proteobench/ProteoBench/pull/1178).
+In versions 0.18.0 through 0.19.5, writing oxidation as `[Oxidation]` in the
+prediction and `[UNIMOD:35]` in the label could cost an exact match. The
+updated code sums the elemental compositions of all modifications on each
+residue, so those tags agree. If either side lacks a composition, it compares
+the total modification masses instead. The optional deamidation rule now
+also recognises formulas and mass shifts when matching deamidated N to D
+or deamidated Q to E. The mass-based scores are unchanged.
 
 ### Smaller differences that still change a number
 

@@ -145,9 +145,13 @@ precision@coverage=1 alongside it. The site's metric toggle offers all three and
 says this.
 
 Each metric comes at two levels (peptide, amino acid) and under two match
-definitions: `mass`, where residues count as correct within 0.1 Da so I/L are
-indistinguishable, and `exact`, which requires the sequence. Mass-based is
-always the higher number.
+definitions. ProteoBench uses 20 ppm per residue and 50 ppm on cumulative
+mass for `mass`. The `exact` score also checks residue identity and modifications.
+Versions 0.18.0 through 0.19.5 compare modification text. The
+[change merged on 18 December 2026](https://github.com/Proteobench/ProteoBench/pull/1178)
+compares summed elemental compositions, falling back to a mass difference
+below 0.01 Da if either composition is unavailable. The site imports each
+submission's scores as reported and records the scorer version in `pb_version`.
 
 **The scatter is ProteoBench's own main plot**, reproduced: the same metric at
 peptide level against amino-acid level, on fixed `[-0.05, 1.1]` axes split at
