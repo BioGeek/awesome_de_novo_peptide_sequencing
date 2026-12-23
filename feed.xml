@@ -5,9 +5,19 @@
   <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/"/>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
   <rights>CC BY 4.0</rights>
+  <entry>
+    <title>PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>Jingbo Zhou, Shu Wang, Siyuan Li et al.</name></author>
+    <category term="PeakNovo"/>
+    <summary>OpenReview, 2025-09-16, preprint. Describes PeakNovo. De novo peptide sequencing aims to infer the corresponding peptide sequence from a mass spectrum, which is a fundamental task in proteomics. However, missing peaks are common in mass spectrometry-based de novo peptide sequencing and significantly influence the accuracy of peptide reconstruction. Existing methods mainly rely on the original mass-to-charge ratio and intensity of peaks, but fail to reconstruct a complete peptide sequence when key peaks are missing. To address this issue, we propose PeakNovo, a de novo peptide sequencing method that integrates candidate mass spectra search with…</summary>
+  </entry>
   <entry>
     <title>REPLICA: Synthetic Spectra for Data-Efficient De Novo Peptide Sequencing</title>
     <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/replica-synthetic-spectra-for-data-efficient-de-novo-peptide-sequencing.html"/>
@@ -560,16 +570,5 @@
     <author><name>Alfred Nilsson, Joel Lapin, Samuel H. Payne et al.</name></author>
     <category term="dIon"/>
     <summary>arXiv, 2026-10-05, preprint. Describes dIon. We introduce a novel invariance for peptide tandem mass spectrometry data, unlocking self-supervised representation learning that improves de novo sequencing of peptides. This invariance exploits the physical relationship between precursor properties (mass and charge) and fragment-ion evidence, without requiring peptide sequence labels. We introduce dIon, which adapts the DINO framework with two latent prediction tasks, both recovering a clean teacher representation: one from a spectrum mixture, using the precursor as a selection query, and one from a partial spectrum with the precursor…</summary>
-  </entry>
-  <entry>
-    <title>Characterization of the First Conotoxin from Conus ateralbus, a Vermivorous Cone Snail from the Cabo Verde Archipelago</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/characterization-of-the-first-conotoxin-from-conus-ateralbus-a-vermivorous-cone.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/characterization-of-the-first-conotoxin-from-conus-ateralbus-a-vermivorous-cone.html</id>
-    <published>2026-10-08T00:00:00Z</published>
-    <updated>2026-10-08T00:00:00Z</updated>
-    <author><name>Jorge L. B. Neves, Julita S. Imperial, David Morgenstern et al.</name></author>
-    <category term="Conus ateralbus conotoxin AtVIA"/>
-    <category term="Manual MS/MS de novo interpretation"/>
-    <summary>Marine Drugs, 2019-07-24, peer-reviewed. Describes Conus ateralbus conotoxin AtVIA. Uses Manual MS/MS de novo interpretation. Conus ateralbus is a cone snail endemic to the west side of the island of Sal, in the Cabo Verde Archipelago off West Africa. We describe the isolation and characterization of the first bioactive peptide from the venom of this species. This 30AA venom peptide is named conotoxin AtVIA (δ-conotoxin-like). An excitatory activity was manifested by the peptide on a majority of mouse lumbar dorsal root ganglion neurons. An analog of AtVIA with conservative changes on three amino acid residues at the C-terminal region was synthesized and this analog produced an identical effect on the mouse neurons.…</summary>
   </entry>
 </feed>
