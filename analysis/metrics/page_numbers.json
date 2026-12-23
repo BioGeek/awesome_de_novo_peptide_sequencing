@@ -3895,7 +3895,7 @@
    },
    {
     "label": "PepGo (benchmark script), latest",
-    "href": "https://github.com/alifare/PepGo/blob/0f0f5cb/tools/benchmark.py"
+    "href": "https://github.com/alifare/PepGo/blob/417611b975/tools/benchmark.py"
    },
    {
     "label": "denovo_benchmarks, 2024-03",
