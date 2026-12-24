@@ -9,7 +9,7 @@ downloaded, and this field keeps them in places with very different durability.
 The `checkpoint` table records where they are and whether that is still true:
 `(algorithm_id, label, tool_version, trained_on, host, url, accession, licence,
 size_bytes, archival, status, http_code, last_checked, mirror_url, notes)`.
-The 23 methods with a recorded checkpoint carry a **## Checkpoints** table on
+The 24 methods with a recorded checkpoint carry a **## Checkpoints** table on
 their page, listing version, training data, host, licence, size and when the
 link was last checked.
 
@@ -149,7 +149,7 @@ The pages print the date that matches the verdict: `verified_at` for a verified
 row, `last_checked` for everything else. One date for both would conflate "we
 have this file" with "this link answered".
 
-Measured over the 52 recorded checkpoints: 40 live, 10 verified, 1 gated, 1 unchecked.
+Measured over the 53 recorded checkpoints: 40 live, 11 verified, 1 gated, 1 unchecked.
 
 **A gated checkpoint can still be backed up, and DeepNovo now is.** Its weights
 were retrieved from a signed-in session and mirrored, so the backup is the only

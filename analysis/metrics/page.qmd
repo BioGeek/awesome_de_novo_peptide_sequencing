@@ -219,6 +219,12 @@ so one inserted residue makes everything after it wrong.
 say they count as equal and {{n:n_il_unstated}} do not say; that matters only
 for the papers that compare strings.
 
+[Nix et al.](../algorithms/mass-regression-transformer-nix-et-al.html) measure
+residue recall under **teacher forcing**. At each step the model receives the
+true masses of all preceding residues. The authors map its next mass prediction
+to the nearest entry in a lookup table. This isolates the error at one position
+and leaves out the effect of earlier mistakes on the rest of the peptide.
+
 The wording varies more than the rule. Most papers write that the prefix *or* the
 suffix mass must agree; [RankNovo](../algorithms/ranknovo.html)'s text says both
 must. Several measure a peptide as a string while measuring residues by mass, so
@@ -332,7 +338,7 @@ itself is symmetric.
 
 Most of the models built on Casanovo v3 kept the swap, and their latest code
 still has it: ContraNovo, PrimeNovo and every copy of it (π-PrimeNovo, ScopeNovo),
-RefineNovo, RankNovo, DiffNovo, Transformer-DIA and DiffNovo-DIA, and every tag of
+RefineNovo, ReflectionPT, RankNovo, DiffNovo, Transformer-DIA and DiffNovo-DIA, and every tag of
 π-HelixNovo. TSARseqNovo copied the fixed v4.0 file and kept the old argument
 order; pUniFind's own copy swaps them too. XuanjiNovo swapped them at its v1.1 tag
 and has since fixed it, and π-MNovo fixed it in v0.2.0. The multi-tool benchmark
@@ -341,12 +347,20 @@ the arguments in April 2024 and fixed it on 26 September 2026
 ([commit 3a92eba](https://github.com/bittremieuxlab/denovo_benchmarks/commit/3a92eba)),
 so its "AA precision" from that period is amino-acid recall.
 
+[ReflectionPT](../algorithms/reflectionpt.html) also changes what counts as
+a match. [Section 4.1 of the paper](https://arxiv.org/pdf/2512.20954#page=8)
+describes matching tokens by position and comparing whole sequences exactly.
+The [test code](https://github.com/BEAM-Labs/denovo/blob/1601aa6bc1/ReflectionPT/ReflectionPT/denovo/model.py#L961-L963)
+passes predictions first to a [mass-based matcher](https://github.com/BEAM-Labs/denovo/blob/1601aa6bc1/ReflectionPT/ReflectionPT/denovo/evaluate.py).
+For example, the matcher accepts leucine in place of isoleucine because
+their masses are equal.
+
 ### Which spectra are counted
 
 Up to v3.5.0, Casanovo dropped every spectrum whose prediction was empty or
 malformed from both sides of the comparison, so its peptide figure was computed
 over the spectra that got a usable prediction, and a model that abstained more
-scored higher. ContraNovo, the PrimeNovo family, RefineNovo, DiffNovo and
+scored higher. ContraNovo, the PrimeNovo family, RefineNovo, ReflectionPT, DiffNovo and
 π-HelixNovo inherited that. From v4.0 Casanovo keeps them; NovoBench, AdaNovo and
 dIon keep them too.
 

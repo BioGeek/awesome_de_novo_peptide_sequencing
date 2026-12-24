@@ -1,7 +1,7 @@
 {
  "n_papers": {
-  "value": 133,
-  "text": "133",
+  "value": 135,
+  "text": "135",
   "desc": "Deep-learning method papers in the catalog considered here",
   "made_by": [
    "papers.jsonl"
@@ -316,6 +316,10 @@
     "href": "../publications/latent-imputation-before-prediction-a-new-computational-paradigm-for-de-novo.html"
    },
    {
+    "label": "Mass regression transformer (Nix et al.) (2025): Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning",
+    "href": "../publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"
+   },
+   {
     "label": "Modanovo (2025): Modanovo: A Unified Model for Post-Translational Modification-Aware de Novo Sequencing Using Experimental Spectra from In Vivo and Synthetic Peptides",
     "href": "../publications/modanovo-a-unified-model-for-post-translational-modification-aware-de-preprint.html"
    },
@@ -370,6 +374,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
    },
    {
     "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
@@ -551,8 +559,8 @@
   "items_kind": "papers"
  },
  "n_read": {
-  "value": 121,
-  "text": "121",
+  "value": 123,
+  "text": "123",
   "desc": "Of those, papers whose full text was read",
   "made_by": [
    "papers.jsonl"
@@ -839,6 +847,10 @@
     "href": "../publications/latent-imputation-before-prediction-a-new-computational-paradigm-for-de-novo.html"
    },
    {
+    "label": "Mass regression transformer (Nix et al.) (2025): Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning",
+    "href": "../publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"
+   },
+   {
     "label": "Modanovo (2025): Modanovo: A Unified Model for Post-Translational Modification-Aware de Novo Sequencing Using Experimental Spectra from In Vivo and Synthetic Peptides",
     "href": "../publications/modanovo-a-unified-model-for-post-translational-modification-aware-de-preprint.html"
    },
@@ -893,6 +905,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
    },
    {
     "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
@@ -1121,8 +1137,8 @@
   "items_kind": "papers"
  },
  "n_pep": {
-  "value": 103,
-  "text": "103",
+  "value": 104,
+  "text": "104",
   "desc": "Papers reporting a peptide-level figure (recall or precision, under any name)",
   "made_by": [
    "papers.jsonl"
@@ -1409,6 +1425,10 @@
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
    },
    {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
+   },
+   {
     "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
     "href": "../publications/bridging-the-gap-between-database-search-and-de-novo-peptide-sequencing-with.html"
    },
@@ -1552,8 +1572,8 @@
   "items_kind": "papers"
  },
  "n_aa": {
-  "value": 83,
-  "text": "83",
+  "value": 85,
+  "text": "85",
   "desc": "Papers reporting amino-acid precision or recall",
   "made_by": [
    "papers.jsonl"
@@ -1776,6 +1796,10 @@
     "href": "../publications/latent-imputation-before-prediction-a-new-computational-paradigm-for-de-novo.html"
    },
    {
+    "label": "Mass regression transformer (Nix et al.) (2025): Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning",
+    "href": "../publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"
+   },
+   {
     "label": "PLMNovo (2025): Protein Language Model-Aligned Spectra Embeddings for De Novo Peptide Sequencing",
     "href": "../publications/protein-language-model-aligned-spectra-embeddings-for-de-novo-peptide-sequencing.html"
    },
@@ -1802,6 +1826,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
    },
    {
     "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
@@ -2659,8 +2687,8 @@
   "items_kind": "papers"
  },
  "n_rule_exact": {
-  "value": 17,
-  "text": "17",
+  "value": 18,
+  "text": "18",
   "desc": "Papers that count a residue or peptide correct only on an exact sequence match",
   "made_by": [
    "papers.jsonl",
@@ -2714,6 +2742,10 @@
    {
     "label": "PepGo (2025): PepGo: a deep learning and tree search-based model for de novo peptide sequencing",
     "href": "../publications/pepgo-a-deep-learning-and-tree-search-based-model-for-de-novo-peptide-sequencing.html"
+   },
+   {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
    },
    {
     "label": "pUniFind (2025): pUniFind: a unified large pre-trained deep learning model pushing the limit of mass spectra interpretation",
@@ -2975,8 +3007,8 @@
   "items_kind": "papers"
  },
  "n_rule_other": {
-  "value": 4,
-  "text": "4",
+  "value": 5,
+  "text": "5",
   "desc": "Papers with a stricter mass rule or position-by-position matching",
   "made_by": [
    "papers.jsonl",
@@ -3006,6 +3038,10 @@
    {
     "label": "PepNet (2022): PepNet: A Fully Convolutional Neural Network for De novo Peptide Sequencing",
     "href": "../publications/pepnet-a-fully-convolutional-neural-network-for-de-novo-peptide-sequencing.html"
+   },
+   {
+    "label": "Mass regression transformer (Nix et al.) (2025): Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning",
+    "href": "../publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"
    }
   ],
   "items_kind": "papers"
@@ -3131,8 +3167,8 @@
   "items_kind": "papers"
  },
  "n_il_unstated": {
-  "value": 93,
-  "text": "93",
+  "value": 95,
+  "text": "95",
   "desc": "Papers that do not say how I and L are counted",
   "made_by": [
    "papers.jsonl",
@@ -3384,6 +3420,10 @@
     "href": "../publications/latent-imputation-before-prediction-a-new-computational-paradigm-for-de-novo.html"
    },
    {
+    "label": "Mass regression transformer (Nix et al.) (2025): Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning",
+    "href": "../publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"
+   },
+   {
     "label": "PLMNovo (2025): Protein Language Model-Aligned Spectra Embeddings for De Novo Peptide Sequencing",
     "href": "../publications/protein-language-model-aligned-spectra-embeddings-for-de-novo-peptide-sequencing.html"
    },
@@ -3422,6 +3462,10 @@
    {
     "label": "RefineNovo (2025): Curriculum Learning for Biological Sequence Prediction: The Case of De Novo Peptide Sequencing",
     "href": "../publications/curriculum-learning-for-biological-sequence-prediction-the-case-of-de-novo.html"
+   },
+   {
+    "label": "ReflectionPT (2025): Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models",
+    "href": "../publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"
    },
    {
     "label": "SearchNovo (2025): Bridging the Gap between Database Search and De Novo Peptide Sequencing with SearchNovo",
@@ -3742,8 +3786,8 @@
   "items_kind": "papers"
  },
  "n_impl": {
-  "value": 48,
-  "text": "48",
+  "value": 49,
+  "text": "49",
   "desc": "Implementations compared (a tool, or one version range of it)",
   "made_by": [
    "implementations.json"
@@ -3808,6 +3852,10 @@
    {
     "label": "RefineNovo, latest",
     "href": "https://github.com/BEAM-Labs/denovo/blob/437f3c7/RefineNovo/RefineNovo/denovo/model.py"
+   },
+   {
+    "label": "ReflectionPT, latest",
+    "href": "https://github.com/BEAM-Labs/denovo/blob/1601aa6bc1/ReflectionPT/ReflectionPT/denovo/model.py"
    },
    {
     "label": "RankNovo, latest",
@@ -3953,8 +4001,8 @@
   "items_kind": "implementations"
  },
  "n_swapped_now": {
-  "value": 9,
-  "text": "9",
+  "value": 10,
+  "text": "10",
   "desc": "Entries in the table whose latest code still swaps amino-acid precision and recall",
   "made_by": [
    "implementations.json"
@@ -3979,6 +4027,10 @@
    {
     "label": "RefineNovo, latest",
     "href": "https://github.com/BEAM-Labs/denovo/blob/437f3c7/RefineNovo/RefineNovo/denovo/model.py"
+   },
+   {
+    "label": "ReflectionPT, latest",
+    "href": "https://github.com/BEAM-Labs/denovo/blob/1601aa6bc1/ReflectionPT/ReflectionPT/denovo/model.py"
    },
    {
     "label": "RankNovo, latest",

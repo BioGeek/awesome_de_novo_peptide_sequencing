@@ -4557,6 +4557,7 @@ INSERT INTO city VALUES(584,'Kontich',1,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(585,'Kulmbach',4,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(586,'Bayreuth',4,NULL,NULL,NULL,NULL);
 INSERT INTO city VALUES(587,'Pushchino',12,54.8337300000000027,37.6113799999999969,'ror','ror');
+INSERT INTO city VALUES(588,'Stony Brook',8,40.9256499999999974,-73.1409400000000005,'ror','ror');
 CREATE TABLE affiliation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -5987,6 +5988,8 @@ INSERT INTO affiliation VALUES(1468,'Brigham and Women''s Hospital','Division of
 INSERT INTO affiliation VALUES(1469,'Korea University','Department of Computer Science and Engineering',13,33,'https://ror.org/047dqcg40','Korea University',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1470,'XtalPi',NULL,2,10,'https://ror.org/032kk6v87','XtalPi (China)',NULL,NULL,NULL);
 INSERT INTO affiliation VALUES(1471,'Tongji University',NULL,2,18,'https://ror.org/03rc6as71','Tongji University',NULL,NULL,NULL);
+INSERT INTO affiliation VALUES(1472,'Stony Brook University',NULL,8,588,'https://ror.org/05qghxh33','Stony Brook University','pdf',NULL,'ror');
+INSERT INTO affiliation VALUES(1473,'The Chinese University of Hong Kong',NULL,95,499,'https://ror.org/00t33hh48','Chinese University of Hong Kong','pdf',NULL,'ror');
 CREATE TABLE author_affiliation (
     author_id INTEGER, -- NOT NULL,
     affiliation_id INTEGER, -- NOT NULL,
@@ -11571,6 +11574,14 @@ INSERT INTO author_affiliation VALUES(4036,317);
 INSERT INTO author_affiliation VALUES(4036,23);
 INSERT INTO author_affiliation VALUES(4037,1471);
 INSERT INTO author_affiliation VALUES(4038,317);
+INSERT INTO author_affiliation VALUES(62,697);
+INSERT INTO author_affiliation VALUES(66,23);
+INSERT INTO author_affiliation VALUES(67,697);
+INSERT INTO author_affiliation VALUES(148,515);
+INSERT INTO author_affiliation VALUES(149,515);
+INSERT INTO author_affiliation VALUES(150,1473);
+INSERT INTO author_affiliation VALUES(68,1472);
+INSERT INTO author_affiliation VALUES(73,697);
 CREATE TABLE algorithm (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
@@ -12424,6 +12435,8 @@ INSERT INTO algorithm VALUES(848,'AlphaNovo','https://github.com/MannLabs/alphan
 INSERT INTO algorithm VALUES(849,'FreeDIA',NULL,NULL,'Transformer (AR)','FreeDIA learns which fragments belong to each precursor from DIA-Umpire co-elution assignments while retaining all the observed traces. Two autoregressive decoders read the peptide from opposite ends. A reranker uses fragment evidence to choose among their candidates.','algorithm',1,'DIA',NULL,NULL);
 INSERT INTO algorithm VALUES(850,'REPLICA',NULL,NULL,'Transformer (NAR)','REPLICA generates tandem mass spectra for training and reranking de novo peptide sequencers. A transformer predicts fragment intensities in parallel, then a model fitted to repeated measurements samples which peaks appear and how their intensities vary. The authors use synthetic spectra to fine-tune Casanovo and InstaNovo on limited experimental data.','adjacent',1,'DDA',NULL,NULL);
 INSERT INTO algorithm VALUES(851,'PeakNovo',NULL,NULL,'Transformer (AR)','PeakNovo trains a spectrum encoder to recover the representation of a complete spectrum from a copy with missing peaks. At inference, it retrieves similar training spectra and combines their features with the query before decoding the peptide one residue at a time.','algorithm',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(852,'Mass regression transformer (Nix et al.)',NULL,NULL,'Transformer (AR)','A Casanovo-based decoder predicts the mass of the next residue. Adversarial training combines experimental and simulated spectra to learn masses of modifications absent from the experimental training set. Evaluation supplies the true preceding masses at each step, so the results measure individual residue predictions.','algorithm',1,'DDA',NULL,NULL);
+INSERT INTO algorithm VALUES(853,'ReflectionPT',NULL,NULL,'Transformer (AR)','ReflectionPT trains an autoregressive peptide decoder to correct errors during generation. It learns from deliberately corrupted sequences to emit a reflection token and replace the preceding residue using evidence from the spectrum.','algorithm',1,'DDA','Reflection Pretraining',NULL);
 CREATE TABLE publication (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -13464,6 +13477,8 @@ INSERT INTO publication VALUES(1027,'Revealing the hidden proteome with AlphaNov
 INSERT INTO publication VALUES(1028,'FreeDIA: Search-Free Pretraining for DIA De Novo Peptide Sequencing','2026-12-22','10.48550/arXiv.2612.36468','arXiv','De novo peptide sequencing reconstructs peptide sequences directly from tandem mass spectra without relying on a reference database search. However, sequencing from data-independent acquisition (DIA) spectra is challenging because peaks from multiple co-isolated precursors and background signals are mixed within the same spectrum. Existing DIA de novo methods often use search-dependent supervision based on database-identified peptides, limiting the use of unidentified DIA data for representation learning. We introduce FreeDIA, a search-free pretraining framework that learns precursor-fragment attribution from sequence-independent chromatographic supervision. Instead of using rule-based assignments as hard filters, FreeDIA uses them as supervision while retaining the complete observed spectrum, jointly learning denoising and deconvolution and transferring precursor-specific fragment evidence to peptide decoding. Across two datasets, FreeDIA achieves strong performance under both unseen-peptide and sample-holdout evaluations, with state-of-the-art generalization to unseen peptide sequences. Further analyses show that the learned attribution captures precursor-specific and graded spectral evidence beyond binary assignments, while ablation studies confirm the complementary roles of pretraining and reranking. These results highlight search-free spectral pretraining as an effective way to exploit DIA data without requiring peptide identifications during pretraining. Our code is available at https://github.com/dmis-lab/FreeDIA .','https://arxiv.org/abs/2612.36468','arXiv','preprint',NULL,'arxiv','2026-12-23');
 INSERT INTO publication VALUES(1029,'REPLICA: Synthetic Spectra for Data-Efficient De Novo Peptide Sequencing','2026-12-21','10.48550/arXiv.2612.34350','arXiv','Deep models for de novo peptide sequencing require large collections of labeled tandem mass spectra, yet new instruments, proteases, and low-input protocols rarely provide enough labeled measurements for effective training. Protein databases offer millions of candidate sequences, while standard spectrum predictors output a single deterministic intensity pattern per peptide and omit the peak dropout and intensity fluctuations observed across repeated acquisitions. We present REPLICA, a two-stage generator that separates sequence-conditioned fragment intensity prediction from an intensity-conditioned stochastic observation model fitted to repeated measurements. An angular distance decomposition shows why close agreement with single measurements can still conceal missing repeat-to-repeat variation, and guides dispersion and discrepancy calibration. Across 14 held-out Orbitrap and timsTOF benchmarks, REPLICA achieves the highest median spectral angle and Pearson correlation in every comparison, and raises full-spectrum cosine similarity on yeast from 0.380 to 0.555. On complete, label-independent MGF scans, fine-tuning Casanovo with 1,000 measured C. elegans inputs and disjoint synthetic spectra from any of four source proteomes raises mean full-peptide recall by 9.19-10.17 percentage points across three seeds using a reusable human HeLa profile. With 100 measured inputs, recall rises from 22.59 percent to 34.27 percent, exceeding count-matched measurement replay by 8.58 points. Alongside downstream gains in database rescoring, candidate reranking, and modification ranking, we release a quality-controlled 5.08-million-spectrum human and PTM synthetic atlas and a 432,000-spectrum plug-and-play generator benchmark.','https://arxiv.org/abs/2612.34350','arXiv','preprint',NULL,'arxiv','2026-12-23');
 INSERT INTO publication VALUES(1030,'PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks','2025-09-16',NULL,'OpenReview','De novo peptide sequencing aims to infer the corresponding peptide sequence from a mass spectrum, which is a fundamental task in proteomics. However, missing peaks are common in mass spectrometry-based de novo peptide sequencing and significantly influence the accuracy of peptide reconstruction. Existing methods mainly rely on the original mass-to-charge ratio and intensity of peaks, but fail to reconstruct a complete peptide sequence when key peaks are missing. To address this issue, we propose PeakNovo, a de novo peptide sequencing method that integrates candidate mass spectra search with masked self-distillation. To enhance the robustness of the mass spectrometry (MS) encoder in handling missing peaks, the Masked Self-distillation module feeds a masked local spectrum into the student branch and a complete global spectrum into the teacher branch for alignment. Enabling the encoder to learn consistent representations from local to global views, mitigating the effect of missing peaks. Meanwhile, PeakNovo employs an MS Fusion module to retrieve a set of candidate spectra similar to the input spectrum from the database. These candidate spectra are fused with the representation of the input spectrum to provide supplementary information for potentially missing peaks. Experiments on benchmark datasets show that PeakNovo consistently outperforms existing methods, achieving state-of-the-art performance.','https://openreview.net/forum?id=0oqEBQA0UD','OpenReview','preprint',NULL,'openreview','2026-12-24');
+INSERT INTO publication VALUES(1031,'Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning','2025-05-01',NULL,'OpenReview','Proteins are the main drivers of biochemical processes and play a pivotal role in almost all cellular functions. Through post-translational modifications (PTMs), residues within a protein can be chemically modified to fine-tune the protein''s function in the cellular context. Despite the importance of PTMs, the plethora of deep learning-based de novo peptide sequencing (DNPS) models, which, in contrast to database searching approaches, predict peptide sequence solely from tandem mass spectra without any reference organism database, can only predict peptide sequences with a limited set of PTMs. This is because they rely on fixed vocabularies that map residue tokens to non-generalizable learned embeddings. To overcome this limitation, we propose a novel approach that leverages the fact that amino acids and their derivatives are characterized by their mass, a generalizable feature that enables zero-shot learning. Specifically, we reformulate DNPS as a mass prediction problem instead of a multiclass classification problem, where the model predicts the mass of the next residue instead of its token representation. To facilitate generalization to unseen PTMs, we leverage an adversarial multi-task learning scheme by supplementing the training data of experimental spectra with simulated spectra that mimic spectra containing unseen residues. We show that our approach allows the prediction of previously unseen PTMs, providing a promising proof of concept for mass-based representations as a path towards true open-search DNPS.','https://openreview.net/forum?id=UFtuhsTcYW','OpenReview','preprint',NULL,'openreview','2026-12-24');
+INSERT INTO publication VALUES(1032,'Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models','2025-12-24','10.48550/arXiv.2512.20954','arXiv','Chain-of-Thought (CoT) prompting has significantly advanced task-solving capabilities in natural language processing with large language models. Unlike standard prompting, CoT encourages the model to generate intermediate reasoning steps, non-answer tokens, that help guide the model toward more accurate final outputs. These intermediate steps enable more complex reasoning processes such as error correction, memory management, future planning, and self-reflection. However, applying CoT to non-natural language domains, such as protein and RNA language models, is not yet possible, primarily due to the limited expressiveness of their token spaces (e.g., amino acid tokens). In this work, we propose and define the concept of language expressiveness: the ability of a given language, using its tokens and grammar, to encode information. We show that the limited expressiveness of protein language severely restricts the applicability of CoT-style reasoning. To overcome this, we introduce reflection pretraining, for the first time in a biological sequence model, which enables the model to engage in intermediate reasoning through the generation of auxiliary "thinking tokens" beyond simple answer tokens. Theoretically, we demonstrate that our augmented token set significantly enhances biological language expressiveness, thereby improving the overall reasoning capacity of the model. Experimentally, our pretraining approach teaches protein models to self-correct and leads to substantial performance gains compared to standard pretraining.','https://arxiv.org/abs/2512.20954','arXiv','preprint',NULL,'arxiv','2026-12-24');
 CREATE TABLE publication_author (
     publication_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -20058,6 +20073,22 @@ INSERT INTO publication_author VALUES(1030,55,5);
 INSERT INTO publication_author VALUES(1030,57,6);
 INSERT INTO publication_author VALUES(1030,4038,7);
 INSERT INTO publication_author VALUES(1030,157,8);
+INSERT INTO publication_author VALUES(1031,79,1);
+INSERT INTO publication_author VALUES(1031,76,2);
+INSERT INTO publication_author VALUES(1031,77,3);
+INSERT INTO publication_author VALUES(1031,33,4);
+INSERT INTO publication_author VALUES(1031,82,5);
+INSERT INTO publication_author VALUES(1032,62,1);
+INSERT INTO publication_author VALUES(1032,66,2);
+INSERT INTO publication_author VALUES(1032,61,3);
+INSERT INTO publication_author VALUES(1032,67,4);
+INSERT INTO publication_author VALUES(1032,58,5);
+INSERT INTO publication_author VALUES(1032,60,6);
+INSERT INTO publication_author VALUES(1032,148,7);
+INSERT INTO publication_author VALUES(1032,149,8);
+INSERT INTO publication_author VALUES(1032,150,9);
+INSERT INTO publication_author VALUES(1032,68,10);
+INSERT INTO publication_author VALUES(1032,73,11);
 CREATE TABLE journal_impact (
     journal           TEXT PRIMARY KEY,
     openalex_id       TEXT,
@@ -20269,6 +20300,7 @@ INSERT INTO algorithm_repository VALUES(847,'https://github.com/JosieHong/casano
 INSERT INTO algorithm_repository VALUES(383,'https://github.com/Noble-Lab/glissade',0);
 INSERT INTO algorithm_repository VALUES(848,'https://github.com/MannLabs/alphanovo',0);
 INSERT INTO algorithm_repository VALUES(849,'https://github.com/dmis-lab/FreeDIA',0);
+INSERT INTO algorithm_repository VALUES(853,'https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT',0);
 CREATE TABLE publication_impact (
             publication_id INTEGER PRIMARY KEY,
             openalex_id TEXT,
@@ -28478,6 +28510,21 @@ INSERT INTO publication_author_affiliation VALUES(1029,4032,1470,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1029,4033,1470,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1029,4034,1470,0,'pdf');
 INSERT INTO publication_author_affiliation VALUES(1029,973,503,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,62,697,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,62,515,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,66,31,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,66,23,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,61,31,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,67,697,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,67,31,1,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,58,31,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,60,31,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,148,515,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,149,515,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,150,1473,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,68,1472,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,73,697,0,'pdf');
+INSERT INTO publication_author_affiliation VALUES(1032,73,31,1,'pdf');
 CREATE TABLE publication_algorithm (
     publication_id INTEGER NOT NULL,
     algorithm_id INTEGER NOT NULL,
@@ -29856,6 +29903,8 @@ INSERT INTO publication_algorithm VALUES(1029,188,'uses');
 INSERT INTO publication_algorithm VALUES(1029,93,'uses');
 INSERT INTO publication_algorithm VALUES(1029,73,'uses');
 INSERT INTO publication_algorithm VALUES(1030,851,'describes');
+INSERT INTO publication_algorithm VALUES(1031,852,'describes');
+INSERT INTO publication_algorithm VALUES(1032,853,'describes');
 CREATE TABLE benchmark_tool (
     tool         TEXT PRIMARY KEY,  -- upstream algorithms/<tool> folder
     display_name TEXT NOT NULL,     -- this catalog's name for it, where known
@@ -42556,6 +42605,11 @@ INSERT INTO publication_dataset VALUES(1759,1030,379,404,'trains-on');
 INSERT INTO publication_dataset VALUES(1760,1030,379,404,'evaluates-on');
 INSERT INTO publication_dataset VALUES(1761,1030,2,405,'trains-on');
 INSERT INTO publication_dataset VALUES(1762,1030,2,405,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1763,1031,3,538,'trains-on');
+INSERT INTO publication_dataset VALUES(1764,1031,3,538,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1765,1032,3,538,'trains-on');
+INSERT INTO publication_dataset VALUES(1766,1032,1,1,'evaluates-on');
+INSERT INTO publication_dataset VALUES(1767,1032,1,533,'evaluates-on');
 CREATE TABLE checkpoint (
     id           INTEGER PRIMARY KEY,
     algorithm_id INTEGER NOT NULL REFERENCES algorithm(id),
@@ -42626,6 +42680,7 @@ INSERT INTO checkpoint VALUES(49,849,'OC, unseen peptides','Hugging Face','https
 INSERT INTO checkpoint VALUES(50,849,'Pretrained encoder','Hugging Face','https://huggingface.co/datasets/freedia/freedia/resolve/main/pretrain.tar.gz','freedia/freedia','MIT',147638675,0,'live',206,'2026-12-23',NULL,'Seed 0. The authors list SHA-256 8cdcc65fca286128dc9713346293920eec19f62e747104335af959ff61b684bb in SHA256SUMS.',NULL,'CPTAC ccRCC and PDA',NULL,NULL,'pretrain.tar.gz',NULL);
 INSERT INTO checkpoint VALUES(51,849,'UTI, sample holdout','Hugging Face','https://huggingface.co/datasets/freedia/freedia/resolve/main/uti_sample_holdout.tar.gz','freedia/freedia','MIT',493178594,0,'live',206,'2026-12-23',NULL,'Seed 0. The authors list SHA-256 02f068c8d7a5c11852b5ae7e2faf654c0be149acda7af168cd66b381183f0ba0 in SHA256SUMS.',NULL,'CPTAC ccRCC and PDA pretraining, UTI, sample holdout fine-tuning, OC unseen-peptide reranker',NULL,NULL,'uti_sample_holdout.tar.gz',NULL);
 INSERT INTO checkpoint VALUES(52,849,'UTI, unseen peptides','Hugging Face','https://huggingface.co/datasets/freedia/freedia/resolve/main/uti_unseen_peptide.tar.gz','freedia/freedia','MIT',492946445,0,'live',206,'2026-12-23',NULL,'Seed 0. The authors list SHA-256 78911149e16c1b69d01689b5d1b96404c059c456ed860c202584f512619449c6 in SHA256SUMS.',NULL,'CPTAC ccRCC and PDA pretraining, UTI, unseen peptides fine-tuning, OC unseen-peptide reranker',NULL,NULL,'uti_unseen_peptide.tar.gz',NULL);
+INSERT INTO checkpoint VALUES(53,853,'MassIVE-KB','Google Drive','https://drive.google.com/file/d/1GyOVdIGCKueLMyAN_eyvkwMtal1P-ezH/view?usp=sharing',NULL,NULL,386264706,0,'verified',200,'2026-12-24',NULL,'bytes fetched and hashed on 2026-12-24; the host''s response alone could not confirm the file',NULL,'MassIVE-KB',NULL,'d37035b85c9a21eae9d7706b2b9ccebda3a093bf33eadce262256c96c1cbf587','reflection_massive.ckpt','2026-12-24');
 CREATE TABLE publication_citation (
     citing_id INTEGER NOT NULL,
     cited_id  INTEGER NOT NULL,
@@ -49893,6 +49948,7 @@ INSERT INTO checkpoint_dataset VALUES(52,501,544,'FreeDIA §4.1 and the reposito
 INSERT INTO checkpoint_dataset VALUES(52,502,545,'FreeDIA §4.1 and the repository README identify the pretraining runs from CPTAC ccRCC and PDA.');
 INSERT INTO checkpoint_dataset VALUES(52,540,587,'The FreeDIA README links the parquet archives and seed 0 checkpoints in the same Hugging Face release.');
 INSERT INTO checkpoint_dataset VALUES(52,17,26,'FreeDIA §4.1 identifies MSV000082368 as the source of both fine-tuning cohorts. The checkpoint archive names the cohort and split.');
+INSERT INTO checkpoint_dataset VALUES(53,3,538,'ReflectionPT README links reflection_massive.ckpt. Section 4.1 gives 30 million MassIVE-KB PSMs and cites the Casanovo protocol.');
 CREATE TABLE publication_supplement (
     id             INTEGER PRIMARY KEY,
     publication_id INTEGER NOT NULL REFERENCES publication(id),
@@ -79938,6 +79994,7 @@ INSERT INTO algorithm_usage VALUES(842,'open source','Apache-2.0','command line,
 INSERT INTO algorithm_usage VALUES(847,'open source','Apache-2.0','command line',NULL,NULL,'unknown','not released','Unreleased work in progress on two branches of Yuhui Hong''s fork of Casanovo: chimera-ar-5.2, the autoregressive model the ASMS 2026 talk describes, and chimera-nar-5.2, a non-autoregressive variant. Both are run through the casanovo command line. The chimeric model is fine-tuned from the released Casanovo v5.2 weights; no chimeric checkpoint is published.','[{"field":"licence","quote":"GitHub licence: Apache-2.0 (LICENSE file, inherited from Noble-Lab/casanovo)","url":"https://github.com/JosieHong/casanovo"},{"field":"interface","quote":"The chimeric model is fine-tuned from the released Casanovo v5.2 weights (casanovo train --model <v5.2 checkpoint>)","url":"https://github.com/JosieHong/casanovo/blob/chimera-ar-5.2/casanovo/config.yaml"},{"field":"weights","quote":"No releases on the fork, and neither branch names a chimeric checkpoint","url":"https://github.com/JosieHong/casanovo/releases"}]','2026-12-09');
 INSERT INTO algorithm_usage VALUES(848,'open source','Apache-2.0','command line','Thermo raw, mzML, mgf, HDF5','Linux, macOS','optional','released','Install alphanovo with Python 3.13 or later. For MGF input, set inference.precursor_match_mode=ppm because the file lacks isolation windows.','[{"field": "licence", "url": "https://github.com/MannLabs/alphanovo", "quote": "The code and the model weights are released under the [Apache License, version 2.0](https://github.com/MannLabs/alphanovo/blob/main/LICENSE)."}, {"field": "interface", "url": "https://github.com/MannLabs/alphanovo", "quote": "alphanovo-inference"}, {"field": "input_formats", "url": "https://huggingface.co/MannLabs/alphanovo", "quote": "`inference.peak_path` takes a Thermo raw, mzML, MGF or HDF file, or a directory of them"}, {"field": "platforms", "url": "https://github.com/MannLabs/alphanovo", "quote": "PyTorch 2.10 on Linux and PyTorch 2.15 on macOS"}, {"field": "gpu", "url": "https://github.com/MannLabs/alphanovo", "quote": "The run takes five to six minutes on eight cores of an Intel Xeon Silver 4116 and about two minutes on one NVIDIA L40S GPU"}, {"field": "weights", "url": "https://github.com/MannLabs/alphanovo", "quote": "hf download MannLabs/alphanovo alphanovo.ckpt --local-dir checkpoints"}]','2026-12-22');
 INSERT INTO algorithm_usage VALUES(849,'open source','MIT','command line','parquet/ipc',NULL,'required','released','The evaluation scripts take preprocessed trace groups and a split manifest. The authors provide seed 0 weights for both cohorts and both evaluation splits.','[{"field": "licence", "url": "https://github.com/dmis-lab/FreeDIA/blob/main/LICENSE", "quote": "MIT License"}, {"field": "interface", "url": "https://github.com/dmis-lab/FreeDIA", "quote": "bash scripts/evaluate.sh OC unseen_peptide 0"}, {"field": "input_formats", "url": "https://github.com/dmis-lab/FreeDIA", "quote": "The inputs are trace groups (parquet, one file per run)"}, {"field": "gpu", "url": "https://github.com/dmis-lab/FreeDIA", "quote": "install torch >= 2.4 with CUDA first (nested-tensor Flash attention is used)"}, {"field": "weights", "url": "https://github.com/dmis-lab/FreeDIA", "quote": "Weights are hosted with the data at <https://huggingface.co/datasets/freedia/freedia>"}]','2026-12-23');
+INSERT INTO algorithm_usage VALUES(853,'open source','MIT','command line','mgf',NULL,'unknown','released','The README links a MassIVE-KB checkpoint and a Bacillus test file. The raw output uses “back” for the reflection token.','[{"field": "availability/licence", "url": "https://github.com/BEAM-Labs/denovo/blob/main/ReflectionPT/LICENSE", "quote": "MIT License"}, {"field": "interface", "url": "https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT", "quote": "python -m ReflectionPT.ReflectionPT --mode=eval --peak_path=./bacillus.10k.mgf --model=./reflection_massive.ckpt"}, {"field": "input_formats", "url": "https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT", "quote": "Test MGF File: Bacillus.10k.mgf"}, {"field": "weights", "url": "https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT", "quote": "Model Checkpoint: reflection_massive.ckpt"}]','2026-12-24');
 CREATE TABLE repository_metrics (
             url            TEXT PRIMARY KEY,
             stars          INTEGER,
@@ -80061,6 +80118,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tre
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-22T07:45:23Z','2026-12-22T13:01:32','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',12,0,1,18,29,336,'2026-12-23T01:05:34Z','2026-12-23T12:45:56','v0.0.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT',32,3,1,8,0,1,'2026-09-20T04:34:25Z','2026-12-22T13:01:32',NULL,0,'MIT');
 CREATE TABLE link_archive (
             url            TEXT PRIMARY KEY,
             snapshot       TEXT,             -- newest Wayback capture that answered, or NULL
@@ -80693,11 +80751,11 @@ INSERT INTO link_archive VALUES('https://www.biorxiv.org/content/10.64898/2026.1
 INSERT INTO link_archive VALUES('https://www.iprox.cn/page/project.html?id=IPX0004841001','https://web.archive.org/web/20261223173015/https://www.iprox.cn/page/project.html?id=IPX0004841001','2026-12-23','2026-12-23','2026-12-23');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
-INSERT INTO sqlite_sequence VALUES('city',587);
-INSERT INTO sqlite_sequence VALUES('affiliation',1471);
+INSERT INTO sqlite_sequence VALUES('city',588);
+INSERT INTO sqlite_sequence VALUES('affiliation',1473);
 INSERT INTO sqlite_sequence VALUES('author',4038);
-INSERT INTO sqlite_sequence VALUES('algorithm',851);
-INSERT INTO sqlite_sequence VALUES('publication',1030);
+INSERT INTO sqlite_sequence VALUES('algorithm',853);
+INSERT INTO sqlite_sequence VALUES('publication',1032);
 CREATE VIEW author_display AS
 SELECT a.*,
        CASE WHEN a.disambiguator IS NOT NULL AND a.disambiguator <> ''

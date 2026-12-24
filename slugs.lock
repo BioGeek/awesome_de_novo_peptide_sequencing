@@ -849,6 +849,8 @@ algorithms	848	alphanovo
 algorithms	849	freedia
 algorithms	850	replica
 algorithms	851	peaknovo
+algorithms	852	mass-regression-transformer-nix-et-al
+algorithms	853	reflectionpt
 authors	1	kevin-eloff
 authors	2	konstantinos-kalogeropoulos
 authors	3	amandla-mabona
@@ -6465,6 +6467,7 @@ institutions	1464	university-of-bayreuth
 institutions	1465	institute-of-mathematical-problems-of-biology
 institutions	1466	institute-of-theoretical-and-experimental-biophysics
 institutions	1470	xtalpi
+institutions	1473	the-chinese-university-of-hong-kong
 patents	1	US11573239B2
 patents	2	US11694769B2
 patents	3	US20200243164A1
@@ -7558,6 +7561,8 @@ publications	1027	revealing-the-hidden-proteome-with-alphanovo
 publications	1028	freedia-search-free-pretraining-for-dia-de-novo-peptide-sequencing
 publications	1029	replica-synthetic-spectra-for-data-efficient-de-novo-peptide-sequencing
 publications	1030	peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral
+publications	1031	towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning
+publications	1032	reflection-pretraining-enables-token-level-self-correction-in-biological
 subdomains	1	general-proteomics
 subdomains	2	venomics
 subdomains	3	immunopeptidomics

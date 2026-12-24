@@ -16,9 +16,14 @@ down anywhere, and worth following so the timeline stays comparable:
   any nominal "issue" it is later bundled into can postdate the article by
   months: Proteome Science 8:24 went online 2010-05-10 but sits in a Dec 2010
   issue.
-- **Coarser precision.** Month-only sources get `YYYY-MM-01`; 446 rows use day
-  `01` and 397 of those are in non-January months, so a first-of-the-month date is
+- **Coarser precision.** Month-only sources get `YYYY-MM-01`; 447 rows use day
+  `01` and 398 of those are in non-January months, so a first-of-the-month date is
   normal here and not a red flag by itself.
+
+Publication 1031 (Nix et al., OpenReview `UFtuhsTcYW`) has a provisional
+date of 2025-05-01. May is the [NeurIPS 2025 submission deadline month](https://neurips.cc/Conferences/2025/CallForPapers).
+The archived submission metadata gave no posting date. Replace this estimate
+when the forum's submission timestamp can be verified.
 
 **The trap:** OpenAlex reports `publication_date` as `YYYY-01-01` whenever it
 holds only year precision. Copied in as-is that is indistinguishable from a real
@@ -117,7 +122,7 @@ in `publication.abstract_source`. A NULL `abstract_source` alongside a non-empty
 `abstract` means the text was entered by hand and is authoritative: the script
 skips those rows unless `--force`, so don't pass `--force` casually.
 
-Coverage is 958/1029, of which 5 came from the PDFs themselves via
+Coverage is 960/1031, of which 5 came from the PDFs themselves via
 `build_pdf_abstracts.py` (`abstract_source = 'pdf'`). Four more carry
 `abstract_source = 'proceedings'`: the ICML and NeurIPS rows 438 to 441, whose
 abstracts were copied from the proceedings page itself.
