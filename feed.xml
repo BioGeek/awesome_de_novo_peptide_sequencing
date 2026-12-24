@@ -9,6 +9,26 @@
   <author><name>Jeroen Van Goey</name><uri>https://jeroen.vangoey.be/</uri></author>
   <rights>CC BY 4.0</rights>
   <entry>
+    <title>Reflection Pretraining Enables Token-Level Self-Correction in Biological Sequence Models</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>Xiang Zhang, Jiaqi Wei, Yuejin Yang et al.</name></author>
+    <category term="ReflectionPT"/>
+    <summary>arXiv, 2025-12-24, preprint. Describes ReflectionPT. Chain-of-Thought (CoT) prompting has significantly advanced task-solving capabilities in natural language processing with large language models. Unlike standard prompting, CoT encourages the model to generate intermediate reasoning steps, non-answer tokens, that help guide the model toward more accurate final outputs. These intermediate steps enable more complex reasoning processes such as error correction, memory management, future planning, and self-reflection. However, applying CoT to non-natural language domains, such as protein and RNA language models, is not yet possible, primarily due…</summary>
+  </entry>
+  <entry>
+    <title>Towards Open-Search De Novo Peptide Sequencing via Mass-Based Zero-Shot Learning</title>
+    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html"/>
+    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <author><name>Christian Nix, Daniela Klaproth-Andrade, Yanik Bruns et al.</name></author>
+    <category term="Mass regression transformer (Nix et al.)"/>
+    <summary>OpenReview, 2025-05-01, preprint. Describes Mass regression transformer (Nix et al.). Proteins are the main drivers of biochemical processes and play a pivotal role in almost all cellular functions. Through post-translational modifications (PTMs), residues within a protein can be chemically modified to fine-tune the protein's function in the cellular context. Despite the importance of PTMs, the plethora of deep learning-based de novo peptide sequencing (DNPS) models, which, in contrast to database searching approaches, predict peptide sequence solely from tandem mass spectra without any reference organism database, can only predict peptide sequences with a limited set of PTMs.…</summary>
+  </entry>
+  <entry>
     <title>PeakNovo: Towards the Robust De Novo Peptide Sequencing for Missing Spectral Peaks</title>
     <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html"/>
     <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html</id>
@@ -549,26 +569,5 @@
     <category term="Physalaemus nattereri skin peptides"/>
     <category term="PEAKS"/>
     <summary>International Journal of Mass Spectrometry, 2017-05-01, peer-reviewed. Describes Physalaemus nattereri skin peptides. Uses PEAKS. We have investigated the potential for analysis of the complex peptide mixtures secreted from frog skin using off-line LC-MALDI MS/MS. Since only limited information about the sequence of such peptides is available, de novo sequencing followed by Blast search was needed. An automated workflow has been applied based on automated collection of the chromatographic fractions on the MALDI target followed by automated recording of the MS/MS spectra of the 10 most intense peaks in each fraction. The MS/MS spectra were submitted to de novo sequencing by the Peaks software and searched for potential…</summary>
-  </entry>
-  <entry>
-    <title>An integrated De novo sequencing and virtual screening strategy for the discovery of low-abundance natural peptides with potential bioactivities from Asini Corii Colla</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-integrated-de-novo-sequencing-and-virtual-screening-strategy-for-the.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/an-integrated-de-novo-sequencing-and-virtual-screening-strategy-for-the.html</id>
-    <published>2026-10-10T00:00:00Z</published>
-    <updated>2026-10-10T00:00:00Z</updated>
-    <author><name>Han Zhang, Xiwang Li, Siqi Wang et al.</name></author>
-    <category term="Asini Corii Colla bioactive peptides"/>
-    <category term="PEAKS"/>
-    <summary>Journal of Chromatography B, 2026-10-01, peer-reviewed. Describes Asini Corii Colla bioactive peptides. Uses PEAKS. Purpose Natural bioactive peptides in animal-derived traditional medicines are characterized by their low abundance and high biological activity and have attracted increasing attention from researchers in recent years. However, the effective discovery of these peptides remains challenging due to several factors, including limited protein database coverage, relatively low accuracy of protein identification, and difficulties in obtaining individual peptide monomers. In this study, using Asini Corii Colla (ACC) as the research vehicle, we aimed to establish an integrated analytical strategy for…</summary>
-  </entry>
-  <entry>
-    <title>dIon: Fragmentation-Based Invariance for Self-Supervised Learning of Tandem Mass Spectra</title>
-    <link rel="alternate" type="text/html" href="https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html"/>
-    <id>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/dion-fragmentation-based-invariance-for-self-supervised-learning-of-tandem-mass.html</id>
-    <published>2026-10-08T00:00:00Z</published>
-    <updated>2026-10-08T00:00:00Z</updated>
-    <author><name>Alfred Nilsson, Joel Lapin, Samuel H. Payne et al.</name></author>
-    <category term="dIon"/>
-    <summary>arXiv, 2026-10-05, preprint. Describes dIon. We introduce a novel invariance for peptide tandem mass spectrometry data, unlocking self-supervised representation learning that improves de novo sequencing of peptides. This invariance exploits the physical relationship between precursor properties (mass and charge) and fragment-ion evidence, without requiring peptide sequence labels. We introduce dIon, which adapts the DINO framework with two latent prediction tasks, both recovering a clean teacher representation: one from a spectrum mixture, using the precursor as a selection query, and one from a partial spectrum with the precursor…</summary>
   </entry>
 </feed>

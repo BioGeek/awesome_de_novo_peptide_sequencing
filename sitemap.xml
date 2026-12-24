@@ -4618,7 +4618,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/zijie-qiu.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/jordan-sturtz.html</loc>
@@ -5638,7 +5638,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/yuhan-chen.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/tobias-knaute.html</loc>
@@ -18674,7 +18674,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/stony-brook-university.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/university-of-turku-and-abo-akademi-university.html</loc>
@@ -19538,7 +19538,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/tongji-university.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/universidade-federal-do-amazonas.html</loc>
@@ -24610,7 +24610,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/chenyu-you.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/wen-jing-zhou.html</loc>
@@ -27794,7 +27794,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/wanli-ouyang.html</loc>
-    <lastmod>2025-01-02T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/ahmet-yesilcimen.html</loc>
@@ -29042,7 +29042,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/yuejin-yang.html</loc>
-    <lastmod>2025-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/authors/sun-young-lee.html</loc>
@@ -31350,7 +31350,7 @@
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/analyses/metrics.html</loc>
-    <lastmod>2026-12-23T22:33:28.337Z</lastmod>
+    <lastmod>2026-12-24T07:13:17.131Z</lastmod>
   </url>
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/</loc>
@@ -31579,5 +31579,29 @@
   <url>
     <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/peaknovo-towards-the-robust-de-novo-peptide-sequencing-for-missing-spectral.html</loc>
     <lastmod>2025-09-16T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/</loc>
+    <lastmod>2026-12-24T07:13:17.197Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/mass-regression-transformer-nix-et-al.html</loc>
+    <lastmod>2025-05-01T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/algorithms/reflectionpt.html</loc>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/institutions/the-chinese-university-of-hong-kong.html</loc>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/reflection-pretraining-enables-token-level-self-correction-in-biological.html</loc>
+    <lastmod>2025-12-24T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/pages/publications/towards-open-search-de-novo-peptide-sequencing-via-mass-based-zero-shot-learning.html</loc>
+    <lastmod>2025-05-01T00:00:00.000Z</lastmod>
   </url>
 </urlset>
