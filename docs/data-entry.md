@@ -20,10 +20,11 @@ down anywhere, and worth following so the timeline stays comparable:
   `01` and 398 of those are in non-January months, so a first-of-the-month date is
   normal here and not a red flag by itself.
 
-Publication 1031 (Nix et al., OpenReview `UFtuhsTcYW`) has a provisional
-date of 2025-05-01. May is the [NeurIPS 2025 submission deadline month](https://neurips.cc/Conferences/2025/CallForPapers).
-The archived submission metadata gave no posting date. Replace this estimate
-when the forum's submission timestamp can be verified.
+Publication 1031 (Nix et al., [OpenReview submission 27987](https://openreview.net/forum?id=UFtuhsTcYW))
+has a provisional date of 2025-05-01. The [NeurIPS 2025 deadline](https://neurips.cc/Conferences/2025/CallForPapers)
+fell in May. The local PDF records 2025-05-16 as its creation date.
+Neither source establishes the posting day. Replace the estimate once the
+forum's submission timestamp can be verified.
 
 **The trap:** OpenAlex reports `publication_date` as `YYYY-01-01` whenever it
 holds only year precision. Copied in as-is that is indistinguishable from a real
