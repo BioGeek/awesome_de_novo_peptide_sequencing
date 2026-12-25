@@ -80074,7 +80074,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/compomics/ms2pip',51,2
 INSERT INTO repository_metrics VALUES('https://github.com/WanyuGroup/ICML2026_PhysNovo',3,0,1,0,0,0,'2026-05-13T07:08:03Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/statisticalbiotechnology/borgonovo',3,1,0,0,0,1,'2026-12-18T13:43:46Z','2026-12-19T11:06:30','panel30-configs-frozen',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Multiomics-Analytics-Group/InstaNexus',1,3,10,21,4,51,'2026-11-16T14:01:22Z','2026-12-22T13:01:32','v0.3.1',0,'MIT');
-INSERT INTO repository_metrics VALUES('https://github.com/fennomix/fennomix.novo',5,0,2,3,0,24,'2026-12-18T15:32:06Z','2026-12-19T11:06:30',NULL,0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/fennomix/fennomix.novo',5,0,3,3,0,24,'2026-12-25T07:03:50Z','2026-12-25T12:42:58',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/instadeepai/InstaNovo-FM',14,3,3,1,7,20,'2026-11-19T20:17:09Z','2026-12-07T18:05:49','v0.1.0',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/cguetot/cms',0,0,0,0,0,0,'2025-03-27T16:18:12Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/snijderlab/stitch',34,3,22,238,0,2,'2024-10-15T11:26:17Z','2026-12-09T19:30:04','v1.5.0',0,'MIT');
@@ -80132,7 +80132,7 @@ INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,1,0
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-24T03:37:10Z','2026-12-24T12:52:08','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-24T03:37:10Z','2026-12-24T12:52:08','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',13,0,1,18,30,336,'2026-12-24T00:25:17Z','2026-12-24T12:52:08','v0.0.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',13,0,1,18,29,338,'2026-12-25T01:40:00Z','2026-12-25T12:42:58','v0.0.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT',32,3,1,8,0,1,'2026-09-20T04:34:25Z','2026-12-22T13:01:32',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/dmis-lab/FreeDIA',1,0,0,0,0,0,'2026-12-22T05:05:16Z','2026-12-24T12:52:08',NULL,0,'MIT');
 CREATE TABLE link_archive (
