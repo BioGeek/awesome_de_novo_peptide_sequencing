@@ -80129,10 +80129,10 @@ INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanov
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA_SeqFiller_Inference',0,0,0,0,0,0,'2026-02-20T04:54:23Z','2026-12-07T18:05:49',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',18,1,1,2,3,8,'2026-12-21T14:29:23Z','2026-12-26T11:59:35',NULL,0,'CC0-1.0');
 INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,1,0,0,0,1,'2026-12-24T07:09:00Z','2026-12-24T12:52:08',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-24T03:37:10Z','2026-12-24T12:52:08','v5.1.2',0,'Apache-2.0');
-INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-24T03:37:10Z','2026-12-24T12:52:08','v5.1.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-27T10:14:07Z','2026-12-27T12:12:37','v5.1.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-27T10:14:07Z','2026-12-27T12:12:37','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',14,0,1,18,29,339,'2026-12-26T00:20:58Z','2026-12-26T11:59:35','v0.0.2',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',14,0,1,18,29,339,'2026-12-27T11:53:34Z','2026-12-27T12:12:37','v0.0.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT',32,3,1,8,0,1,'2026-09-20T04:34:25Z','2026-12-22T13:01:32',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/dmis-lab/FreeDIA',1,0,0,0,0,0,'2026-12-22T05:05:16Z','2026-12-24T12:52:08',NULL,0,'MIT');
 CREATE TABLE link_archive (
