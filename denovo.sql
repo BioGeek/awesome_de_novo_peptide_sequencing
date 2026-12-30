@@ -79886,29 +79886,8 @@ CREATE TABLE link_check (
             first_failed TEXT NOT NULL,      -- date of the first of them
             last_status  TEXT NOT NULL       -- '404', '503', 'timeout', 'dns', ...
         );
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2021.09.04.458985v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('http://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-7409',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://arca.fiocruz.br/handle/icict/74403',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://noble.gs.washington.edu/~melih/mskb_casanovo_splits.zip',1,'2026-12-23','refused');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2022.02.07.479481v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2022.07.21.500409',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.01.03.522621v2',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.01.05.522752v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.05.11.540352v1',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.05.11.540352v2',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.07.15.549133v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.08.30.555055v3',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.12.02.569700v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2023.12.15.571577',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.01.26.577425v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.04.16.589668v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.05.17.594647v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.ebi.ac.uk/pride/archive/projects/PXD000867',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.06.03.597251v1',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.09.30.615220v2',1,'2026-12-23','520');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.10.19.619186v1',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2024.11.15.623814v1',1,'2026-12-23','timeout');
-INSERT INTO link_check VALUES('https://www.biorxiv.org/content/10.1101/2025.02.24.640018v1',1,'2026-12-23','520');
+INSERT INTO link_check VALUES('https://db.systemsbiology.net/sbeams/cgi/PeptideAtlas/PASS_View?identifier=PASS00706',1,'2026-12-30','timeout');
+INSERT INTO link_check VALUES('http://hdl.handle.net/1885/23182',1,'2026-12-30','500');
 CREATE TABLE algorithm_usage (
     algorithm_id  INTEGER PRIMARY KEY REFERENCES algorithm(id),
     availability  TEXT NOT NULL CHECK (availability IN ('open source', 'source available',
@@ -80771,6 +80750,15 @@ INSERT INTO link_archive VALUES('https://www.bioinfor.com/images/stories/pdf/PEA
 INSERT INTO link_archive VALUES('https://www.biorxiv.org/content/10.1101/428334v2','https://web.archive.org/web/20261218213014/https://www.biorxiv.org/content/10.1101/428334v2','2026-12-18','2026-12-23',NULL);
 INSERT INTO link_archive VALUES('https://www.biorxiv.org/content/10.64898/2026.12.17.774742v2',NULL,NULL,'2026-12-23',NULL);
 INSERT INTO link_archive VALUES('https://www.iprox.cn/page/project.html?id=IPX0004841001','https://web.archive.org/web/20261223173015/https://www.iprox.cn/page/project.html?id=IPX0004841001','2026-12-23','2026-12-23','2026-12-23');
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2512.20954','https://web.archive.org/web/20260129033054/https://arxiv.org/abs/2512.20954','2026-01-29','2026-12-30',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2612.34350','https://web.archive.org/web/20261223055152/https://arxiv.org/abs/2612.34350','2026-12-23','2026-12-30',NULL);
+INSERT INTO link_archive VALUES('https://arxiv.org/abs/2612.36468','https://web.archive.org/web/20261230174420/https://arxiv.org/abs/2612.36468','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT','https://web.archive.org/web/20261230174501/https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://github.com/dmis-lab/FreeDIA','https://web.archive.org/web/20261230174614/https://github.com/dmis-lab/FreeDIA','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://huggingface.co/datasets/freedia/freedia/blob/main/data_OC.tar.gz','https://web.archive.org/web/20261230174646/https://huggingface.co/datasets/freedia/freedia/blob/main/data_OC.tar.gz','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://huggingface.co/datasets/freedia/freedia/blob/main/data_UTI.tar.gz','https://web.archive.org/web/20261230174741/https://huggingface.co/datasets/freedia/freedia/blob/main/data_UTI.tar.gz','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://huggingface.co/datasets/pi-msnet/MSNet','https://web.archive.org/web/20261230175032/https://huggingface.co/datasets/pi-msnet/MSNet','2026-12-30','2026-12-30','2026-12-30');
+INSERT INTO link_archive VALUES('https://openreview.net/forum?id=UFtuhsTcYW','https://web.archive.org/web/20261230175405/https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DUFtuhsTcYW','2026-12-30','2026-12-30','2026-12-30');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('country',102);
 INSERT INTO sqlite_sequence VALUES('city',588);
