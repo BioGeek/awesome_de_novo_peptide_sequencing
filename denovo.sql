@@ -80277,12 +80277,12 @@ INSERT INTO repository_metrics VALUES('https://github.com/volpato30/NovoCRF-rele
 INSERT INTO repository_metrics VALUES('https://github.com/grandOrgan/Seminovo',2,0,0,0,0,0,'2026-07-27T08:59:16Z','2026-12-07T18:05:49',NULL,0,'NOASSERTION');
 INSERT INTO repository_metrics VALUES('https://github.com/existstar4-gif/casanovo-tmtpro',0,0,0,0,0,0,'2026-11-24T01:07:56Z','2026-12-07T18:05:49',NULL,0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/zqq66/RNovA_SeqFiller_Inference',0,0,0,0,0,0,'2026-02-20T04:54:23Z','2026-12-07T18:05:49',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',18,1,1,2,3,8,'2026-12-28T15:51:27Z','2026-12-29T14:03:20',NULL,0,'CC0-1.0');
+INSERT INTO repository_metrics VALUES('https://github.com/Zenteomics/awesome-proteomics',18,1,1,2,4,8,'2027-01-01T04:54:05Z','2027-01-01T14:00:16',NULL,0,'CC0-1.0');
 INSERT INTO repository_metrics VALUES('https://github.com/sword-nan/FragR',0,1,0,0,0,1,'2026-12-24T07:09:00Z','2026-12-24T12:52:08',NULL,0,NULL);
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-ar-5.2',0,0,0,0,0,6,'2026-12-27T10:14:07Z','2026-12-27T12:12:37','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/JosieHong/casanovo/tree/chimera-nar-5.2',0,0,0,0,0,6,'2026-12-27T10:14:07Z','2026-12-27T12:12:37','v5.1.2',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/Noble-Lab/glissade',2,1,1,0,1,1,'2026-09-03T01:00:58Z','2026-12-11T22:30:26',NULL,0,NULL);
-INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',15,0,1,18,28,343,'2026-12-28T19:30:23Z','2026-12-31T13:32:49','v0.0.3',0,'Apache-2.0');
+INSERT INTO repository_metrics VALUES('https://github.com/MannLabs/alphanovo',16,0,1,18,28,343,'2026-12-28T19:30:23Z','2027-01-01T14:00:16','v0.0.3',0,'Apache-2.0');
 INSERT INTO repository_metrics VALUES('https://github.com/BEAM-Labs/denovo/tree/main/ReflectionPT',32,3,1,8,0,1,'2026-12-29T03:53:48Z','2026-12-29T14:03:20',NULL,0,'MIT');
 INSERT INTO repository_metrics VALUES('https://github.com/dmis-lab/FreeDIA',1,0,0,0,0,0,'2026-12-22T05:05:16Z','2026-12-24T12:52:08',NULL,0,'MIT');
 CREATE TABLE link_archive (
